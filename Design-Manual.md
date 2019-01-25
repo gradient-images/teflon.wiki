@@ -1,6 +1,6 @@
 # Teflon Design Manual
 
-Welcome to the Teflon Design Manual. In this document we document the desired functionalities and usage patterns of Teflon.
+Welcome to the Teflon Design Manual. In this document we describe the desired functionalities and usage patterns of Teflon in detail.
 
 ## Introduction
 
@@ -20,16 +20,32 @@ The most common usage cycle in Teflon can be sketched up as the following steps:
 
 Usually a Teflon project is configured to have a *central server* with storage and compute capacity assigned to it.
 
-Teflon does not force any workflow on its users, instead it provides useful primitives and tools to build up automated workflows. Teflon is implemented in Go as one executable called `teflon`. The `teflon` command has several sub-commands that serve different purposes:
+Teflon does not force any workflow on its users, instead it provides useful primitives and tools to build up automated workflows. The Teflon primitives are:
+
+* *object*: a file or folder with assigned Teflon meta-data becomes and object.
+* *sequence*: an object that groups multiple files into one logical entity.
+* *transformation*: a deterministic transformation of files, like conversation, rendering, etc.
+* *transformer*: a program that can execute a transformation on an object.
+* *pattern*: a mini-language for matching files and objects.
+* *rule*: a *pattern*-*transformation* pair that can be evaluated during *cooking*.
+* *device*: 
+* *share*: a one-way synced folder between devices.
+* *template*: a folder structure the can be used to instantiate Teflon objects.
+* *version*: a saved version of a Teflon object.
+
+Teflon is implemented in Go as one executable called `teflon`. The `teflon` command has several sub-commands that serve different purposes:
 
 * `meta`: manipulate meta-data on objects.
-* `cook`: apply rules to objects.
+* `cook`: apply automation rules to objects.
 * `share`: start and stop file sharing between devices.
+* `make`: create new Teflon objects based on *templates*.
 * `xform`: run a *transformation* on a file.
 * `mv`: move files with meta-data.
 * `cp`: copy files with meta-data.
 * `rm`: remove files with meta-data.
-* `make`: create new Teflon objects.
-* `ls`: list objects.
+* `ln`: link files with meta-data.
+* `ls`: list objects and files.
 * `serve`: run Teflon as a server process.
-
+* `status`: examine of status of objects.
+* `log`: examine Teflon logs.
+* `version`: create and retrieve saved versions of objects.

@@ -28,7 +28,7 @@ Teflon does not force any workflow on its users, instead it provides useful prim
 * *transformer*: a program that can execute a transformation on an object.
 * *pattern*: a mini-language for matching files and objects.
 * *rule*: a *pattern*-*transformation* pair that can be evaluated during *cooking*.
-* *device*: 
+* *device*: a network attached computer that can sync folders with Teflon.
 * *share*: a one-way synced folder between devices.
 * *template*: a folder structure the can be used to instantiate Teflon objects.
 * *version*: a saved version of a Teflon object.

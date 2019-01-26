@@ -49,3 +49,5 @@ Teflon is implemented in Go as one executable called `teflon`. The `teflon` comm
 * `status`: examine of status of objects.
 * `log`: examine Teflon logs.
 * `version`: create and retrieve saved versions of objects.
+* `control`: control the server process.
+* `status`: prints information about the Teflon instance.

@@ -4,7 +4,7 @@ Welcome to the Teflon Design Manual! In this document we discuss the planned fun
 
 ## Introduction
 
-Teflon is a file-system level automation framework for film and TV post-production pipelines. It aims to make it easier to manage *feedback* heavy post-production projects of any size. Teflon provides three basic functionalities which are working in tandem to achieve its goals:
+Teflon is a **file-system level automation framework** for film and TV post-production pipelines. It aims to make it easier to manage *feedback* heavy post-production projects of any size. Teflon provides three basic functionalities which are working in tandem to achieve its goals:
 
 * meta-data management
 * file-system based automation
@@ -51,6 +51,34 @@ Teflon is implemented in Go as one executable called `teflon`. The `teflon` comm
 * `version`: create and retrieve saved versions of objects.
 * `control`: control the server process.
 * `status`: prints information about the Teflon instance.
+
+
+## Basic design decisions
+
+This section collects some design decisions that are easy to explain and can give a glimpse of the *feel* of Teflon.
+
+### File-system based
+
+We call Teflon a *file-system level automation framework* because it performs it's tasks on the file-system level instead of the operating system or application level. If you can do something with command line tool on files, there are great chances that you can automate that task with Teflon.
+
+### Application integration
+
+Teflon works best with software that has strong file referencing capabilities. If a program can update the media files it references cleanly as they got overwritten on the file-system, there are good chances that you can easily enhance your workflow with Teflon. On the other hand programs that lock files from writing even when they only read a file will cause problems.
+
+While Teflon works on the file-system layer, its functionalities can be accessed through APIs it provides. By providing a Python API we make it fairly easy to integrate Teflon into today's leading post-production packages.
+
+### Behavior contracts
+
+Behavior of the system is always deterministic, carefully defined and documented, with strong emphasis on possible corruptions of data.
+
+### Measurements and transformations
+
+We strongly distinguishes *measurements* and *transformations*. Measurements are *data* obtained by a mean that can not be reproduced for some reason. For example files produced by a camera or audio recording device are measurements. On the other hand transformations produce objects, that can be reproduced if the transformation's *dependencies* are available and the system has the resources to process the transformation. This distinction and the fact that Teflon track of these dependencies makes it easy to make a decision about what can be safely deleted when storage runs out. 
+
+### Distributed as one executable
+
+Teflon is written in Go and it's distributed in the form of a single statically linked executable. That makes it really easy to deploy it in any common environment.
+
 
 ## Teflon and the file-system
 

@@ -1,16 +1,16 @@
 # Teflon Design Manual
 
-Welcome to the Teflon Design Manual. In this document we discuss the planned functionalities and usage patterns of Teflon in detail.
+Welcome to the Teflon Design Manual! In this document we discuss the planned functionalities and usage patterns of Teflon in detail.
 
 ## Introduction
 
-Teflon is a file-system level automation framework for film and TV post-production pipelines. Teflon provides three basic functionalities which are working in tandem to achieve its goals:
+Teflon is a file-system level automation framework for film and TV post-production pipelines. It aims to make it easier to manage *feedback* heavy post-production projects of any size. Teflon provides three basic functionalities which are working in tandem to achieve its goals:
 
 * meta-data management
 * file-system based automation
-* automatic file sharing across facilities
+* automatic file sharing across devices
 
-The most common usage cycle in Teflon can be sketched up as the following steps:
+A common usage cycle can be sketched up as the following steps:
 
 1. Meta-data is assigned to files.
 1. Files are processed based on the meta-data.
@@ -90,7 +90,9 @@ It's important to mention, that to comply to our commitment, intrinsic or embedd
 
 With this simple approach we not only solve the original problem, but we also get some really nice side effects for free. For example moving or copying a *directory* with `mv` or `cp -r` moves the metadata about both the directory and the files in it with itself without any extra effort. This also holds for synchronized folders between devices.
 
-Even partial archiving is very easy with this organization. You just take a folder and archive it, and you will be able to restore the files with metadata. Again for free.
+The ability to execute automated file transformations is one of the three cornerstone services of Teflon. The fact that we store metadata in files, makes it possible to use the same automation mechanisms to manipulate metadata automatically.
+
+Archiving is also very easy with this organization. Just archive a folder with your favorite tool, and you will be able to restore the files with metadata with the same ease. Again for free.
 
 Of course metadata still can be corrupted, but it is (hopefully) never the software's fault.
 

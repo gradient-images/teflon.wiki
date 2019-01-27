@@ -98,7 +98,9 @@ Of course metadata still can be corrupted, but it is (hopefully) never the softw
 
 ### Drawbacks
 
-Like every design decision this one also has some downsides. For example basic file operations like moving, copying and linking on *files* need special attention. If we want to keep the attached metadata we need to move, copy or link the metadata files too. While we can achieve this by executing two commands, one for the file and one for the metadata file, it is much easier and safer to user the corresponding Teflon commands, like `teflon mv`, `teflon cp` and `teflon ln`.
+Like every design decision this one also has some downsides.
+
+In contrast to *folders* basic operations on *files* like moving, copying and linking need special attention. If we want to keep the attached metadata we need to apply the operation on the metadata files as well. While we can achieve this by executing two standard commands, it is much easier and safer to use Teflon to do this, by the `teflon mv`, `teflon cp` and `teflon ln` commands.
 
 We can argue that metadata is more vulnerable to corruption in this setup, since users of the system sooner or later will do some mistakes resulting in corrupted metadata. While this might be true in some theoretical sense, in our viewpoint this is mitigated by the fact that you can use all your existing file-system level tools on your files. As Uncle Ben said: with great power comes great responsibility.
 

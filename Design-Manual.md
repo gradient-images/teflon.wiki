@@ -74,4 +74,30 @@ Databases also have some other disadvantages for our purposes:
 
 In one sentence the gist of our approach is to **never** store information at multiple places. Since performance constraints force us to store media files in the file-system, in order to keep them at the same place we *must* store metadata there too. So that's what we do, and we are trying to make the best out of it. For example we not only resist to store the same information twice, but we also keep metadata files close to the files themselves, which results in some really nice features.
 
-It is fairly easy to understand how we store metadata related to files in Teflon. Metadata for files are stored in hidden directories named `.teflon`. 
+It is fairly simple how we store metadata about files in Teflon. Metadata for files are stored in hidden directories named `.teflon`. Every file with *extra* metadata has a counterpart in the `.teflon` directory, which has the same name as the file, with the `._` extension added to it. Metadata about the directory that contains the `.teflon` directory is stored in the file named `_`.
+
+    files_with_metadata
+    ├── .teflon
+    │   ├── _                        # metadata about 'files_with_metadata'
+    │   ├── video_1.mov._            # metadata about 'video_1.mov'
+    │   └── video_2.mov._            # metadata about 'video_1.mov'
+    ├── video_1.mov
+    └── video_2.mov
+
+It's important to mention, that to comply to our commitment, intrinsic or embedded metadata is also not duplicated into the metadata files. Instead when Teflon collects all the metadata about a file it merges the two sources. The rules are simple: intrinsic values coming from the files have precedence over metadata with the same name form the metadata files, while metadata defined in the metadata files have precedence over embedded metadata in the file itself.
+
+### Benefits
+
+With this simple approach we get some really nice side effects for free. For example moving or copying a *directory* with `mv` or `cp -r` moves the metadata about both the directory and the files in it with itself without any extra effort. This also holds for synchronized folders between devices.
+
+Even partial archiving is very easy with this organization. You just take a folder and archive it, and you will be able to restore the files with metadata. Again for free.
+
+Of course metadata still can be corrupted, but it is (hopefully) never the software's fault.
+
+### Drawbacks
+
+Like every design decision this one also has some downsides. For example basic file operations like moving, copying and linking on *files* need special attention. If we want to keep the attached metadata we need to move, copy or link the metadata files too. While we can achieve this by executing two commands, one for the file and one for the metadata file, it is much easier and safer to user the corresponding Teflon commands, like `teflon mv`, `teflon cp` and `teflon ln`.
+
+We can argue that metadata is more vulnerable to corruption in this setup, since users of the system sooner or later will do some mistakes resulting in corrupted metadata. While this might be true in some theoretical sense, in our viewpoint this is mitigated by the fact that you can use all your existing file-system level tools on your files. As Uncle Ben said: with great power comes great responsibility.
+
+Another drawback is that we need to implement our own search facility instead of using the database's one. 

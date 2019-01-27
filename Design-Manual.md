@@ -1,10 +1,10 @@
 # Teflon Design Manual
 
-Welcome to the Teflon Design Manual. In this document we describe the desired functionalities and usage patterns of Teflon in detail.
+Welcome to the Teflon Design Manual. In this document we discuss the planned functionalities and usage patterns of Teflon in detail.
 
 ## Introduction
 
-Teflon is a file-system level automation framework intended for film and TV post-production pipelines. Teflon provides three basic functionalities which are working in tandem to achieve its goals:
+Teflon is a file-system level automation framework for film and TV post-production pipelines. Teflon provides three basic functionalities which are working in tandem to achieve its goals:
 
 * meta-data management
 * file-system based automation
@@ -20,7 +20,7 @@ The most common usage cycle in Teflon can be sketched up as the following steps:
 
 Usually a Teflon project is configured to have a *central server* with storage and compute capacity assigned to it.
 
-Teflon does not force any workflow on its users, instead it provides useful primitives and tools to build up automated workflows. The Teflon primitives are:
+Teflon does not force any workflow on its users, instead it provides useful primitives and tools to build automated workflows. The Teflon primitives are:
 
 * *object*: a file or folder with assigned Teflon meta-data becomes and object.
 * *sequence*: an object that groups multiple files into one logical entity.
@@ -51,3 +51,27 @@ Teflon is implemented in Go as one executable called `teflon`. The `teflon` comm
 * `version`: create and retrieve saved versions of objects.
 * `control`: control the server process.
 * `status`: prints information about the Teflon instance.
+
+## Teflon and the file-system
+
+Teflon is *really* file-system oriented: it processes *files*, it transfer *files* and it stores metadata and configuration in *files*. There is **no** database server orchestrating the management of the project and there are several reasons why we did not want to use one.
+
+### The problems with databases
+
+Databases are slower serving large binary objects than file-systems, while digital post-production *is* about large binary files and the best achievable performance. So in practice we would still have a file-system, while we would store metadata about the files in the database. The problem is that we somehow need to maintain the relation between the two.
+
+One solution is that we forbid direct access to the files, so every change would come from the side of the software, which makes it trivial to keep track of the changes. This would mean that we would have to integrate *every* possible operation that we deem useful into the software. Even if we would do a good job with this, maintenance would be a nightmare, and it would be the post houses task to integrate their own file-system level tools. In short with a huge overhead we would get an inferior product.
+
+The other solution is that we somehow monitor the file-system for changes and update the database accordingly. While this is not unimaginable, with this approach we would lose one of the biggest benefits of a database server: its consistency. It is inevitable that in such a system there are moments, when the database doesn't reflect the state of the file-system exactly. Operations based on those outdated information would yield erroneous results. It's easy to see that these states of inconsistencies would get more frequent and longer as the number of files under management and the number of operations on them are growing. It is worth mentioning now that Teflon is aimed at feature length films with heavy post-production needs which in practice translates to millions of big binary files. Unfortunately this path also proved to be unacceptable for us.
+
+Databases also have some other disadvantages for our purposes:
+
+* In order to be usable we need *two* services to run: the database and the file-system.
+* Both deployment and maintenance is harder since we need to manage two services instead of one.
+* Again we need *two* kind of information transfer between devices.
+
+### Our approach
+
+In one sentence the gist of our approach is to **never** store information at multiple places. Since performance constraints force us to store media files in the file-system, in order to keep them at the same place we *must* store metadata there too. So that's what we do, and we are trying to make the best out of it. For example we not only resist to store the same information twice, but we also keep metadata files close to the files themselves, which results in some really nice features.
+
+It is fairly easy to understand how we store metadata related to files in Teflon. Metadata for files are stored in hidden directories named `.teflon`. 

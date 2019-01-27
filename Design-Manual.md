@@ -88,7 +88,7 @@ It's important to mention, that to comply to our commitment, intrinsic or embedd
 
 ### Benefits
 
-With this simple approach we get some really nice side effects for free. For example moving or copying a *directory* with `mv` or `cp -r` moves the metadata about both the directory and the files in it with itself without any extra effort. This also holds for synchronized folders between devices.
+With this simple approach we not only solve the original problem, but we also get some really nice side effects for free. For example moving or copying a *directory* with `mv` or `cp -r` moves the metadata about both the directory and the files in it with itself without any extra effort. This also holds for synchronized folders between devices.
 
 Even partial archiving is very easy with this organization. You just take a folder and archive it, and you will be able to restore the files with metadata. Again for free.
 

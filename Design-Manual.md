@@ -15,7 +15,8 @@ A common usage cycle can be sketched up as the following steps:
 1. Meta-data is assigned to files.
 1. Files are processed based on the meta-data.
 1. Processed files get transferred to facilities needing them.
-1. Facilities sends back files and meta-data.
+1. Facilities sends back files.
+1. Files are processed based on the new files.
 1. The cycle restarts. 
 
 Usually a Teflon project is configured to have a *central server* with storage and compute capacity assigned to it.
@@ -55,15 +56,15 @@ Teflon is implemented in Go as one executable called `teflon`. The `teflon` comm
 
 ## Basic design decisions
 
-This section collects some design decisions that are easy to explain and can give a glimpse of the *feel* of Teflon.
+This section collects some design decisions that are easy to explain and can give you a glimpse of the *feel* of the system.
 
-### File-system based
+### File based
 
-We call Teflon a *file-system level automation framework* because it performs it's tasks on the file-system level instead of the operating system or application level. If you can do something with command line tool on files, there are great chances that you can automate that task with Teflon.
+We call Teflon a *file-system level automation framework* because it performs its tasks on the file-system level instead of the operating system or application level. If you can do something with command line tool on files, there are great chances that you can automate that task intelligently with Teflon.
 
 ### Application integration
 
-Teflon works best with software that has strong file referencing capabilities. If a program can update the media files it references cleanly as they got overwritten on the file-system, there are good chances that you can easily enhance your workflow with Teflon. On the other hand programs that lock files from writing even when they only read a file will cause problems.
+Teflon works best with software that has strong file referencing capabilities. If a program can update the media files it references cleanly as they got overwritten on the file-system, there are good chances that you can easily enhance your workflow with Teflon. On the other hand programs that lock files even when they only read it, will cause problems. In our humble opinion if you can not make any use of Teflon, there are chances that you use outdated or poorly written software for your work.
 
 While Teflon works on the file-system layer, its functionalities can be accessed through APIs it provides. By providing a Python API we make it fairly easy to integrate Teflon into today's leading post-production packages.
 
@@ -75,9 +76,17 @@ Behavior of the system is always deterministic, carefully defined and documented
 
 We strongly distinguishes *measurements* and *transformations*. Measurements are *data* obtained by a mean that can not be reproduced for some reason. For example files produced by a camera or audio recording device are measurements. On the other hand transformations produce objects, that can be reproduced if the transformation's *dependencies* are available and the system has the resources to process the transformation. This distinction and the fact that Teflon track of these dependencies makes it easy to make a decision about what can be safely deleted when storage runs out. 
 
-### Distributed as one executable
+### One executable written in Go
 
-Teflon is written in Go and it's distributed in the form of a single statically linked executable. That makes it really easy to deploy it in any common environment.
+Teflon is written in Go and it's distributed in the form of a single statically linked executable. That makes it really easy to deploy it in any common environment. It should run on Linux, MacOSX and Windows.
+
+### Open Source
+
+Teflon is open source software. Instead of selling seat licenses, we generate revenue by providing professional services for facilities and productions willing to enhance their post-production experience. Teflon is not only open source itself, but it is built on top of other great open source software.
+
+### Intended for professional work
+
+Teflon should be able to serve post-production heavy feature length movies. It also tries to reach and maintain the best performance/safety compromise possible. We also see it clearly that in most of the practical cases proprietary software can not be circumvent in a pipeline. We go great length to provide integration and testing of inevitable proprietary tools.
 
 
 ## Teflon and the file-system

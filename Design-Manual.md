@@ -62,6 +62,10 @@ This section collects some design decisions that are easy to explain and can giv
 
 We call Teflon a *file-system level automation framework* because it performs its tasks on the file-system level instead of the operating system or application level. If you can do something with command line tool on files, there are great chances that you can automate that task intelligently with Teflon.
 
+### Server process
+
+Teflon is implemented as a server process continuously running in the background, while different users instruct it for doing things by sending messages to the server. This design allows us to monitor the system continuously so that possible problems surface in advance and not when they start to prevent the pipeline from working.
+
 ### Application integration
 
 Teflon works best with software that has strong file referencing capabilities. If a program can update the media files it references cleanly as they got overwritten on the file-system, there are good chances that you can easily enhance your workflow with Teflon. On the other hand programs that lock files even when they only read it, will cause problems. In our humble opinion if you can not make any use of Teflon, there are chances that you use outdated or poorly written software for your work.

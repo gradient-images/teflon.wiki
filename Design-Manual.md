@@ -64,7 +64,7 @@ We call Teflon a *file-system level automation framework* because it performs it
 
 ### Server process
 
-Teflon is implemented as a server process continuously running in the background, while different users instruct it for doing things by sending messages to the server. This design allows us to monitor the system continuously so that possible problems surface in advance and not when they start to prevent the pipeline from working.
+Usually Teflon runs as a server process and different other programs request operations from this server instance. This design allows Teflon to continuously monitor the whole network of devices participating in the post-production process.
 
 ### Application integration
 

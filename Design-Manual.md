@@ -1,8 +1,10 @@
-Welcome to the Teflon Design Manual! In this document we discuss the planned functionalities and usage patterns of Teflon in detail.
+Welcome to the Teflon Design Manual! This document discusses in detail the planned functionalities and usage patterns of Teflon. Development is based on this document.
+
+**This document is a work in progress. If you have questions come chat at `gitter.im/teflon-ppp`. If you have remarks, suggestions or ideas, please create an issue.**
 
 ## Introduction
 
-Teflon is a **file-system level automation framework** for film and TV post-production pipelines. It aims to make it easier to manage *feedback* heavy post-production projects of any size. Teflon provides three basic functionalities which are working in tandem to achieve its goals:
+Teflon is a **file-system level automation framework** for film and TV post-production pipelines. It aims to make it easier to manage *feedback heavy* post-production projects of any size. Teflon provides three basic functionalities which are working in concert to make the life of people in post-process better:
 
 * meta-data management
 * file-system based automation

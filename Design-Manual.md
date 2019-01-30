@@ -147,6 +147,26 @@ Another drawback is that we need to implement our own search facility instead of
 
 ## Commands
 
-### Moving objects
+### Moving files with metadata
 
-The `teflon mv` command moves teflon objects from one place to another. It is also used to rename objects with or without moving them to another location.
+The `teflon mv` command moves teflon objects from one place to another. It is also used to rename objects with or without moving them to another location. Since objects in Teflon are files with metadata, moving objects means moving files with the metadata files belonging to them. The syntax is intentionally similar to the familiar `mv` command of Unix-like systems. In fact if there is no Teflon metadata associated to a file `teflon mv` will behave like standard `mv`.
+
+    teflon mv source destination
+
+As always Teflon will do everything to keep the system in a consistent state. These are the steps Teflon will do in order to achieve this:
+
+1. Checks if the source is a file or directory. If it's a directory it will simply move it.
+1. Checks if the file has a corresponding metadata file. If it does not, it will simply move it.
+1. Checks if the destination dir has a `.teflon` dir. If not creates it.
+1. Moves the metadata file into the `.teflon` dir in the destination folder.
+1. Moves the file into the destination folder.
+
+If any error occurs during these steps it rolls back the changes it made before.
+
+### Copying files with metadata
+
+Copying files with metadata done by the `teflon cp` command, which works in a similar fashion as `teflon mv`. It behaves almost exactly as `cp`, but if a corresponding metadata file is present it copies that too. It differs from `cp` in the followings:
+
+* It checks beforehand if there is enough space on the target file-system. This check can be turned off.
+* If the copy is interrupted it removes the partial copy. This cleanup can be turned off.
+

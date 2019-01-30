@@ -1,5 +1,3 @@
-# Teflon Design Manual
-
 Welcome to the Teflon Design Manual! In this document we discuss the planned functionalities and usage patterns of Teflon in detail.
 
 ## Introduction

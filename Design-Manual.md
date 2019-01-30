@@ -1,25 +1,26 @@
 Welcome to the **Teflon Design Manual**! This document discusses the planned functionalities and usage patterns of Teflon in detail. Planning of actual development is based on this document.
 
-**This document is a work in progress. If you have questions come chat at `gitter.im/teflon-ppp`. If you have remarks, suggestions or ideas, please create an issue.**
+**This document is a work in progress. If you have questions come chat with us on [Gitter](https://gitter.im/teflon-ppp/community). If you have remarks, suggestions or ideas, please create an issue.**
 
 ## Introduction
 
 ### The Goal
 
-Teflon tries to make post-production people's life better. For this to happen it tries to:
+Teflon tries to make post-production people's life better. For this it tries to:
 
 * automate everything that can be automated
 * give the best feedback and overview of a post-production process that's possible
 * provide easy to use tools for common management tasks
-* make it possible to work on a film concurrently for different departments and facilities
+* make it possible to work on a film seamlessly for different departments and facilities
 
-### What it is?
+### What is it?
 
-Teflon is a **file-system level automation framework** for film and TV post-production pipelines. Teflon provides three basic functionalities which are working in concert to fulfill its goals:
+Teflon is a **file-system level automation framework** especially crafted for film and TV post-production pipelines. Teflon provides several basic functionalities that are working in concert to fulfill its goals:
 
-* meta-data management
+* metadata management
 * file-system based automation based on metadata
 * automatic file sharing across devices with metadata
+* web interface for metadata management and review
 
 A common usage cycle can be sketched up as the following:
 
@@ -32,7 +33,9 @@ A common usage cycle can be sketched up as the following:
 
 ### How it works?
 
-Usually a Teflon project is configured to have a *central server* with storage and compute capacity assigned to it. The central server is managed by the post-production supervisor. Different facilities connect to this central server through synchronized directories. Every facility has its own in and out directory, so they only see the files needed for their particular work.
+Usually a Teflon project is configured to have a *central server* with storage and compute capacity assigned to it. The central server is managed by the post-production supervisor. Different facilities connect to this central server through synchronized directories. Every facility has its own *in* and *out* directory, so they only see files needed for their particular work.
+
+The supervisor's task is to set up *rules* about the post-production pipeline.
 
 ### Glossary
 

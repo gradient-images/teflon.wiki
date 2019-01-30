@@ -141,6 +141,12 @@ Like every design decision this one also has some downsides.
 
 In contrast to *folders* basic operations on *files* like moving, copying and linking need special attention. If we want to keep the attached metadata we need to apply the operation on the metadata files as well. While we can achieve this by executing two standard commands, it is much easier and safer to use Teflon to do this, by the `teflon mv`, `teflon cp` and `teflon ln` commands.
 
-We can argue that metadata is more vulnerable to corruption in this setup, since users of the system sooner or later will do some mistakes resulting in corrupted metadata. While this might be true in some theoretical sense, in our viewpoint this is mitigated by the fact that you can use all your existing file-system level tools on your files. As Uncle Ben said: with great power comes great responsibility.
+We can argue that metadata is more vulnerable to corruption in this setup, since users of the system sooner or later will do some mistakes resulting in corrupted metadata. While this might be true in some theoretical sense, in our viewpoint this is mitigated by the fact that you can use all your existing file-system level tools on your files.
 
-Another drawback is that we need to implement our own search facility instead of using the database's one. 
+Another drawback is that we need to implement our own search facility instead of using a database's one.
+
+## Commands
+
+### Moving objects
+
+The `teflon mv` command moves teflon objects from one place to another. It is also used to rename objects with or without moving them to another location.

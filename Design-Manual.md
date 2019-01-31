@@ -28,7 +28,7 @@ A common usage cycle can be sketched up as the following:
 1. Files are processed automatically based on the meta-data.
 1. Processed files get transferred to facilities needing them.
 1. Facilities send back files that they worked on.
-1. Files are processed and metadata is updated in the system based on the progress.
+1. Files are processed and metadata is updated based on the new files.
 1. The cycle restarts. 
 
 ### How it works?

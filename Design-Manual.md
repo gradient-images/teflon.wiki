@@ -84,17 +84,21 @@ We call Teflon a *file-system level automation framework* because it performs it
 
 ### Server process
 
-Usually Teflon runs as a server process and different other programs request operations from this server instance. This design allows Teflon to continuously monitor the whole network of devices participating in the post-production process.
+Usually Teflon runs as a server process and different other programs request operations from this server process. The server process has several roles:
+
+* It provides a web interface for system and project management, to review media files and to edit metadata.
+* It watches the file-system for changes and executes contracts based on the changes.
+* It monitors resources and distributes files and transformation jobs.
 
 ### Application integration
 
-Teflon works best with software that has strong file referencing capabilities. If a program can update the media files it references cleanly as they got overwritten on the file-system, there are good chances that you can easily enhance your workflow with Teflon. On the other hand programs that lock files even when they only read it, will cause problems. In our humble opinion if you can not make any use of Teflon, there are chances that you use outdated or poorly written software for your work.
+Teflon works best with software that has strong file referencing capabilities. If a program can update referenced media files as they got overwritten, there is a good chance that you will be able to enhance your workflow with Teflon. On the other hand programs that lock files even when they only read it, will cause problems. 
 
 While Teflon works on the file-system layer, its functionalities can be accessed through APIs it provides. By providing a Python API we make it fairly easy to integrate Teflon into today's leading post-production packages.
 
-### Behavior contracts
+### Behavioral contracts
 
-Behavior of the system is always deterministic, carefully defined and documented, with strong emphasis on possible corruptions of data.
+Behavior of the system is always deterministic, carefully defined and documented. Teflon also makes extra efforts to not left the system in an inconsistent state after an operation. 
 
 ### Measurements and transformations
 
@@ -115,21 +119,22 @@ Teflon should be able to serve post-production heavy feature length movies. It a
 
 ## Teflon and the file-system
 
-Teflon is *really* file-system oriented: it processes *files*, it transfer *files* and it stores metadata and configuration in *files*. There is **no** database server orchestrating the management of the project and there are several reasons why we did not want to use one.
+Teflon is *really* file-system oriented: it processes *files*, it transfer *files* and it stores metadata and configuration in *files*. There is **no** database server orchestrating the management of the project and there are several reasons why we do not use one.
 
 ### The problems with databases
 
-Databases are slower serving large binary objects than file-systems, while digital post-production *is* about large binary files and the best achievable performance. So in practice we would still have a file-system, while we would store metadata about the files in the database. The problem is that we somehow need to maintain the relation between the two.
+Databases are fast searching in metadata, but slower serving large binary objects. Digital post-production *is* about large binary files and the best achievable performance, so we can not afford to store media files as blobs in a database. Because of this if we would store metadata in a database, we would still have to have a file-system. The problem with this is that we need to maintain the relation between the files and metadata, otherwise the system gets into an inconsistent state, that results in faulty operations.
 
-One solution is that we forbid direct access to the files, so every change would come from the side of the software, which makes it trivial to keep track of the changes. This would mean that we would have to integrate *every* possible operation that we deem useful into the software. Even if we would do a good job with this, maintenance would be a nightmare, and it would be the post houses task to integrate their own file-system level tools. In short with a huge overhead we would get an inferior product.
+One solution is that we forbid direct access to files, so *every* change comes from the software, which makes it trivial to keep track of them. Unfortunately it would also mean that our system would be useless until any of the tools of a pipeline is not integrated into it. This is unacceptable for us. In fact we want the exact opposite of this, a software that can prove to be useful even if it only handles a small portion of the workflow. This lets us develop the software more gradually and the post-production houses to integrate it more gradually. 
 
-The other solution is that we somehow monitor the file-system for changes and update the database accordingly. While this is not unimaginable, with this approach we would lose one of the biggest benefits of a database server: its consistency. It is inevitable that in such a system there are moments, when the database doesn't reflect the state of the file-system exactly. Operations based on those outdated information would yield erroneous results. It's easy to see that these states of inconsistencies would get more frequent and longer as the number of files under management and the number of operations on them are growing. It is worth mentioning now that Teflon is aimed at feature length films with heavy post-production needs which in practice translates to millions of big binary files. Unfortunately this path also proved to be unacceptable for us.
+The other solution is that we somehow monitor the file-system for changes and update the database accordingly. While this is not unimaginable, with this approach we would lose one of the biggest benefits of a database server: its consistency. It is inevitable that in such a system there are moments, when the database doesn't reflect the state of the file-system exactly. Operations based on those outdated information would yield erroneous results. It's easy to see that these states of inconsistencies would get more frequent and longer as the number of files under management and the number of operations on them are growing. It is worth mentioning that Teflon is aimed at feature length films with heavy post-production needs, which in practice translates to millions of big binary files. Unfortunately this path also proved to be unacceptable for us.
 
 Databases also have some other disadvantages for our purposes:
 
 * In order to be usable we need *two* services to run: the database and the file-system.
 * Both deployment and maintenance is harder since we need to manage two services instead of one.
 * Again we need *two* kind of information transfer between devices.
+* Archiving would be harder since information would be stored and managed by two different services.
 
 ### Our approach
 

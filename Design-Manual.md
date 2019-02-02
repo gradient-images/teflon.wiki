@@ -104,7 +104,7 @@ While Teflon works on the file-system layer, its functionalities can be accessed
 
 ### Behavioral contracts
 
-Behavior of the system is always deterministic, carefully defined and documented. Teflon also makes extra efforts to not left the system in an inconsistent state after an operation. 
+Behavior of the system is always deterministic, carefully defined and documented. Teflon also makes extra efforts to not leave the system in an inconsistent state after an operation. 
 
 ### Measurements and transformations
 
@@ -180,7 +180,7 @@ Another drawback is that we need to implement our own search facility instead of
 
 ## Commands
 
-### Moving files with metadata
+### Moving files with metadata: `teflon mv`
 
 The `teflon mv` command moves teflon objects from one place to another. It is also used to rename objects with or without moving them to another location. Since objects in Teflon are files with metadata, moving objects means moving files with the metadata files belonging to them. The syntax is intentionally similar to the familiar `mv` command of Unix-like systems. In fact if there is no Teflon metadata associated to a file `teflon mv` will behave like standard `mv`.
 
@@ -196,10 +196,13 @@ As always Teflon will do everything to keep the system in a consistent state. Th
 
 If any error occurs during these steps it rolls back the changes it made before.
 
-### Copying files with metadata
+### Copying files with metadata: `teflon cp`
 
 Copying files with metadata done by the `teflon cp` command, which works in a similar fashion as `teflon mv`. It behaves almost exactly as `cp`, but if a corresponding metadata file is present it copies that too. It differs from `cp` in the followings:
 
 * It checks beforehand if there is enough space on the target file-system. This check can be turned off.
 * If the copy is interrupted it removes the partial copy. This cleanup can be turned off.
 
+### Listing files and directories: `teflon ls`
+
+Like all basic file operation `teflon ls` also tries to stay as similar to the system's own `ls` as possible. The main difference is that Teflon's `ls` can handle file sequences as one entry, instead of listing all the files constituteing the sequence, and that it can display and sort objects based on the metadata belonging to the files.

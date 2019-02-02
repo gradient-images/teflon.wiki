@@ -4,34 +4,39 @@ Welcome to the **Teflon Design Manual**! This document discusses the planned fun
 
 ## Introduction
 
-### The Goal
+### Our Goals
 
-Teflon tries to make post-production people's life better. For this it tries to:
+Teflon tries to make post-production people's life better. To achieve this we try to:
 
-* automate everything that can be automated
-* give the best feedback and overview of a post-production process that's possible
-* provide easy to use tools for common management tasks
-* make it possible to work on a film seamlessly for different departments and facilities
+* automate everything that can be automated, like file conversions and transfers between facilities
+* make communication and orchestrated work between facilities easy and seamless
+* give the best possible feedback and overview about the post-production process 
+* provide best in class tools and well documented practical recommendations for common tasks
 
 ### What is it?
 
-Teflon is a **file-system level automation framework** especially crafted for film and TV post-production pipelines. Teflon provides several basic functionalities that are working in concert to fulfill its goals:
+Teflon is a **file-system level automation framework** especially designed for film and TV post-production pipelines. Teflon provides several basic functionalities that are working in concert to fulfill its goals:
 
 * metadata management
 * file-system based automation based on metadata
 * automatic file sharing across devices with metadata
-* web interface for metadata management and review
-
-A common usage cycle can be sketched up as the following:
-
-1. Meta-data is assigned to media files by people.
-1. Files are processed automatically based on the meta-data.
-1. Processed files get transferred to facilities needing them.
-1. Facilities send back files that they worked on.
-1. Files are processed and metadata is updated based on the new files.
-1. The cycle restarts. 
+* automatic job distribution across devices
+* command line and web interface for managing the system 
 
 ### How it works?
+
+Teflon does not force any workflow on its users, instead it tries to provide useful primitives and tools to build automated workflows. First of all Teflon provides a metadata storage for files, that is easily editable, modifiable and searchable. Teflon uses metadata to store information about media files and to store configuration details about different directories and files. Teflon also does everything to ensure that metadata gets preserved during the entire workflow. In essence Teflon metadata is not an extra feature, but the centerpiece of its design, that holds the whole system together.
+
+For example we can store slate information in the clips' metadata. Then when we convert the camera files into files that are more appropriate for editing work, we can also rename and restructure files and the folder hierarchy based on this slate information. Even later when the editor exports an edit-list, we can use information in the edit-list to mark different clips for different purposes. For example we can mark some clips as VFX sources. The automation mechanism can pick-up these clips, convert them to a format appropriate for VFX work and send them to the facility that does the work, etc.
+
+A common Teflon workflow looks like the following:
+
+1. Meta-data is assigned to media files by people
+1. Files are processed automatically based on the meta-data
+1. Processed files get transferred to facilities by synchronization
+1. Facilities sync back files that they've been worked on
+1. Files picked up, processed and metadata is updated based on the new files
+1. The cycle restarts
 
 Usually a Teflon project is configured to have a *central server* with storage and compute capacity assigned to it. The central server is managed by the post-production supervisor. Different facilities connect to this central server through synchronized directories. Every facility has its own *in* and *out* directory, so they only see files needed for their particular work.
 
@@ -39,12 +44,13 @@ The supervisor's task is to set up *rules* about the post-production pipeline.
 
 ### Glossary
 
-Teflon does not force any workflow on its users, instead it provides useful primitives and tools to build automated workflows. The Teflon primitives are:
+The Teflon primitives are:
 
 * *object*: a file or directory with assigned Teflon metadata
-* *sequence*: a directory with metadata that groups numbered files in it into one logical entity
+* *sequence*: a group of numbered files that can be handled as one logical entity
 * *transformation*: a deterministic transformation of files, like conversion, rendering, etc.
 * *transformer*: a program that can execute a transformation on an object
+* *dependency*: files that a transformation's output depends on
 * *pattern*: a criteria that can be matched by files with or without metadata
 * *rule*: a *pattern*-*transformation* pair that can be evaluated automatically
 * *device*: a network attached computer that runs Teflon

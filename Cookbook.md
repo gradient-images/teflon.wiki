@@ -1,4 +1,4 @@
-## 2. FFmpeg recepies
+## 1. FFmpeg recepies
 
 ### General option notes
 
@@ -11,14 +11,6 @@
 
 ```shell
 ffmpeg -h encoder=hevc_nvenc
-```
-
-### Converting temporary TIF (JPG) from EXR
-
-```shell
-oiiotool -v test_sequence_%06d.exr \
-    --colorconvert linear sRGB -ch R,G,B -d uint8 --compression none \
-    -o /tmp/teflon_arena/test_sequence_%06d.tif
 ```
 
 ### Converting sequence to VP9
@@ -68,4 +60,14 @@ ffmpeg -apply_trc iec61966_2_1 -i input_%06d.exr -pix_fmt yuv420p \
 ```shell
 ffmpeg -ss 16.333333 -i test_video.mov \
     -t 7.083333 test_sequence.%06d.tif
+```
+
+## OpenImageIO Recepies
+
+### Converting temporary TIF sequence from EXR
+
+```shell
+oiiotool -v test_sequence_%06d.exr \
+    --colorconvert linear sRGB -ch R,G,B -d uint8 --compression none \
+    -o /tmp/teflon_arena/test_sequence_%06d.tif
 ```

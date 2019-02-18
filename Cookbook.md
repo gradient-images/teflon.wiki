@@ -5,7 +5,7 @@
 * `-hide_banner` : removes the banner from the beginning of output
 * `-y` : answers yes to overwrite questions
 * `-g N` : keyframe every `N`th keyframes
-* `-start_number`: use this if a sequence does not start at 0
+* `-start_number`: use this if a sequence numbering does not start at 0
 
 ### Get codec options
 

@@ -47,3 +47,30 @@ For online reviewing we support:
 In theory Teflon is file format agnostic, and Teflon can convert into other file formats until they are supported by the underlying tools like *ffmpeg* and *oiiotool, but in practice supporting more file formats for the *main roles* discussed above, would cause testing and usability problems overhead, that we want to avoid. We are trying to concentrate on the most important and practical use cases.
 
 ## 2. Tools
+
+In a similar fashion to file formats, Teflon is tool agnostic. In theory every tool with a no-nonsense command line interface can be easily integrated into a Teflon workflow, but we only concentrate on some of the most popular and useful tools available for free.
+
+1. FFmpeg (`ffmpeg`)
+1. OpenImageIO (`oiio`)
+1. REDline (`redline`)
+1. ARRIRAW Converter (`arc`)
+
+### Sequence to sequence
+
+Handled by `oiio`. This mostly happens in relation to VFX and grading.
+
+### Sequence to video
+
+Handled by `ffmpeg`. If the image format or some features are not handled by `ffmpeg`, `oiio` can be used to preprocess the sequence into an appropriate form.
+
+### Video to sequence
+
+Handled by `ffmpeg` and `oiio` in tandem since `ffmpeg` does not support writing exr images.
+
+### Video to video
+
+Handled by `ffmpeg`. This mostly happens in relation to editing and sound.
+
+### RAW to video, and RAW to sequence
+
+Handled by `redline` and `arc`.

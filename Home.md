@@ -4,4 +4,6 @@ Welcome to the Teflon wiki!
 
 [Media Pipeline](Media-Pipeline)
 
+[Sequence Patterns](Sequence-Patterns)
+
 [Cookbook](Cookbook)

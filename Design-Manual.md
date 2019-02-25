@@ -6,7 +6,7 @@ Welcome to the **Teflon Design Manual**! This document discusses the planned fun
 
 ### Our Goals
 
-Teflon tries to make post-production people's life better. To achieve this we try to:
+Teflon tries to make post-production people's life easier. To achieve this we try to:
 
 * automate everything that can be automated, like file conversions and transfers between facilities
 * make communication and orchestrated work between facilities easy and seamless
@@ -21,7 +21,7 @@ Teflon is a **file-system level automation framework** especially designed for f
 * file-system based automation based on metadata
 * automatic file sharing across devices with metadata
 * automatic job distribution across devices
-* command line and web interface for managing the system 
+* command line and web interface for managing the system
 
 ### How it works?
 

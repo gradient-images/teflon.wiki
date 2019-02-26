@@ -4,93 +4,53 @@ Welcome to the **Teflon Design Manual**! This document discusses the planned fun
 
 ## Introduction
 
-### Our Goals
+Teflon is a software system that tries to make film post-production easier. To achieve this we try to:
 
-Teflon tries to make post-production people's life easier. To achieve this we try to:
+* automate everything that can be automated
+* make communication between facilities easy and organized
+* give continuous oversight of the whole post-production process 
+* use the best in class software tools and modern methodologies
+* share best practices with the community
 
-* automate everything that can be automated, like file conversions and transfers between facilities
-* make communication and orchestrated work between facilities easy and seamless
-* give the best possible feedback and overview about the post-production process 
-* provide best in class tools and well documented practical recommendations for common tasks
+Teflon provides several basic functionalities that are working in concert to fulfill its goals:
 
-### What is it?
-
-Teflon is a **file-system level automation framework** especially designed for film and TV post-production pipelines. Teflon provides several basic functionalities that are working in concert to fulfill its goals:
-
-* metadata management
-* file-system based automation based on metadata
-* automatic file sharing across devices with metadata
+* file-system based format agnostic metadata
+* file-system based automation 
+* automatic file sharing across devices
 * automatic job distribution across devices
 * command line and web interface for managing the system
 
-### How it works?
+Teflon does not force any workflow on its users, instead it tries to provide useful primitives and tools to build automated workflows.
 
-Teflon does not force any workflow on its users, instead it tries to provide useful primitives and tools to build automated workflows. First of all Teflon provides a metadata storage for files, that is easily editable, modifiable and searchable. Teflon uses metadata to store information about media files and to store configuration details about different directories and files. Teflon also does everything to ensure that metadata gets preserved during the entire workflow. In essence Teflon metadata is not an extra feature, but the centerpiece of its design, that holds the whole system together.
+## Design Principles
 
-For example we can store slate information in the clips' metadata. Then when we convert the camera files into files that are more appropriate for editing work, we can also rename and restructure files and the folder hierarchy based on this slate information. Even later when the editor exports an edit-list, we can use information in the edit-list to mark different clips for different purposes. For example we can mark some clips as VFX sources. The automation mechanism can pick-up these clips, convert them to a format appropriate for VFX work and send them to the facility that does the work, etc.
+### File-System Based
 
-A common Teflon workflow looks like the following:
+We call Teflon a *file-system level automation framework* because it both works on files and stores its configuration in files. This is a conscious departure from the most widely used approach that stores metadata in a relational database. While file-systems have some clear downsides comparing to databases, we still think that in our use case the benefits of this approach are far greater than the disadvantages.
 
-1. Meta-data is assigned to media files by people
-1. Files are processed automatically based on the meta-data
-1. Processed files get transferred to facilities by synchronization
-1. Facilities sync back files that they've been worked on
-1. Files picked up, processed and metadata is updated based on the new files
-1. The cycle restarts
+The main benefits of the file-system based design are:
 
-Usually a Teflon project is configured to have a *central server* with storage and compute capacity assigned to it. The central server is managed by the post-production supervisor. Different facilities connect to this central server through synchronized directories. Every facility has its own *in* and *out* directory, so they only see files needed for their particular work.
+* wide understanding of the underlying concepts
+* highest achievable throughout for big files
+* easy integration into any workflow that uses files
 
-The supervisor's task is to set up *rules* about the post-production pipeline.
+We also think that some of the drawbacks of the design can be mitigated by using some new but proven technologies. For example using modern file-systems, tooling, content addressing, lazy evaluation.
 
-### Glossary
+### Metadata
 
-The Teflon primitives are:
+Teflon's generic, format agnostic metadata facility is the single most important part of the system. Other parts of the system simply can not work without the metadata facility, since configuration is stored there. For example in Teflon sharing a directory with another device is done by adding some metadata to the directory itself.
 
-* *object*: a file or directory with assigned Teflon metadata
-* *sequence*: a group of numbered files that can be handled as one logical entity
-* *transformation*: a deterministic transformation of files, like conversion, rendering, etc.
-* *transformer*: a program that can execute a transformation on an object
-* *dependency*: files that a transformation's output depends on
-* *pattern*: a criteria that can be matched by files with or without metadata
-* *rule*: a *pattern*-*transformation* pair that can be evaluated automatically
-* *device*: a network attached computer that runs Teflon
-* *share*: a one-way synced folder between devices
-* *template*: a folder structure the can be used to instantiate objects
-* *version*: a saved version of an object
+Both directories and files can have metadata. Metadata is always stored in a directory called `.teflon` in close proximity to the object that it is about. Every directory that either has metadata, or any of its files has metadata has a `.teflon` dir. The directory's metadata is stored in a file called `_`, so `frames/.teflon/_` stores metadata relating to `frames`. Files' metadata is stored in files with the same name with the `._` extension appended to it, so `frames/.teflon/0001.exr._` sores metadata about `frames/0001.exr`.
 
-### Commands
+There are three classes of metadata: intrinsic, object and user. **Intrinsic** metadata is maintained by the system and can not be modified by the user directly. **Object** metadata is initialized by the system but can be modified. **User** metadata is everything that the system does not know about and ignores. When a file changes its metadata fields are updated based on their classes and their configuration.
 
-Teflon is implemented in Go as one executable called `teflon`. The `teflon` command has several sub-commands that serve different purposes:
+Metadata is updated lazily. The meta package always checks if the file has changed and if so it updates the metadata according to the rules. If for some reason busy evaluation is necessary it can be done with a *watch*.
 
-* `meta`: manipulate meta-data on objects.
-* `cook`: apply automation rules to objects.
-* `share`: start and stop file sharing between devices.
-* `make`: create new Teflon objects based on *templates*.
-* `xform`: run a *transformation* on a file.
-* `mv`: move files with meta-data.
-* `cp`: copy files with meta-data.
-* `rm`: remove files with meta-data.
-* `ln`: link files with meta-data.
-* `ls`: list objects and files.
-* `serve`: run Teflon as a server process.
-* `status`: examine of status of objects.
-* `log`: examine Teflon logs.
-* `version`: create and retrieve saved versions of objects.
-* `control`: control the server process.
-* `status`: prints information about the Teflon instance.
-
-
-## Basic design decisions
-
-This section collects some design decisions that are easy to explain and can give you a glimpse of the *feel* of the system.
-
-### File based
-
-We call Teflon a *file-system level automation framework* because it performs its tasks on the file-system level instead of the operating system or application level. If you can do something with command line tool on files, there are great chances that you can automate that task intelligently with Teflon.
+In Teflon metadata is hierarchical. Subdirectories and files inherit the metadata of the directory that contains them. To avoid pollution only fields with all capital names are inherited. Inherited values are always overridden by local metadata, even based on the inherited value.
 
 ### Server process
 
-Usually Teflon runs as a server process and different other programs request operations from this server process. The server process has several roles:
+Teflon can run as a server process. The server process has several roles:
 
 * It provides a web interface for system and project management, to review media files and to edit metadata.
 * It watches the file-system for changes and executes contracts based on the changes.
@@ -180,6 +140,24 @@ Another drawback is that we need to implement our own search facility instead of
 
 ## Commands
 
+Teflon is implemented in Go as one executable called `teflon`. The `teflon` executable has several sub-commands for different tasks:
+
+* `meta`: manipulate meta-data on objects
+* `move`: move files with meta-data
+* `copy`: copy files with meta-data
+* `remove`: remove files with meta-data
+* `link`: link files with meta-data
+* `list`: list objects and files
+* `cook`: fulfill automation contracts
+* `share`: start and stop file sharing between devices
+* `make`: create new Teflon objects based on *templates*
+* `transform`: run a *transformation* on a file
+* `serve`: run Teflon as a server process
+* `status`: examine of status of objects
+* `log`: examine Teflon logs
+* `version`: create and retrieve saved versions of objects
+* `status`: prints information about the Teflon instance
+
 ### Moving files with metadata: `teflon mv`
 
 The `teflon mv` command moves teflon objects from one place to another. It is also used to rename objects with or without moving them to another location. Since objects in Teflon are files with metadata, moving objects means moving files with the metadata files belonging to them. The syntax is intentionally similar to the familiar `mv` command of Unix-like systems. In fact if there is no Teflon metadata associated to a file `teflon mv` will behave like standard `mv`.
@@ -206,3 +184,37 @@ Copying files with metadata done by the `teflon cp` command, which works in a si
 ### Listing files and directories: `teflon ls`
 
 Like all basic file operation `teflon ls` also tries to stay as similar to the system's own `ls` as possible. The main difference is that Teflon's `ls` can handle file sequences as one entry, instead of listing all the files constituteing the sequence, and that it can display and sort objects based on the metadata belonging to the files.
+
+
+## Workflow Patterns
+
+A common Teflon workflow looks like the following:
+
+1. Meta-data is assigned to media files by people
+1. Files are processed automatically based on the meta-data
+1. Processed files get transferred to facilities by synchronization
+1. Facilities sync back files that they've been worked on
+1. Files picked up, processed and metadata is updated based on the new files
+1. The cycle restarts
+
+Usually a Teflon project is configured to have a *central server* with storage and compute capacity assigned to it. The central server is managed by the post-production supervisor. Different facilities connect to this central server through synchronized directories. Every facility has its own *in* and *out* directory, so they only see files needed for their particular work.
+
+The supervisor's task is to set up *rules* about the post-production pipeline.
+
+
+## Glossary
+
+The Teflon primitives are:
+
+* *object*: a file or directory with assigned Teflon metadata
+* *sequence*: a group of numbered files that can be handled as one logical entity
+* *transformation*: a deterministic transformation of files, like conversion, rendering, etc.
+* *transformer*: a program that can execute a transformation on an object
+* *dependency*: files that a transformation's output depends on
+* *pattern*: a criteria that can be matched by files with or without metadata
+* *rule*: a *pattern*-*transformation* pair that can be evaluated automatically
+* *device*: a network attached computer that runs Teflon
+* *share*: a one-way synced folder between devices
+* *template*: a folder structure the can be used to instantiate objects
+* *version*: a saved version of an object
+

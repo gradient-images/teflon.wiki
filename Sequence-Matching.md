@@ -1,4 +1,4 @@
-In film post-production numbered file sequences are very common because they can be very useful in certain situations.
+In film post-production numbered file sequences are rather common because they can be very useful in certain situations.
 
 Teflon introduces a new sequence matching syntax called Sequence Expressions. Its purpose is to let users easily address slices of file sequences. Here are the main design goals of the syntax:
 

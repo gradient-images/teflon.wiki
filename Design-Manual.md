@@ -48,7 +48,11 @@ Metadata is updated lazily. The meta package always checks if the file has chang
 
 In Teflon metadata is hierarchical. Subdirectories and files inherit the metadata of the directory that contains them. To avoid pollution only fields with all capital names are inherited. Inherited values are always overridden by local metadata, even based on the inherited value.
 
-### Server process
+### Sequences
+
+Dealing with file sequences is a very common task during animation and effect production. The scenes are also numbered in a film, so it can be nice to express which scenes and/or files we want to address in an operation. qPipe sequence notation addresses this problem, and we can use it everywhere throughout the system. It may seem trivial and unnecessary we think it's not, since qPipe's notation supports floating point numbers, negative numbers, stepping, open and closed sequences, and compound sequences. It is designed to be easy to use when there are no special needs and expressive when there are.
+
+### Teflon Server
 
 Teflon can run as a server process. The server process has several roles:
 

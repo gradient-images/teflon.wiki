@@ -6,6 +6,14 @@
 * `-y` : answers yes to overwrite questions
 * `-g N` : keyframe every `N`th keyframes
 * `-start_number`: use this if a sequence numbering does not start at 0
+* `-ss`: fast seek into the file in seconds, use it before the `-i` it refers to
+* `-t`: length of conversion in seconds
+
+### Get metadata
+
+```shell
+ffprobe -hide_banner video_file.mov
+```
 
 ### Get codec options
 

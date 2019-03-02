@@ -7,5 +7,3 @@ Welcome to the Teflon wiki!
 [Sequence Matching](Sequence-Matching)
 
 [Cookbook](Cookbook)
-
-[Project Structure](Project-Structure)

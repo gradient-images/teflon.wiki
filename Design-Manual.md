@@ -12,16 +12,16 @@ Teflon's main goal is to provide an software system that makes film and TV post-
 * automated file sharing across devices
 * job distribution across devices
 
-Teflon has some principal design goals too:
+We try to implement these services by following some principal design rules:
 
 * high latency
 * simple
 * modern
-* open source
+* reliable
 * file-system based
 * distributed
 * color consistent
-* reliable
+* free and open source
 
 From a less technical viewpoint it means roughly the following:
 

@@ -4,21 +4,32 @@ Welcome to the **Teflon Design Manual**! This document discusses the design, pla
 
 ## Introduction
 
-Teflon is a software system that tries to make film post-production easier. To achieve this we try to:
+Teflon's main goal is to provide an software system that makes film and TV post-production easier and more effective. Teflon provides several basic functionalities that are working in concert to fulfill its goals:
+
+* fast, reliable, consistent metadata facility
+* command line and web interface for managing the system
+* file-system based automation 
+* automated file sharing across devices
+* job distribution across devices
+
+Teflon has some principal design goals too:
+
+* high latency
+* simple
+* modern
+* open source
+* file-system based
+* distributed
+* color consistent
+* reliable
+
+From a less technical viewpoint it means roughly the following:
 
 * automate everything that can be automated
 * make communication between facilities easy and organized
-* give continuous oversight of the whole post-production process 
-* use the best in class software tools and modern methodologies
-* share best practices with the community
-
-Teflon provides several basic functionalities that are working in concert to fulfill its goals:
-
-* file-system based format agnostic metadata
-* file-system based automation 
-* automatic file sharing across devices
-* automatic job distribution across devices
-* command line and web interface for managing the system
+* give continuous oversight of the post-production process 
+* facilitate concurrent execution of both human and machine tasks
+* share proven workflows and best practices among the community
 
 Teflon does not force any workflow on its users, instead it tries to provide useful primitives and tools to build automated workflows.
 

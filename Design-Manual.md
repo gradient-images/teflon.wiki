@@ -26,7 +26,7 @@ We try to implement these services by following some principal design rules:
 From a less technical viewpoint it means roughly the following:
 
 * automate everything that can be automated
-* make communication between facilities easy and organized
+* make file interchange between facilities easy and organized
 * give continuous oversight of the post-production process 
 * facilitate concurrent execution of both human and machine tasks
 * share proven workflows and best practices among the community

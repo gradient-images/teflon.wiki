@@ -30,6 +30,7 @@ From a less technical viewpoint it means roughly the following:
 * give continuous oversight of the post-production process 
 * facilitate concurrent execution of both human and machine tasks
 * share proven workflows and best practices among the community
+* hide tool and implementation specifics under unified interfaces
 
 Teflon does not force any workflow on its users, instead it tries to provide useful primitives and tools to build automated workflows.
 

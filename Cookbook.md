@@ -72,6 +72,12 @@ ffmpeg -ss 16.333333 -i test_video.mov \
 
 ## OpenImageIO Recepies
 
+### Getting image info in XML
+
+```shell
+oiiotool --info:format=xml -v test_image.jpg
+```
+
 ### Converting temporary TIF sequence from EXR
 
 ```shell

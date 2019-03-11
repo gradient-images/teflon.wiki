@@ -1,6 +1,6 @@
 Welcome to the Teflon wiki!
 
-[Design Manual](Design-Manual)
+[Design Proposal](Design-Proposal)
 
 [Media Pipeline](Media-Pipeline)
 

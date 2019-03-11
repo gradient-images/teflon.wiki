@@ -1,6 +1,6 @@
 In this document we present a folder structure and Teflon configuration for a generic post-production pipeline.
 
-Teflon is a *framework* that allows its users to express project structure and logic freely, so **NOTHING** in this document is mandatory. This is just a reference that can help to start design your own pipeline, and helping us to design the framework, since Teflon has to be able to execute *this* particular one.
+Teflon is a *framework* that allows its users to express project structure and logic freely, so **NOTHING** in this document is mandatory. This is just a reference that can help you start design your own pipeline, and helping us to design Teflon, since it has to be able to execute *this* particular one.
 
 **This document is under development. If you have questions come chat with us on [Gitter](https://gitter.im/teflon-ppp/community). If you have remarks, suggestions or ideas, please create an issue.**
 

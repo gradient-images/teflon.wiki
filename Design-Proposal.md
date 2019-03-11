@@ -1,6 +1,6 @@
 This document discusses the design, planned functionalities and usage patterns of Teflon. Planning of actual software development is based on this document.
 
-**This document is a work in progress. If you have questions come chat with us on [Gitter](https://gitter.im/teflon-ppp/community). If you have remarks, suggestions or ideas, please create an issue.**
+**This document is under development. If you have questions come chat with us on [Gitter](https://gitter.im/teflon-ppp/community). If you have remarks, suggestions or ideas, please create an issue.**
 
 ## Introduction
 

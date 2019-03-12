@@ -2,10 +2,10 @@ Welcome to the Teflon wiki!
 
 [Design Proposal](Design-Proposal)
 
-[Media Pipeline](Media-Pipeline)
+[Reference Configuration](Reference-Project)
 
 [Sequence Matching](Sequence-Matching)
 
 [Cookbook](Cookbook)
 
-[Reference Project](Reference-Project)
+[Media Pipeline](Media-Pipeline)

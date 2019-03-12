@@ -1,13 +1,16 @@
+Until we have an useful implementation of Teflon, we can still use the tools that Teflon is designed to work with. This cookbook is a list of commands and options that proved to be useful in our work.
+
 ## 1. FFmpeg recepies
 
 ### General option notes
 
-* `-hide_banner` : removes the banner from the beginning of output
-* `-y` : answers yes to overwrite questions
-* `-g N` : keyframe every `N`th keyframes
-* `-start_number`: use this if a sequence numbering does not start at 0
-* `-ss`: fast seek into the file in seconds, use it before the `-i` it refers to
-* `-t`: length of conversion in seconds
+* `-y` : answers yes to **overwrite** questions.
+* `-g N` : **keyframe** every `N`th keyframes, to tune scrub performance.
+* `-start_number`: use this if a **sequence does not start at 0 or 1**. Use it before the `-i` it belongs.
+* `-ss`: fast **seek** into the file in *seconds*. Use it before the `-i` it belongs.
+* `-t`: **length** of conversion in *seconds*.
+* `-vf scale=320:240`: **scales** the output image. See the [Scaling Wiki](https://trac.ffmpeg.org/wiki/Scaling) for details.
+* `-hide_banner` : removes the banner from the beginning of output.
 
 ### Get metadata
 

@@ -216,21 +216,3 @@ A common Teflon workflow looks like the following:
 Usually a Teflon project is configured to have a *central server* with storage and compute capacity assigned to it. The central server is managed by the post-production supervisor. Different facilities connect to this central server through synchronized directories. Every facility has its own *in* and *out* directory, so they only see files needed for their particular work.
 
 The supervisor's task is to set up *rules* about the post-production pipeline.
-
-
-## Glossary
-
-The Teflon primitives are:
-
-* *object*: a file or directory with assigned Teflon metadata
-* *sequence*: a group of numbered files that can be handled as one logical entity
-* *transformation*: a deterministic transformation of files, like conversion, rendering, etc.
-* *transformer*: a program that can execute a transformation on an object
-* *dependency*: files that a transformation's output depends on
-* *pattern*: a criteria that can be matched by files with or without metadata
-* *rule*: a *pattern*-*transformation* pair that can be evaluated automatically
-* *device*: a network attached computer that runs Teflon
-* *share*: a one-way synced folder between devices
-* *template*: a folder structure the can be used to instantiate objects
-* *version*: a saved version of an object
-

@@ -9,28 +9,27 @@ Teflon's main goal is to provide an software system that makes film and TV post-
 * fast, reliable, consistent metadata facility
 * command line and web interface for managing the system
 * file-system based automation 
-* automated file sharing across devices
-* job distribution across devices
-
-We try to implement these services by following some principal design rules:
-
-* high latency
-* simple
-* modern
-* reliable
-* file-system based
-* distributed
-* color consistent
-* free and open source
+* automated file sharing across devices and post-production houses
+* transparent distribution of resources across devices
 
 From a less technical viewpoint it means roughly the following:
 
 * automate everything that can be automated
 * make file interchange between facilities easy and organized
-* give continuous oversight of the post-production process 
+* give continuous feedback about the progress of the post-production process 
 * facilitate concurrent execution of both human and machine tasks
-* share proven workflows and best practices among the community
 * hide tool and implementation specifics under unified interfaces
+
+We try to implement these services by following some principal design rules:
+
+* designed for high latency
+* configured to serve low latency
+* reliability and predictability over speed
+* simple, easy to learn, easy to integrate
+* deterministic, results are reproductible at will
+* file-system based, self containing
+* distributed, zero-config p2p network
+* free and open source
 
 Teflon does not force any workflow on its users, instead it tries to provide useful primitives and tools to build automated workflows.
 
@@ -38,19 +37,26 @@ Teflon does not force any workflow on its users, instead it tries to provide use
 
 ### File-System Based
 
-We call Teflon a *file-system level automation framework* because it both works on files and stores its configuration in files. This is a conscious departure from the most widely used approach that stores metadata in a relational database. While file-systems have some clear downsides comparing to databases, we still think that in our use case the benefits of this approach are far greater than the disadvantages.
+We call Teflon a *file-system level automation framework* because it both works on files and stores its configuration in files. This is a conscious departure from the most widely used approach that stores metadata in a relational database. While file-systems have some clear downsides comparing to databases, we still think that in our use case the benefits of this approach are greater than the disadvantages.
 
 The main benefits of the file-system based design are:
 
-* wide understanding of the underlying concepts
-* highest achievable throughout for big files
-* easy integration into any workflow that uses files
+* easy to integrate into existing file based pipelines
+* fastest for large objects
+* project hierarchy is self containing, can be moved and archived with ease
+* huge and diverse set of tools
 
-We also think that some of the drawbacks of the design can be mitigated by using some new but proven technologies. For example using modern file-systems, tooling, content addressing, lazy evaluation.
+We also see promising mitigation paths to overcome the drawbacks. For example using modern file-systems, tooling, content addressing, lazy evaluation, caching, etc. Generally speaking the user *should not feel* the drawbacks of the design during normal daily use.
 
 ### Metadata
 
-Teflon's generic, format agnostic metadata facility is the single most important part of the system. Other parts of the system simply can not work without the metadata facility, since configuration is stored there. For example in Teflon sharing a directory with another device is done by adding some metadata to the directory itself.
+Teflon's generic, format agnostic metadata facility is the single most important part of the system. Teflon's other services are relying heavily on this metadata facility, since every configuration (logic) is stored there. For example in Teflon sharing a directory with another device is done by adding some metadata to the directory itself.
+
+Here are some of the most important basic facts about the metadata facility is:
+
+* metadata is stored in separate files
+* some file formats support metadata but that is different from Teflon metadata
+* reading metadata is lazily evaluated, thus the metadata facility doesn't need a Teflon server running 
 
 Both directories and files can have metadata. Metadata is always stored in a directory called `.teflon` in close proximity to the object that it is about. Every directory that either has metadata, or any of its files has metadata has a `.teflon` dir. The directory's metadata is stored in a file called `_`, so `frames/.teflon/_` stores metadata relating to `frames`. Files' metadata is stored in files with the same name with the `._` extension appended to it, so `frames/.teflon/0001.exr._` sores metadata about `frames/0001.exr`.
 

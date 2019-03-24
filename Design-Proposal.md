@@ -56,7 +56,9 @@ Here are some of the most important basic facts about the metadata facility is:
 
 * metadata is stored in separate files
 * some file formats support metadata but that is different from Teflon metadata
-* reading metadata is lazily evaluated, thus the metadata facility doesn't need a Teflon server running 
+* reading metadata is lazily evaluated, thus the metadata facility doesn't need a Teflon server running
+* reading metadata **always** checks if the metadata file is newer than the file it refers to
+* reading metadata **only** opens the file if it's newer than the metadata file, or if the metadata file doesn't exist
 
 Both directories and files can have metadata. Metadata is always stored in a directory called `.teflon` in close proximity to the object that it is about. Every directory that either has metadata, or any of its files has metadata has a `.teflon` dir. The directory's metadata is stored in a file called `_`, so `frames/.teflon/_` stores metadata relating to `frames`. Files' metadata is stored in files with the same name with the `._` extension appended to it, so `frames/.teflon/0001.exr._` sores metadata about `frames/0001.exr`.
 

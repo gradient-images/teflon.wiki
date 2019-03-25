@@ -52,19 +52,35 @@ We also see promising mitigation paths to overcome the drawbacks. For example us
 
 Teflon's generic, format agnostic metadata facility is the single most important part of the system. Teflon's other services are relying heavily on this metadata facility, since every configuration (logic) is stored there. For example in Teflon sharing a directory with another device is done by adding some metadata to the directory itself.
 
-Here are some of the most important basic facts about the metadata facility is:
+Here are some of the most important basic facts about the metadata facility:
 
+* both directories and files can have Teflon metadata attached to it
 * metadata is stored in separate files
 * some file formats support metadata but that is different from Teflon metadata
-* reading metadata is lazily evaluated, thus the metadata facility doesn't need a Teflon server running
+* metadata stored in the files can be copied to the Teflon metadata with different rules for managing changes
+* reading metadata is lazily evaluated, thus the metadata facility doesn't depend on the Teflon server
 * reading metadata **always** checks if the metadata file is newer than the file it refers to
+* hash of the base file is stored in the metadata
+* if base file is newer than the meta file the hash gets calculated and metadata only updates if new hash differs from the old
 * reading metadata **only** opens the file if it's newer than the metadata file, or if the metadata file doesn't exist
 
-Both directories and files can have metadata. Metadata is always stored in a directory called `.teflon` in close proximity to the object that it is about. Every directory that either has metadata, or any of its files has metadata has a `.teflon` dir. The directory's metadata is stored in a file called `_`, so `frames/.teflon/_` stores metadata relating to `frames`. Files' metadata is stored in files with the same name with the `._` extension appended to it, so `frames/.teflon/0001.exr._` sores metadata about `frames/0001.exr`.
+Teflon metadata is always stored in a directory called `.teflon`. Every directory that either has metadata, or any of its files has metadata has a `.teflon` dir. The directory's own metadata is stored in a file called `_` in it. For example `something/.teflon/_` stores metadata relating to the directory `something`. Files' metadata is stored in files with the same name it refers to with the `._` extension appended to it. So `frames/.teflon/0001.exr._` sores metadata about `frames/0001.exr`.
 
-There are three classes of metadata: intrinsic, object and user. **Intrinsic** metadata is maintained by the system and can not be modified by the user directly. **Object** metadata is initialized by the system but can be modified. **User** metadata is everything that the system does not know about and ignores. When a file changes its metadata fields are updated based on their classes and their configuration.
+There are three classes of Teflon metadata:
 
-Metadata is updated lazily. The meta package always checks if the file has changed and if so it updates the metadata according to the rules. If for some reason busy evaluation is necessary it can be done with a *watch*.
+* intrinsic
+* file
+* user
+
+**Intrinsic** metadata is maintained by the system and can not be modified by the user directly. For example resolution of an image is *intrinsic*, because it only changes when the base file changes. These attributes are always managed by the system.
+
+**File** metadata is the extra metadata contained in the base file itself by the file format's metadata facility. When metadata is assembled by Teflon these attributes are initialized by the system.
+
+**User** metadata is everything that the user attaches to the base file. By default when a file's metadata gets read, *user* metadata overrides *file* metadata.
+
+#### Evaluation
+
+Metadata evaluation involves the following steps:
 
 In Teflon metadata is hierarchical. Subdirectories and files inherit the metadata of the directory that contains them. To avoid pollution only fields with all capital names are inherited. Inherited values are always overridden by local metadata, even based on the inherited value.
 

@@ -38,6 +38,14 @@ This configuration uses a *scene-shot-take* based naming convention which is inh
 
 ## Project Structure
 
+### Cinematic Objects
+
+* **Film**: a sequence of *scenes*
+* **Scene**: a sequence of shots, abbreviated as `Sc`
+* **Shot**: one continuous sequence of frames, abbreviated as `Sh`
+* **Base Plate**: a plate that a shot is based on primarily
+* **Plate**: a layer of a composition that makes up a shot
+
 ### The Project Root
 
 In this configuration a project root has the following structure:

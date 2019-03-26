@@ -78,11 +78,21 @@ There are three classes of Teflon metadata:
 
 **User** metadata is everything that the user attaches to the base file. By default when a file's metadata gets read, *user* metadata overrides *file* metadata.
 
-#### Evaluation
+#### Metadata Evaluation
+
+In Teflon metadata is hierarchical. Subdirectories and files inherit the metadata of the directory that contains them. To avoid pollution only fields with all capital names are inherited. Inherited values are always overridden by local metadata, possibly based on the inherited value.
 
 Metadata evaluation involves the following steps:
 
-In Teflon metadata is hierarchical. Subdirectories and files inherit the metadata of the directory that contains them. To avoid pollution only fields with all capital names are inherited. Inherited values are always overridden by local metadata, even based on the inherited value.
+* File-system metadata of the base file gets read.
+* File-system metadata of meta file gets read.
+* If meta file is older than base file:
+  * Read and evaluate meta from meta file.
+* Else:
+  * Calculate hash of base file.
+  * If hash is the same:
+    * Read and evaluate meta from meta file.
+    * Touch meta file.
 
 ### Sequences
 

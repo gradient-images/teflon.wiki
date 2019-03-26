@@ -4,7 +4,7 @@ Welcome to the Teflon wiki!
 
 [Design Proposal](Design-Proposal)
 
-[Reference Configuration](Reference-Project)
+[Reference Configuration](Reference-Configuration)
 
 [Sequence Matching](Sequence-Matching)
 

@@ -78,21 +78,28 @@ There are three classes of Teflon metadata:
 
 **User** metadata is everything that the user attaches to the base file. By default when a file's metadata gets read, *user* metadata overrides *file* metadata.
 
+#### Accessing Metadata
+
+Metadata accessing metadata of a base file involves the following steps:
+
+* File-system metadata (stat) of the base and meta file gets read.
+* If meta file is newer than base file:
+  * Read and evaluate meta from meta file.
+* Else (if base is newer):
+  * Calculate hash of base file.
+  * If hash is the same as the one stored in meta:
+    * Read and evaluate meta from meta file.
+    * Make meta file newer than base.
+  * Else (if hash is different):
+    * Determine file type.
+    * Call handler to determine intrinsics and embedded metadata.
+    * Update meta file, keeping any user metadata already there.
+    * Evaluate the newly accuired metadata.
+
 #### Metadata Evaluation
 
 In Teflon metadata is hierarchical. Subdirectories and files inherit the metadata of the directory that contains them. To avoid pollution only fields with all capital names are inherited. Inherited values are always overridden by local metadata, possibly based on the inherited value.
 
-Metadata evaluation involves the following steps:
-
-* File-system metadata of the base file gets read.
-* File-system metadata of meta file gets read.
-* If meta file is older than base file:
-  * Read and evaluate meta from meta file.
-* Else:
-  * Calculate hash of base file.
-  * If hash is the same:
-    * Read and evaluate meta from meta file.
-    * Touch meta file.
 
 ### Sequences
 

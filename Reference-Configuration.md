@@ -40,11 +40,17 @@ This configuration uses a *scene-shot-take* based naming convention which is inh
 
 ### Cinematic Objects
 
-* **Film**: a sequence of *scenes*
-* **Scene**: a sequence of shots, abbreviated as `Sc`
-* **Shot**: one continuous sequence of frames, abbreviated as `Sh`
-* **Base Plate**: a plate that a shot is based on primarily
-* **Plate**: a layer of a composition that makes up a shot
+* **show**: highest cinematic level, only representing administration
+* **series**: a sequence of *films*
+* **film**: a sequence of *scenes*, abbreviated as `Fl` in file names 
+* **scene**: a sequence of shots, abbreviated as `Sc` in file names
+* **shot**: a camera setting covering a part of a scene, abbreviated as `Sh` in file names
+* **take**: a recorded attempt of a *shot*, abbreviated as `Tk` in file names
+* **clip**: a continuous segment of a *take*, abbreviated as `Cl` in file names
+* **base**: a *take* that a shot is based on primarily
+* **plate**: a visual component of a composition that makes up a shot
+
+Cinematic objects are usually represented by directories in the file-system. For example *shots* are represented by directories named `Sh_<num>` usually under a *scene* directory named `Sc_<num>`.
 
 ### The Project Root
 
@@ -53,3 +59,5 @@ In this configuration a project root has the following structure:
 * `in`: directory, incoming files
 * `out`: directory, outgoing files
 * `asset`: digital assets of the project
+
+### Directory Names

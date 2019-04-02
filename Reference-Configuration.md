@@ -10,7 +10,7 @@ Naming conventions are **recommendations**, in this configuration they are not m
 
 ### Spaces
 
-Spaces in file names are allowed, so it's the user's decision to use them or not. Spaces look much better in graphical user interfaces, but can cause minor escaping headaches on the command line. At the end of the day Teflon's approach toward spaces is that they should not cause any problems, and by using ZSH auto completion can do the escaping.
+Spaces in file names are allowed, so it's the user's decision to use them or not. Spaces look much better in graphical user interfaces, but can cause minor escaping headaches on the command line. At the end of the day Teflon's approach toward spaces is that they should not cause any problems, and by using ZSH auto completion we can automate escaping.
 
 ### Directory Naming
 

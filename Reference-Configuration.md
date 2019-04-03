@@ -18,7 +18,7 @@ Directory names that express function instead of identity start with a lowercase
 
 ### File Naming
 
-The first letter of files doesn't have an implied meaning like *directory* names, the capitalization of the first letter of *files* is meaningless.
+The first letter of files doesn't have an implied meaning like directory names, the capitalization of the first letter of files is meaningless.
 
 #### Extensions
 

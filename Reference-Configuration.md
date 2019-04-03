@@ -22,19 +22,13 @@ The first letter of files doesn't have an implied meaning like *directory* names
 
 #### Extensions
 
-File extensions are lowercase, like in `example.tif`.
+File extensions are lowercase and conventionally three characters long.
 
 #### Sequence Numbers
 
 Sequence numbers are preceded with `.` and are not padded, like in `example.1.tif`. While it is trivial to set up a project wide padding scheme, we decided to stick to this simpler convention for several reasons. We see frame padding as a solution to a problem that is solvable by other techniques.
 
-#### Cinematic Structures
-
-This configuration uses a *scene-shot-take* based naming convention which is inherited from the slate, which means that the configuration will work best if this naming practice is followed during the shooting already. A *full name* referring to a take looks like `Sc_27_Sh_4_T_192`. 
-
-## Project Structure
-
-### Cinematic Entities
+### Cinematic Structures
 
 * **show**: highest cinematic level, only representing administration
 * **series**: a sequence of *films*
@@ -47,11 +41,17 @@ This configuration uses a *scene-shot-take* based naming convention which is inh
 * **base**: a *take* that a shot is based on primarily
 * **plate**: a visual component of a composition that makes up a shot
 
-Cinematic objects are usually represented by directories in the file-system. For example *shots* are represented by directories named `Sh_<num>` usually under a *scene* directory named `Sc_<num>`.
+Cinematic structures are usually represented by directories in the file-system. For example *shots* are represented by directories named `Sh_<num>` usually under a *scene* directory named `Sc_<num>`.
 
-#### File and Directory Names of Cinematic Entities
+#### File and Directory Names of Cinematic Structures
 
-Sometimes we need to identify cinematic entities in a directory hierarchy, while sometimes we need to identify them in filenames. In this config we use an abbreviation and numbering system to consistently represent cinematic objects both as a hierarchy and as filenames. For example we want to break our *scene* directories into *shot* directories. The path to a shot will look like: $SHOT/Sc_2/Sh_7. When we want to make a video rendering of a shot it will be named `Sc_2_Sh_7.mp4`. We always use the same abbreviations, so there is no ambiguity. Basically we just change the directory separators to underscores.
+Sometimes we need to identify cinematic structures by a directory hierarchy, while other times we need to identify them by filenames. In this config we use an abbreviation and numbering system to consistently represent cinematic objects both as a hierarchy and in filenames. Lets say we want to break up our *scene* directories into *shot* directories. The path to a shot will look like: $SHOT/Sc_2/Sh_7. When we want to make a video rendering of a shot it will be named `Sc_2_Sh_7.mp4`. We always use the same abbreviations, so there is no ambiguity. Basically we just change the directory separators to underscores.
+
+#### Free Style Cinematic Structures
+
+This config doesn't force you to use a strict hierarchy, and it doesn't check if the hierarchy is valid. 
+
+## Project Structure
 
 ### The Show Root
 

@@ -103,7 +103,7 @@ In Teflon metadata is hierarchical. Subdirectories and files inherit the metadat
 
 ### Sequences
 
-Dealing with file sequences is a very common task during animation and effect production. The scenes are also numbered in a film, so it can be nice to express which scenes and/or files we want to address in an operation. qPipe sequence notation addresses this problem, and we can use it everywhere throughout the system. It may seem trivial and unnecessary we think it's not, since qPipe's notation supports floating point numbers, negative numbers, stepping, open and closed sequences, and compound sequences. It is designed to be easy to use when there are no special needs and expressive when there are.
+Dealing with file sequences is a very common task during animation and effect production. Scenes, shots and takes are also numbered in a film, so it can be nice to express which scenes and/or files we want to address in an operation. Teflon's sequence notation addresses this problem, and we can use it everywhere throughout the system. The notation supports floating point numbers, negative numbers, stepping, open and closed sequences, and compound sequences. It is designed to be concise when there are no special needs, and expressive and flexible when there are.
 
 ### Teflon Server
 
@@ -111,7 +111,7 @@ Teflon can run as a server process. The server process has several roles:
 
 * It provides a web interface for system and project management, to review media files and to edit metadata.
 * It watches the file-system for changes and executes contracts based on the changes.
-* It monitors resources and distributes files and transformation jobs.
+* It monitors resources and distributes files and transformation jobs across the network.
 
 ### Application integration
 
@@ -125,45 +125,45 @@ Behavior of the system is always deterministic, carefully defined and documented
 
 ### Measurements and transformations
 
-We strongly distinguishes *measurements* and *transformations*. Measurements are *data* obtained by a mean that can not be reproduced for some reason. For example files produced by a camera or audio recording device are measurements. On the other hand transformations produce objects, that can be reproduced if the transformation's *dependencies* are available and the system has the resources to process the transformation. This distinction and the fact that Teflon track of these dependencies makes it easy to make a decision about what can be safely deleted when storage runs out. 
+We strongly distinguish between *measurements* and *transformations*. Measurements are *data* obtained by a mean that can not be reproduced for some reason. For example files produced by a camera or audio recording device are measurements. On the other hand transformations produce objects, that can be reproduced if the transformation's *dependencies* are available and the system has the resources to process them. This distinction makes reasoning over access permissions and other administrative decisions much easier.
 
 ### One executable written in Go
 
-Teflon is written in Go and it's distributed in the form of a single statically linked executable. That makes it really easy to deploy it in any common environment. It should run on Linux, MacOSX and Windows.
+Teflon is written in Go and it's distributed in the form of a single statically linked executable. This makes platform independent deployment the easiest we can think of.
 
 ### Open Source
 
-Teflon is open source software. Instead of selling seat licenses, we generate revenue by providing professional services for facilities and productions willing to enhance their post-production experience. Teflon is not only open source itself, but it is built on top of other great open source software.
+Teflon is open source software. Instead of selling licenses, Gradient Images generate revenue by providing professional services for facilities and productions willing to enhance their post-production wrokflow.
 
 ### Intended for professional work
 
-Teflon should be able to serve post-production heavy feature length movies. It also tries to reach and maintain the best performance/safety compromise possible. We also see it clearly that in most of the practical cases proprietary software can not be circumvent in a pipeline. We go great length to provide integration and testing of inevitable proprietary tools.
+Teflon should be able to serve VFX heavy feature length movies. It also tries to reach and maintain the best performance/safety compromise possible. We also see that a significant number of pipelines simply *can not* circumvent proprietary software. We go great length to provide integration and testing of inevitable proprietary tools.
 
 
 ## Teflon and the file-system
 
-Teflon is *really* file-system oriented: it processes *files*, it transfer *files* and it stores metadata and configuration in *files*. There is **no** database server orchestrating the management of the project and there are several reasons why we do not use one.
+Teflon is file-system oriented: it *processes* files, *transfers* files and it *manages metadata* of *files*. The fact that there is **no** database server that holds the system together is more than an implementation detail. There are several reasons why we choose this design. This section explains the reasoning behind this decision.
 
 ### The problems with databases
 
-Databases are fast searching in metadata, but slower serving large binary objects. Digital post-production *is* about large binary files and the best achievable performance, so we can not afford to store media files as blobs in a database. Because of this if we would store metadata in a database, we would still have to have a file-system. The problem with this is that we need to maintain the relation between the files and metadata, otherwise the system gets into an inconsistent state, that results in faulty operations.
+Databases can search in metadata quickly, but slow in serving large binary objects. Digital post-production *is* about large binary files and the *best* practically achievable performance, so we can not afford to store media files as blobs in a database. Because of this if we would store metadata in a database, we would have to have a file-system that is *somehow* linked to the database. The problem with this is that we need to maintain the relation between the files and the metadata, otherwise the system gets into an inconsistent state, which can cause faulty operations.
 
-One solution is that we forbid direct access to files, so *every* change comes from the software, which makes it trivial to keep track of them. Unfortunately it would also mean that our system would be useless until any of the tools of a pipeline is not integrated into it. This is unacceptable for us. In fact we want the exact opposite of this, a software that can prove to be useful even if it only handles a small portion of the workflow. This lets us develop the software more gradually and the post-production houses to integrate it more gradually. 
+One solution is that we forbid direct access to files, so *every* change comes from the software, which makes it trivial to keep track of them. Unfortunately it would also mean that our system would be useless until any of the tools of needed in a pipeline is not integrated into it. In fact we want exactly the opposite of this. We want to build a software, that can be useful even if it only handles a small portion of the workflow. This is a strategic decision that lets us develop the software more gradually, and also lets the post-production houses to integrate our software more gracefully. 
 
-The other solution is that we somehow monitor the file-system for changes and update the database accordingly. While this is not unimaginable, with this approach we would lose one of the biggest benefits of a database server: its consistency. It is inevitable that in such a system there are moments, when the database doesn't reflect the state of the file-system exactly. Operations based on those outdated information would yield erroneous results. It's easy to see that these states of inconsistencies would get more frequent and longer as the number of files under management and the number of operations on them are growing. It is worth mentioning that Teflon is aimed at feature length films with heavy post-production needs, which in practice translates to millions of big binary files. Unfortunately this path also proved to be unacceptable for us.
+The other solution is that we somehow monitor the file-system for changes and update the database accordingly. While this is not unimaginable, with this approach we would lose one of the biggest benefits of a database server: its consistency. It is inevitable that in such a system there are moments, when the database doesn't reflect the state of the file-system exactly. Operations based on those outdated information would yield erroneous results. It's easy to see that these states of inconsistencies would get more frequent and would last longer as the number of files under management and the number of operations on them are growing. It is worth mentioning that Teflon is aimed at feature length films with heavy post-production needs, which in practice translates to millions of big binary files. Unfortunately this path also proved to be unacceptable for us.
 
 Databases also have some other disadvantages for our purposes:
 
-* In order to be usable we need *two* services to run: the database and the file-system.
+* In order to be usable we need *two* services to run: the database *and* the file-system.
 * Both deployment and maintenance is harder since we need to manage two services instead of one.
-* Again we need *two* kind of information transfer between devices.
+* We need *two* kind of information transfer between devices, one for each service.
 * Archiving would be harder since information would be stored and managed by two different services.
 
 ### Our approach
 
 In one sentence the gist of our approach is to **never** store information at multiple places. Since performance constraints force us to store media files in the file-system, in order to keep them at the same place we *must* store metadata there too. So that's what we do, and we are trying to make the best out of it. For example we not only resist to store the same information twice, but we also keep metadata files close to the files themselves, which results in some really nice features.
 
-It is fairly simple how we store metadata about files in Teflon. Metadata for files are stored in hidden directories named `.teflon`. Every file with *extra* metadata has a counterpart in the `.teflon` directory, which has the same name as the file, with the `._` extension added to it. Metadata about the directory that contains the `.teflon` directory is stored in the file named `_`.
+It is fairly simple how we store metadata about files in Teflon. Metadata for files are stored in hidden directories named `.teflon`. Every file with metadata has a counterpart in the `.teflon` directory, which has the same name as the file, with the `._` extension added to it. Metadata about the directory that contains the `.teflon` directory is stored in the file named `_`.
 
     files_with_metadata
     ├── .teflon
@@ -172,8 +172,6 @@ It is fairly simple how we store metadata about files in Teflon. Metadata for fi
     │   └── video_2.mov._            # metadata about 'video_1.mov'
     ├── video_1.mov
     └── video_2.mov
-
-It's important to mention, that to comply to our commitment, intrinsic or embedded metadata is also not duplicated into the metadata files. Instead when Teflon collects all the metadata about a file it merges the two sources. The rules are simple: intrinsic values coming from the files have precedence over metadata with the same name form the metadata files, while metadata defined in the metadata files have precedence over embedded metadata in the file itself.
 
 ### Benefits
 
@@ -215,7 +213,15 @@ Teflon is implemented in Go as one executable called `teflon`. The `teflon` exec
 * `version`: create and retrieve saved versions of objects
 * `status`: prints information about the Teflon instance
 
-### Moving files with metadata: `teflon mv`
+### Managing metadata: `teflon meta`
+
+By default `teflon meta <target>` prints the metadata belonging to the *target*, which is a path to a file-system object.
+
+#### Setting metadata: `teflon meta set`
+
+We can add new key value pairs to the metadata of a file with `teflon meta set key:value <target>`.
+
+### Moving files with metadata: `teflon move`
 
 The `teflon mv` command moves teflon objects from one place to another. It is also used to rename objects with or without moving them to another location. Since objects in Teflon are files with metadata, moving objects means moving files with the metadata files belonging to them. The syntax is intentionally similar to the familiar `mv` command of Unix-like systems. In fact if there is no Teflon metadata associated to a file `teflon mv` will behave like standard `mv`.
 
@@ -249,9 +255,9 @@ A common Teflon workflow looks like the following:
 
 1. Meta-data is assigned to media files by people
 1. Files are processed automatically based on the meta-data
-1. Processed files get transferred to facilities by synchronization
-1. Facilities sync back files that they've been worked on
-1. Files picked up, processed and metadata is updated based on the new files
+1. Processed files get transferred to facilities
+1. Facilities transfer files back that they've been worked on
+1. Files picked up, processed and metadata is updated *upstream* based on the new files
 1. The cycle restarts
 
 Usually a Teflon project is configured to have a *central server* with storage and compute capacity assigned to it. The central server is managed by the post-production supervisor. Different facilities connect to this central server through synchronized directories. Every facility has its own *in* and *out* directory, so they only see files needed for their particular work.

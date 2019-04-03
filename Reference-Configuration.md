@@ -6,7 +6,7 @@ Teflon is a *framework* that allows its users to express project structure and l
 
 ## General Naming Conventions
 
-Naming conventions are **recommendations**, in this configuration they are not mandatory in the sense that the system is designed to handle situations breaking these conventions, and doesn't use these properties for automation. When the time comes we will investigate the possibilities of *enforcing* these conventions, like `gofmt` does with Go source files. 
+Naming conventions are **recommendations**, they are not mandatory in the sense that the system is designed to handle situations breaking these conventions, and doesn't use these properties for automation. When the time comes we will investigate the possibilities of *enforcing* these conventions, like `gofmt` does with Go source files. 
 
 ### Spaces
 

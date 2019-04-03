@@ -14,11 +14,7 @@ Spaces in file names are allowed, so it's the user's decision to use them or not
 
 ### Directory Naming
 
-Directory names that has the same *main role* independently to their location start with a lowercase letter. For example every shot directory has a `comp` directory in it, and it always used for holding compositions for a given shot. In other words it has a shared meaning that says: *this is the directory to look for composition files*. If a directory is named `tif`, it *means* that this directory holds image files in tiff format. On the other hand a directory named `Tif` is a directory that holds information *about* the tif format itself.
-
-On the other hand directory names starting with an uppercase letter refer to directories containing one-off objects. For example a directory called `Sc001` holds files for *scene number one*. Other projects can have directories with the exact same name, but they will refer to a different entities.
-
-The differentiate the two kinds are not always straightforward. The rule of thumb is, that if a name occurs *literally* in an *automation rule* it probably starts with a lowercase letter.
+Directory names that express function instead of identity start with a lowercase letter, and file names that express identity start with uppercase.
 
 ### File Naming
 
@@ -38,26 +34,49 @@ This configuration uses a *scene-shot-take* based naming convention which is inh
 
 ## Project Structure
 
-### Cinematic Objects
+### Cinematic Entities
 
 * **show**: highest cinematic level, only representing administration
 * **series**: a sequence of *films*
-* **film**: a sequence of *scenes*, abbreviated as `Fl` in file names 
+* **film**: a sequence of *scenes*, abbreviated as `Fm` in file names 
 * **scene**: a sequence of shots, abbreviated as `Sc` in file names
 * **shot**: a camera setting covering a part of a scene, abbreviated as `Sh` in file names
 * **take**: a recorded attempt of a *shot*, abbreviated as `Tk` in file names
 * **clip**: a continuous segment of a *take*, abbreviated as `Cl` in file names
+* **vfx clip**: a continuous segment of a *take* including vfx elements or edits, abbreviated as `Vfx` in file names
 * **base**: a *take* that a shot is based on primarily
 * **plate**: a visual component of a composition that makes up a shot
 
 Cinematic objects are usually represented by directories in the file-system. For example *shots* are represented by directories named `Sh_<num>` usually under a *scene* directory named `Sc_<num>`.
 
-### The Project Root
+#### File and Directory Names of Cinematic Entities
+
+Sometimes we need to identify cinematic entities in a directory hierarchy, while sometimes we need to identify them in filenames. In this config we use an abbreviation and numbering system to consistently represent cinematic objects both as a hierarchy and as filenames. For example we want to break our *scene* directories into *shot* directories. The path to a shot will look like: $SHOT/Sc_2/Sh_7. When we want to make a video rendering of a shot it will be named `Sc_2_Sh_7.mp4`. We always use the same abbreviations, so there is no ambiguity. Basically we just change the directory separators to underscores.
+
+### The Show Root
 
 In this configuration a project root has the following structure:
 
-* `in`: directory, incoming files
-* `out`: directory, outgoing files
-* `asset`: digital assets of the project
+* `teflon`: Administrative information, a *show* is an administration unit, so the presence of this directory indicates that the parent directory holding `teflon` is the *show root*. Some behavior regarding this directory is hardwired into teflon, but the actual name can be overridden by configuration.
+* `in`: Directory for incoming files. If someone is getting a file, I doesn't already knows where it exactly belongs can put it here. It's a shared responsibility of the show contributors to *not* reference files from this directory, but move the files where they belong instead, and reference them from there. Directories below the show root in the file hierarchy can have their own `in` directories, and they can be configured to propagate upwards.
+* `out`: Directory for outgoing files of the show. Also can appear on lower levels too with upward propagation.
+* `asset`: Directory for the digital assets of the project. Also can appear on lower levels too especially in cinematic entities. Upward propagation is even more useful in this case.
 
-### Directory Names
+### Special Directory Names
+
+
+
+#### In Asset Directory
+
+* `dailies`: camera footage from the shooting
+* `script`: scripts and journals of the show and the shooting
+* `edit`: editing data of the show
+* `still`: still images
+* `app`: application specific assets
+
+#### In Cinematic Entities
+
+* `comp`: composition files, like Nuke or Fusion scripts
+* `cgi`: 3d scene files, like Houdini or Maya scenes
+* `plate`: plates of the cinematic entity referenced by the compositions
+* `camera`: camera data

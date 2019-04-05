@@ -215,7 +215,7 @@ We can argue that metadata is more vulnerable to corruption in this setup, since
 Another drawback is that we need to implement our own search facility instead of using a database's one.
 
 
-## Workflow Patterns
+## Configuration
 
 A common Teflon workflow looks like the following:
 

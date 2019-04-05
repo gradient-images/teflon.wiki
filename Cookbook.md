@@ -24,6 +24,12 @@ ffprobe -hide_banner video_file.mov
 ffmpeg -h encoder=hevc_nvenc
 ```
 
+### Converting sequence to DNxHD for editing
+
+```shell
+ffmpeg -i h264/test.mov -c:v dnxhd -b:v 36M test.mov
+```
+
 ### Converting sequence to VP9
 
 #### One pass, keyframe-every frame

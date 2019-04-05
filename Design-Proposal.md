@@ -145,6 +145,7 @@ Teflon should be able to serve VFX heavy feature length movies. It also tries to
 Teflon is implemented in Go as one executable called `teflon`. The `teflon` executable has several sub-commands for different tasks:
 
 * `meta`: manipulate meta-data on objects
+* `new`: create new Teflon objects from *templates*
 * `move`: move files with meta-data
 * `copy`: copy files with meta-data
 * `remove`: remove files with meta-data
@@ -152,7 +153,6 @@ Teflon is implemented in Go as one executable called `teflon`. The `teflon` exec
 * `list`: list objects and files
 * `cook`: fulfill automation contracts
 * `share`: start and stop file sharing between devices
-* `make`: create new Teflon objects based on *templates*
 * `transform`: run a *transformation* on a file
 * `serve`: run Teflon as a server process
 * `status`: examine of status of objects
@@ -160,56 +160,8 @@ Teflon is implemented in Go as one executable called `teflon`. The `teflon` exec
 * `version`: create and retrieve saved versions of objects
 * `status`: prints information about the Teflon instance
 
-### Managing metadata: `teflon meta`
 
-By default `teflon meta <target..>` prints the metadata belonging to the *target* files.
-
-```
-$ teflon meta .                     # prints the metadata of the current directory
-$ teflon meta *.exr                 # prints the metadata of all the exr files in the current directory
-$ teflon meta $SHOW/Sc_*/asset      # prints the metadata of all shot's asset directory (Reference Configuration)
-```
-
-#### Setting metadata: `teflon meta set`
-
-We can add new key value pairs to the metadata of one or more files with `teflon meta set -d key:value <target..>`. We can add multiple data entries by providing more`-d` flags or by giving a comma separated list to a `-d` flag.
-
-```
-$ teflon meta set -d scene:13 .                    # sets the user metadata entry 'scene' to value '13' of '.'
-$ teflon meta set -d scene:13 -d shot:4 .          # sets 'scene' to '13' and 'shot' to 4 of '.'
-$ teflon meta set -d scene:13,shot:4 .             # same as above
-$ teflon meta set -d "author:Klgore Trout" *.exr   # sets 'author' to 'Kilgore Trout' for all exr files in '.'
-```
-
-### Moving files with metadata: `teflon move`
-
-The `teflon mv` command moves teflon objects from one place to another. It is also used to rename objects with or without moving them to another location. Since objects in Teflon are files with metadata, moving objects means moving files with the metadata files belonging to them. The syntax is intentionally similar to the familiar `mv` command of Unix-like systems. In fact if there is no Teflon metadata associated to a file `teflon mv` will behave like standard `mv`.
-
-    teflon mv source destination
-
-As always Teflon will do everything to keep the system in a consistent state. These are the steps Teflon will do in order to achieve this:
-
-1. Checks if the source is a file or directory. If it's a directory it will simply move it.
-1. Checks if the file has a corresponding metadata file. If it does not, it will simply move it.
-1. Checks if the destination dir has a `.teflon` dir. If not creates it.
-1. Moves the metadata file into the `.teflon` dir in the destination folder.
-1. Moves the file into the destination folder.
-
-If any error occurs during these steps it rolls back the changes it made before.
-
-### Copying files with metadata: `teflon cp`
-
-Copying files with metadata done by the `teflon cp` command, which works in a similar fashion as `teflon mv`. It behaves almost exactly as `cp`, but if a corresponding metadata file is present it copies that too. It differs from `cp` in the followings:
-
-* It checks beforehand if there is enough space on the target file-system. This check can be turned off.
-* If the copy is interrupted it removes the partial copy. This cleanup can be turned off.
-
-### Listing files and directories: `teflon ls`
-
-Like all basic file operation `teflon ls` also tries to stay as similar to the system's own `ls` as possible. The main difference is that Teflon's `ls` can handle file sequences as one entry, instead of listing all the files constituteing the sequence, and that it can display and sort objects based on the metadata belonging to the files.
-
-
-## Teflon and the file-system
+## Teflon and the File-System
 
 Teflon is file-system oriented: it *processes* files, *transfers* files and it *manages metadata* of *files*. The fact that there is **no** database server that holds the system together is more than an implementation detail. There are several reasons why we choose this design. This section explains the reasoning behind this decision.
 

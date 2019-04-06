@@ -21,6 +21,6 @@ The Teflon primitives are:
 * **rule**: a *pattern*-*transformation* pair that can be evaluated automatically
 * **device**: a network attached computer that runs Teflon
 * **share**: a one-way synced folder between devices
-* **template**: a folder structure the can be used to instantiate objects
+* **prototype**: a folder structure the can be used as a template for instantiating objects
 * **version**: a saved version of an object
 

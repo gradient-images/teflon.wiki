@@ -11,6 +11,7 @@ Welcome to the Teflon Glossary! Film post-production has its own lingo which is 
 
 The Teflon primitives are:
 
+* *show*: highest level of administrative unit, similar to a *project* in other systems 
 * *object*: a file or directory with assigned Teflon metadata
 * *sequence*: a group of numbered files that can be handled as one logical entity
 * *transformation*: a deterministic transformation of files, like conversion, rendering, etc.

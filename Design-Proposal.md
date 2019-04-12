@@ -50,39 +50,41 @@ We also see promising mitigation paths to overcome the drawbacks. For example us
 
 ### Metadata
 
-Teflon's generic, format agnostic metadata facility is the single most important part of the system. Teflon's other services are relying heavily on this metadata facility, since every configuration (logic) is stored there. For example in Teflon sharing a directory with another device is done by adding some metadata to the directory itself.
+Teflon's generic, format agnostic metadata facility is the single most important part of the system, because other services are relying heavily on metadata, since configuration (logic) is stored here. For example, sharing a directory with another device is done by adding some metadata to the directory itself. Teflon monitors the file-system for changes and picks up actions that triggers a change in the state of the system.
 
 Here are some of the most important basic facts about the metadata facility:
 
-* both directories and files can have Teflon metadata attached to it
-* metadata is stored in separate files
-* some file formats support metadata but that is different from Teflon metadata
-* metadata stored in the files can be copied to the Teflon metadata with different rules for managing changes
-* reading metadata is lazily evaluated, thus the metadata facility doesn't depend on the Teflon server
-* reading metadata **always** checks if the metadata file is newer than the file it refers to
-* hash of the base file is stored in the metadata
-* if base file is newer than the meta file the hash gets calculated and metadata only updates if new hash differs from the old
-* reading metadata **only** opens the file if it's newer than the metadata file, or if the metadata file doesn't exist
+* Both directories and files can have *Teflon metadata* attached to it.
+* Metadata is stored in separate files from the base file, but in its close proximity, thus copying a directory copies its metadata with it.
+* Some file formats support *embedded metadata* but that is different from Teflon metadata.
+* Embedded metadata can be copied to Teflon metadata. Rules can be defined to manage changes
+* The metadata facility doesn't need a running Teflon server process. Reading metadata is lazily evaluated.
+* Reading metadata *always* checks if the metadata file is newer than the file it refers to.
+* A hash of the base file is *always* stored in Teflon metadata.
+* Reading metadata **only** opens the file if it's newer than the metadata file, or if the metadata file doesn't exist.
+* If base the base file is newer than the *meta file*, the hash gets recalculated and embedded metadata only updates if new hash differs from the old.
+* The meta file is Protobuf message.
 
-Teflon metadata is always stored in a directory called `.teflon`. Every directory that either has metadata, or any of its files has metadata has a `.teflon` dir. The directory's own metadata is stored in a file called `_` in it. For example `something/.teflon/_` stores metadata relating to the directory `something`. Files' metadata is stored in files with the same name it refers to with the `._` extension appended to it. So `frames/.teflon/0001.exr._` sores metadata about `frames/0001.exr`.
+Teflon metadata is always stored in a directory called `.teflon`. Every directory that either has metadata, or any of its files has metadata has a `.teflon` dir. The directory's own metadata is stored in a file called `_` in it. For example `something/.teflon/_` stores metadata relating to the directory `something`. Files' metadata is stored in files with the same name it refers to with the `._` extension appended to it. So `frames/.teflon/0001.exr._` stores metadata about `frames/0001.exr`.
 
 There are three classes of Teflon metadata:
 
 * intrinsic
-* file
+* embedded
 * user
 
 **Intrinsic** metadata is maintained by the system and can not be modified by the user directly. For example resolution of an image is *intrinsic*, because it only changes when the base file changes. These attributes are always managed by the system.
 
-**File** metadata is the extra metadata contained in the base file itself by the file format's metadata facility. When metadata is assembled by Teflon these attributes are initialized by the system.
+**Embedded** metadata is the extra metadata contained in the base file itself by the file format's metadata facility. When metadata is assembled these attributes are usually copied to the meta file by the system.
 
 **User** metadata is everything that the user attaches to the base file. By default when a file's metadata gets read, *user* metadata overrides *file* metadata.
 
 #### Accessing Metadata
 
-Metadata accessing metadata of a base file involves the following steps:
+Accessing metadata of a file involves the following steps:
 
-* File-system metadata (stat) of the base and meta file gets read.
+* Read file-system metadata (stat) of the base file.
+* Read file-system metadata (stat) of the meta file.
 * If meta file is newer than base file:
   * Read and evaluate meta from meta file.
 * Else (if base is newer):
@@ -99,6 +101,8 @@ Metadata accessing metadata of a base file involves the following steps:
 #### Metadata Evaluation
 
 In Teflon metadata is hierarchical. Subdirectories and files inherit the metadata of the directory that contains them. To avoid pollution only fields with all capital names are inherited. Inherited values are always overridden by local metadata, possibly based on the inherited value.
+
+We plan to use [Common Expression Language](https://github.com/google/cel-spec/blob/master/doc/intro.md) for expressions in metadata.
 
 
 ### Sequences

@@ -31,7 +31,7 @@ $ teflon meta set -d "author:Klgore Trout" *.exr   # Sets 'author' to 'Kilgore T
 SYNOPSIS: teflon new [-p <proto>] target [targets...]
 ```
 
-The `teflon new` command creates a Teflon object based on a *prototype*. If no explicit prototype is defined with the `-p` or `--proto` flag, Teflon will infer the prototype from the filename.
+The `teflon new` command creates a Teflon object based on a *prototype*. It *target* already exists the command will abort. If an explicit prototype is not defined with the `-p` or `--proto` flag, Teflon will infer the prototype from the filename.
 
 Prototypes are stored and looked for in the *show's* *proto directory*. In the *Reference Configuration* it is at `$SHOW/asset/proto`. The exact location is defined in the show direcory's metadata, under the `PROTO_DIR` key.  
 
@@ -51,4 +51,4 @@ The `teflon show` command prints the metadata belonging to the show the *target*
 SYNOPSIS: teflon show new [-p <proto>] target [targets...]
 ```
 
-The `teflon show new` command creates new shows from a *show prototype*. *Show prototypes* are stored in the *Teflon root* directory, under `.teflon_root/show_proto`. If no explicit prototype is selected with the `-p` flag Teflon will use the prototype named `Default`.
+The `teflon show new` command creates new shows from a *show prototype*. If *target* already exists the command will abort. *Show prototypes* are stored in the *Teflon root* directory, under `.teflon_root/show_proto`. If no explicit prototype is selected with the `-p` flag Teflon will use the prototype named `Default`.

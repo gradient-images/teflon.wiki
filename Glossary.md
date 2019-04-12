@@ -3,9 +3,8 @@ Welcome to the Teflon Glossary! Film post-production has its own lingo which is 
 ## General Terms
 
 * **directory**, **folder**: file-system structures capable of holding other *files* and *directories*. The terms *directory* and *folder* are interchangeable, they have no semantic differences.
-* **sequence**, **file sequence**: a set of files in the same directory sharing the same file-name and extension, only differing in a numerical index. The index is the last syntactically separable number in the file name.
 * **metadata**: Teflon metadata. Teflon has its own way of storing metadata somewhat independently of the directory or file the data belongs to. When we dont qualify otherwise we refer to Teflon metadata.
-* **file metadata**: some file formats have their own way of storing metadata. When metadata is coming from a file directly we refer to it as *file metadata*. 
+* **embedded metadata**: some file formats have their own way of storing metadata. When metadata is coming from a file directly we refer to it as *file metadata*. 
 
 ## Objects
 
@@ -14,6 +13,7 @@ The Teflon primitives are:
 * **show**: highest level of administrative unit, similar to a *project* in other systems 
 * **object**: a file or directory with assigned Teflon metadata
 * **sequence**: a group of numbered files that can be handled as one logical entity
+* **tglob**: Teflon globbing syntax
 * **transformation**: a deterministic transformation one or more files to another file or files. Conversions, renderings can be think of as *transformations*.
 * **transformer**: a program that can execute a transformation on objects
 * **dependency**: files that a transformation's output depends on

@@ -48,7 +48,7 @@ The `teflon show` command prints the metadata belonging to the show the *target*
 ### `teflon show new` - Creates New Shows from Show Prototypes
 
 ```shell
-SYNOPSIS: teflon show [-p <proto>] target [targets...]
+SYNOPSIS: teflon show new [-p <proto>] target [targets...]
 ```
 
 The `teflon show new` command creates new shows from a *show prototype*. *Show prototypes* are stored in the *Teflon root* directory, under `.teflon_root/show_proto`. If no explicit prototype is selected with the `-p` flag Teflon will use the prototype named `Default`.

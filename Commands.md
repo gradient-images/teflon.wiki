@@ -1,6 +1,6 @@
 The `$TEFLON` environment variable must be set to point to the teflon root directory. The Teflon root is the directory under Teflon management. The Teflon root directory must contain a directory called `.teflon_root` which holds the configuration for the local Teflon installation.
 
-## `teflon meta` - Managing Metadata
+### `teflon meta` - Managing Metadata
 
 ```shell
 SYNOPSIS: teflon meta target [target...]
@@ -25,7 +25,7 @@ $ teflon meta set -d scene:13,shot:4 .             # Same as above.
 $ teflon meta set -d "author:Klgore Trout" *.exr   # Sets 'author' to 'Kilgore Trout' for all exr files in '.' .
 ```
 
-## `teflon new` - Creates New Teflon Objects from Prototypes
+### `teflon new` - Creates New Teflon Objects from Prototypes
 
 ```shell
 SYNOPSIS: teflon new [-p <proto>] target [targets...]
@@ -37,7 +37,7 @@ Prototypes are stored and looked for in the *show's* *proto directory*. In the *
 
 There are two rules for *type inference* based on the target's name. First the target name gets split before the first underscore character, and the first part is looked up in the proto directory. If there is no underscores in the target name than the whole name gets matched. For example `teflon new Sc_1` will look for a proto named `Sc`, while `teflon new camera` will look for a proto named `camera`.
 
-## `teflon show` - Prints Show Metadata
+### `teflon show` - Prints Show Metadata
 
 ```shell
 SYNOPSIS: `teflon show [target]

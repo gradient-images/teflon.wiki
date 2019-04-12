@@ -1,8 +1,14 @@
+The `$TEFLON` environment variable must be set to point to the teflon root directory. The Teflon root is the directory under Teflon management. The Teflon root directory must contain a directory called `.teflon_root` which holds the configuration for the local Teflon installation.
+
 ## `teflon meta` - Managing Metadata
 
-By default `teflon meta <target..>` prints the metadata belonging to the *target* files.
-
+```shell
+SYNOPSIS: teflon meta target [target...]
 ```
+
+Without any subcommand `teflon meta <target>` prints the metadata defined for *target*.
+
+```shell
 $ teflon meta .                     # prints the metadata of the current directory
 $ teflon meta *.exr                 # prints the metadata of all the exr files in the current directory
 $ teflon meta $SHOW/Sc_*/asset      # prints the metadata of all shot's asset directory (Reference Configuration)
@@ -19,32 +25,30 @@ $ teflon meta set -d scene:13,shot:4 .             # Same as above.
 $ teflon meta set -d "author:Klgore Trout" *.exr   # Sets 'author' to 'Kilgore Trout' for all exr files in '.' .
 ```
 
-## `teflon move` - Moving Files with Metadata
-
-The `teflon move` command moves teflon objects from one place to another moving belonging metadata with them. It is also used to rename objects. The syntax and behavior is intentionally similar to the `mv` unix command.
+## `teflon new` - Creates New Teflon Objects from Prototypes
 
 ```shell
-teflon move file.exr ..      # Moves 'file.exr' to the parent directory.
+SYNOPSIS: teflon new [-p <proto>] target [targets...]
 ```
 
-As always Teflon will do everything to keep the system in a consistent state. These are the steps Teflon will do in order to achieve this:
+The `teflon new` command creates a Teflon object based on a *prototype*. If no explicit prototype is defined with the `-p` or `--proto` flag, Teflon will infer the prototype from the filename.
 
-1. Checks if the source is a file or directory. If it's a directory it will simply move it.
-1. Checks if the file has a corresponding metadata file. If it does not, it will simply move it.
-1. Checks if the destination dir has a `.teflon` dir. If not creates it.
-1. Moves the metadata file into the `.teflon` dir in the destination folder.
-1. Moves the file into the destination folder.
+Prototypes are stored and looked for in the *show's* *proto directory*. In the *Reference Configuration* it is at `$SHOW/asset/proto`. The exact location is defined in the show direcory's metadata, under the `PROTO_DIR` key.  
 
-If any error occurs during these steps it rolls back the changes it made before.
+There are two rules for *type inference* based on the target's name. First the target name gets split before the first underscore character, and the first part is looked up in the proto directory. If there is no underscores in the target name than the whole name gets matched. For example `teflon new Sc_1` will look for a proto named `Sc`, while `teflon new camera` will look for a proto named `camera`.
 
-## `teflon copy` - Copying Files with Metadata
+## `teflon show` - Prints Show Metadata
 
-Copying files with metadata done by the `teflon copy <source..> <destination>` command. It behaves almost exactly as the `cp` unix command, but if a corresponding metadata file is present it copies that too. 
+```shell
+SYNOPSIS: `teflon show [target]
+```
 
-* It checks beforehand if there is enough space on the target file-system. This check can be turned off.
-* If the copy is interrupted it removes the partial copy. This cleanup can be turned off.
+The `teflon show` command prints the metadata belonging to the show the *target* belongs to. If *target* is omitted the current directory is considered as the target.
 
-## `teflon ls` - Listing Files, Directories and Sequences: 
+### `teflon show new` - Creates New Shows from Show Prototypes
 
-Like all basic file operation `teflon ls` also tries to stay as similar to the system's own `ls` as possible. The main difference is that Teflon's `ls` can handle file sequences as one entry, instead of listing all the files constituteing the sequence, and that it can display and sort objects based on the metadata belonging to the files.
+```shell
+SYNOPSIS: teflon show [-p <proto>] target [targets...]
+```
 
+The `teflon show new` command creates new shows from a *show prototype*. *Show prototypes* are stored in the *Teflon root* directory, under `.teflon_root/show_proto`. If no explicit prototype is selected with the `-p` flag Teflon will use the prototype named `Default`.

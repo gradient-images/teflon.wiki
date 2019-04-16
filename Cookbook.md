@@ -79,12 +79,18 @@ ffmpeg -ss 16.333333 -i test_video.mov \
     -t 7.083333 test_sequence.%06d.tif
 ```
 
-## OpenImageIO Recepies
+## 2. OpenImageIO Recepies
 
 ### Getting image info in XML
 
 ```shell
 oiiotool --info:format=xml -v test_image.jpg
+```
+
+### Converting a jpg proxy
+
+```shell
+oiiotool test.1-100%d.tif --quality 95 --resize 50% -o jpg/test.1-100%d.jpg
 ```
 
 ### Converting temporary TIF sequence from EXR

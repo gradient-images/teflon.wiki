@@ -26,43 +26,51 @@ File extensions are lowercase and conventionally three characters long.
 
 #### Sequence Numbers
 
-Sequence numbers are preceded with `.` and are not padded, like in `example.1.tif`. While it is trivial to set up a project wide padding scheme, we decided to stick to this simpler convention for several reasons. We see frame padding as a solution to a problem that is solvable by other techniques.
+Sequence numbers are preceded with `.` and are **not padded with zeroes**, like in `example.1.tif`. We decided to stick to this simple convention for several reasons. We are confident that frame padding is a solution to a problem that is solvable by other techniques. We use frame padding only to help some dump display algorithms sort the file sequence correctly. By using more sophisticated sort algorithms we can eliminate this necessity, and we gain a lot by this move.
 
-### Cinematic Structures
+### Cinematic Object Types
 
 * **show**: highest cinematic level, only representing administration
-* **series**: a sequence of *films*, abbreviated as `Se` in file names
-* **film**: a sequence of *scenes*, abbreviated as `Fm` in file names 
+* **series**: a sequence of *films*, abbreviated as `Season` in file names
+* **film**: a sequence of *scenes*, abbreviated as `Film` in file names 
 * **scene**: a sequence of shots, abbreviated as `Sc` in file names
 * **shot**: a camera setting covering a part of a scene, abbreviated as `Sh` in file names
 * **take**: a recorded attempt of a *shot*, abbreviated as `Tk` in file names
 * **clip**: a continuous segment of a *take*, abbreviated as `Cl` in file names
-* **vfx clip**: a continuous segment of a *take* including vfx elements or edits, abbreviated as `Vfx` in file names
-* **base**: a *take* that a shot is based on primarily
+* **vfx clip**: a continuous segment of a *take* including VFX elements or edits, abbreviated as `Vfx` in file names
+* **base**: a *take* that a VFX shot is based on primarily
 * **plate**: a visual component of a composition that makes up a shot
 
-Cinematic structures are usually represented by directories in the file-system. For example *shots* are represented by directories named `Sh_<num>` usually under a *scene* directory named `Sc_<num>`.
+Cinematic structures are usually represented by directories in the file-system. For example *shots* are represented by directories named `Sh_<num>`. Usually *shots* reside in a *scene* directory named `Sc_<num>`, but this is not mandatory. For example
 
 #### File and Directory Names of Cinematic Structures
 
-Sometimes we need to identify cinematic structures by a directory hierarchy, while other times we need to identify them by filenames. In this config we use an abbreviation and numbering system to consistently represent cinematic objects both as a hierarchy and in filenames. Lets say we want to break up our *scene* directories into *shot* directories. The path to a shot will look like: $SHOT/Sc_2/Sh_7. When we want to make a video rendering of a shot it will be named `Sc_2_Sh_7.mp4`. We always use the same abbreviations, so there is no ambiguity. Basically we just change the directory separators to underscores.
+Sometimes we need to identify cinematic structures by a directory hierarchy, while other times we need to identify them by filenames. In this config we use an abbreviation and numbering system to consistently represent cinematic objects both as a hierarchy and in filenames.
 
-#### Free Style Cinematic Structures
-
-This config doesn't force you to use a strict hierarchy, and it doesn't check if the hierarchy is valid. 
+Lets say we want to break up our *scene* directories into *shot* directories. The path to a shot will look like: `.../Sc_2/Sh_7`. When we want to make a video rendering of a shot it will be named `Sc_2_Sh_7.mp4`. We always use the same abbreviations, so there is no ambiguity. Basically we just replace the directory separators to underscores.
 
 ## Project Structure
 
 ### The Show Root
 
-In this configuration a project root has the following structure:
+The show root has the *type* `show`. This is the highest level of administration. It has four visible directories in it: `in`, `out`, `asset` and `show`. `tree -L 1 .` in the show root of a newly created directory will look like this:
 
-* `teflon`: Administrative information, a *show* is an administration unit, so the presence of this directory indicates that the parent directory holding `teflon` is the *show root*. Some behavior regarding this directory is hardwired into teflon, but the actual name can be overridden by configuration.
-* `in`: Directory for incoming files. If someone is getting a file, I doesn't already knows where it exactly belongs can put it here. It's a shared responsibility of the show contributors to *not* reference files from this directory, but move the files where they belong instead, and reference them from there. Directories below the show root in the file hierarchy can have their own `in` directories, and they can be configured to propagate upwards.
-* `out`: Directory for outgoing files of the show. Also can appear on lower levels too with upward propagation.
-* `asset`: Directory for the digital assets of the project. Also can appear on lower levels too especially in cinematic entities. Upward propagation is even more useful in this case.
+```
+.
+├── asset
+├── in
+├── out
+└── show
+```
 
-### Special Directory Names
+* `asset`: Directory for the digital assets of the project, like show prototypes, dailies, still images, etc. 
+* `in`: Directory for incoming files. If someone is getting a file, he or she may not already know where it exactly belongs, so he or she can put it here. It's a shared responsibility of the show's contributors to *not* reference files from this directory, but move the files where they belong instead, and reference them from there.
+* `out`: Directory for outgoing files of the show.
+* `show`: Directory for the cinematic objects composing the show. If a show is a film then the type of this folder will be set correspondingly.
+
+
+
+### Other prototypes
 
 
 

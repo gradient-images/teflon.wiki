@@ -31,7 +31,7 @@ Sequence numbers are preceded with `.` and are not padded, like in `example.1.ti
 ### Cinematic Structures
 
 * **show**: highest cinematic level, only representing administration
-* **series**: a sequence of *films*
+* **series**: a sequence of *films*, abbreviated as `Se` in file names
 * **film**: a sequence of *scenes*, abbreviated as `Fm` in file names 
 * **scene**: a sequence of shots, abbreviated as `Sc` in file names
 * **shot**: a camera setting covering a part of a scene, abbreviated as `Sh` in file names

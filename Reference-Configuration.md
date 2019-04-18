@@ -6,6 +6,10 @@ All that said Teflon do have some logic hard wired into the system. This documen
 
 **This document is under heavy development, with frequent updates. If you have questions come and chat with us on [Gitter](https://gitter.im/teflon-ppp/community). If you have remarks, suggestions or ideas, please create an issue.**
 
+## The Workflow
+
+In this section we describe the workflow we want aid with this configuration.
+
 ## General Naming Conventions
 
 Naming conventions are **recommendations**, they are not mandatory in the sense that the system is designed to handle situations breaking these conventions, and doesn't use these properties for automation logic. 
@@ -14,21 +18,34 @@ Naming conventions are **recommendations**, they are not mandatory in the sense 
 
 Spaces in file names are allowed, so it's the user's decision to use them or not. Spaces look better in graphical user interfaces, but can cause minor escaping headaches on the command line. Teflon's approach toward spaces is that they should not cause any problems, and by using ZSH auto completion the user can automate escaping on the command line easily.
 
-### Directory Naming
+### Directory Names
 
 Directory names that express **function** start with a **lowercase** letter, and directory names that express **identity** start with **uppercase**.
 
-### File Naming
+### File Names
 
 The first letter of files doesn't have an implied meaning like directory names, the capitalization of the first letter of files is meaningless.
+
+#### Sequence Numbers
+
+Sequence numbers are preceded with `.` and are **not padded with zeroes**, like in `example.1.tif`. We decided to stick to this simple convention for several reasons. We are confident that frame padding is a solution to a problem that is solvable by other techniques. We use frame padding only to help some dump display algorithms sort the file sequence correctly. By using more sophisticated sort algorithms we can eliminate this necessity, and we gain a lot by this move.
 
 #### Extensions
 
 File extensions are lowercase and conventionally three characters long. Please use the canonical extensions, since the configuration is using them as a hint of the file type.
 
-#### Sequence Numbers
+#### Versions
 
-Sequence numbers are preceded with `.` and are **not padded with zeroes**, like in `example.1.tif`. We decided to stick to this simple convention for several reasons. We are confident that frame padding is a solution to a problem that is solvable by other techniques. We use frame padding only to help some dump display algorithms sort the file sequence correctly. By using more sophisticated sort algorithms we can eliminate this necessity, and we gain a lot by this move.
+Versions signatures are always at the end of the base filename before the sequence number and/or the file extension. Version numbers are integer numbers preceded with a lowercase `v`. Version signatures can have a note appended after the version number. The following is a list of valid versions of objects:
+
+```
+Sc_4_Sh_3_Vfx_1_v1_scetch.mp4
+Sc_4_Sh_3_Vfx_1_v2_still_not_there.mp4
+Sc_4_Sh_3_Vfx_1_v3_almost.1234.exr
+Sc_4_Sh_3_Vfx_1_v4.mp4
+```
+
+For further discussion of versioning mechanics please read the [Versioning](#versioning) section.
 
 ## Object Types
 
@@ -81,11 +98,7 @@ The show root has the *type* `show`. This is the highest level of administration
 * `out`: Directory for outgoing files of the show.
 * `show`: Directory for the cinematic objects composing the show. If a show is a film then the type of this folder will be set correspondingly.
 
-
-
 ### Other prototypes
-
-
 
 #### In Asset Directory
 
@@ -101,3 +114,7 @@ The show root has the *type* `show`. This is the highest level of administration
 * `cgi`: 3d scene files, like Houdini or Maya scenes
 * `plate`: plates of the cinematic entity referenced by the compositions
 * `camera`: camera data
+
+## Versioning
+
+Teflon currently does not provide a native versioning facility, instead it uses a set of conventions to let the user save states of objects.

@@ -8,7 +8,19 @@ All that said Teflon do have some logic hard wired into the system. This documen
 
 ## The Workflow
 
-In this section we describe the workflow we want aid with this configuration.
+In this section we describe the workflow we want aid with this configuration. This workflow is a somewhat general workflow for live action films with considerable VFX shots in it. The basic workflow consists of the following steps:
+
+0. Assigning cinematic metadata to dailies based on the clapperboard.
+0. Renaming camera files to mirror the clapperboard data.
+0. Convert dailies to the review and edit formats.
+0. Transfer edit and review files to concerned parties.
+0. Get XML file containing the edit decisions with flags on VFX shots.
+0. Based on the XML create cinematic objects and convert necessary clips to VFX format.
+0. Convert versions of VFX shots to review and edit formats and transfer them to concerned parties.
+0. When XML's state is close enough to final comform it for grading.
+0. When grading is finished master the film, and create delivery formats.
+
+One of the main goals of teflon to make this workflow as flexible as possible: a change in the edit list must cause minimal hardship for the artist working on the shots. This goal is achieved by automated tools and conventions that the users must understand.
 
 ## General Naming Conventions
 

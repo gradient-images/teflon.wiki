@@ -1,6 +1,8 @@
 Until we have an useful implementation of Teflon, we can still use the tools that Teflon is designed to work with. This cookbook is a list of commands and options that proved to be useful in our work.
 
-## 1. FFmpeg recepies
+## FFmpeg Recepies
+
+This section collects recepies regarding the [FFmpeg](https://ffmpeg.org/documentation.html) utility. FFmpeg's strength lies in the ability to process video stream formats and it's weakness is the lack of outputting floatingpoint images and coherent color correction.
 
 ### General option notes
 
@@ -79,7 +81,13 @@ ffmpeg -ss 16.333333 -i test_video.mov \
     -t 7.083333 test_sequence.%06d.tif
 ```
 
-## 2. OpenImageIO Recepies
+## Oiiotool Recepies
+
+This section collects recepies regarding the [OpenImageIO](https://ffmpeg.org/documentation.html)'s `oiiotool` utility. Oiiotools' strength is the handling of sequences of still images and the integration of OpenColorIO, while it's weakness is the lack of professional support of video stream formats.
+
+### General option notes
+
+* `-d`: Sets the data format, for example `uint8`.
 
 ### Getting image info in XML
 

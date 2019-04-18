@@ -28,11 +28,14 @@ File extensions are lowercase and conventionally three characters long.
 
 Sequence numbers are preceded with `.` and are **not padded with zeroes**, like in `example.1.tif`. We decided to stick to this simple convention for several reasons. We are confident that frame padding is a solution to a problem that is solvable by other techniques. We use frame padding only to help some dump display algorithms sort the file sequence correctly. By using more sophisticated sort algorithms we can eliminate this necessity, and we gain a lot by this move.
 
-### Cinematic Object Types
+## Object Types
 
-* **show**: highest cinematic level, only representing administration
-* **series**: a sequence of *films*, abbreviated as `Season` in file names
+The proto directory is at `$SHOW/asset/proto`, and all types are declared there.
+
+### Cinematic Types
+
 * **film**: a sequence of *scenes*, abbreviated as `Film` in file names 
+* **series**: a sequence of *films*, abbreviated as `Season` in file names
 * **scene**: a sequence of shots, abbreviated as `Sc` in file names
 * **shot**: a camera setting covering a part of a scene, abbreviated as `Sh` in file names
 * **take**: a recorded attempt of a *shot*, abbreviated as `Tk` in file names
@@ -41,13 +44,15 @@ Sequence numbers are preceded with `.` and are **not padded with zeroes**, like 
 * **base**: a *take* that a VFX shot is based on primarily
 * **plate**: a visual component of a composition that makes up a shot
 
-Cinematic structures are usually represented by directories in the file-system. For example *shots* are represented by directories named `Sh_<num>`. Usually *shots* reside in a *scene* directory named `Sc_<num>`, but this is not mandatory. For example
+Cinematic structures are usually represented by directory structures in the file-system. For example a *scene* is represented by a directory named `Sc_<id>`, while *shots* belonging to the scene are directories in it with a name like `Sc_<id>`. This is not mandatory, it's only a convention, but it makes life much easier.
 
-#### File and Directory Names of Cinematic Structures
+#### File vs. Directory Names
 
-Sometimes we need to identify cinematic structures by a directory hierarchy, while other times we need to identify them by filenames. In this config we use an abbreviation and numbering system to consistently represent cinematic objects both as a hierarchy and in filenames.
+This config uses a naming convention that allows the user to express cinematic identities both as file-system structures and as names of single files. For example a shot in the show hierarchy may look like `$SHOW/Sc_4/Sh_2`, while in a file name belonging to the shot it will read `Sc_4_Sh_2_...`. Basically we simply replace the directory separators to underscores.
 
-Lets say we want to break up our *scene* directories into *shot* directories. The path to a shot will look like: `.../Sc_2/Sh_7`. When we want to make a video rendering of a shot it will be named `Sc_2_Sh_7.mp4`. We always use the same abbreviations, so there is no ambiguity. Basically we just replace the directory separators to underscores.
+### Other Types
+
+**asset**
 
 ## Project Structure
 

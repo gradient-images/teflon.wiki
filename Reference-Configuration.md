@@ -24,7 +24,7 @@ The first letter of files doesn't have an implied meaning like directory names, 
 
 #### Extensions
 
-File extensions are lowercase and conventionally three characters long.
+File extensions are lowercase and conventionally three characters long. Please use the canonical extensions, since the configuration is using them as a hint of the file type.
 
 #### Sequence Numbers
 
@@ -54,7 +54,13 @@ This config uses a naming convention that allows the user to express cinematic i
 
 ### Other Types
 
-**asset**
+**asset**: digital assets for the underlying structures
+**in**: incoming files
+**out**: outgoing files
+**proto**: prototypes
+**edit**: editing related files, like XMLs and edit reference videos
+**dailies**: dailies of the underlying structure
+**still**: still images for the underlying structure
 
 ## Project Structure
 

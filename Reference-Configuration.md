@@ -1,20 +1,22 @@
 In this document we present a folder structure and Teflon configuration for a generic post-production pipeline.
 
-Teflon is a *framework* that allows its users to express project structure and logic freely, so **NOTHING** in this document is mandatory. This is just a reference that can help you start to design your own pipeline configurations, and allowing us the same time to implement Teflon, since it has to be able to execute *this* particular one.
+Teflon is a *framework* that allows its users to express project structure and logic freely, so **NOTHING** in this document is mandatory. This is just a reference that can help you start using Teflon, or to design your own pipeline configuration. At the same time this configuration helps us to implement Teflon, since the system has to be able to execute *this* particular one.
+
+All that said Teflon do have some logic hard wired into the system. This document may mention these Teflon specific properties, but it wont discuss them in detail. Plese refer to the [Design Proposal](../Design-Proposal) for those details.
 
 **This document is under heavy development, with frequent updates. If you have questions come and chat with us on [Gitter](https://gitter.im/teflon-ppp/community). If you have remarks, suggestions or ideas, please create an issue.**
 
 ## General Naming Conventions
 
-Naming conventions are **recommendations**, they are not mandatory in the sense that the system is designed to handle situations breaking these conventions, and doesn't use these properties for automation. When the time comes we will investigate the possibilities of *enforcing* these conventions, like `gofmt` does with Go source files. 
+Naming conventions are **recommendations**, they are not mandatory in the sense that the system is designed to handle situations breaking these conventions, and doesn't use these properties for automation logic. 
 
 ### Spaces
 
-Spaces in file names are allowed, so it's the user's decision to use them or not. Spaces look much better in graphical user interfaces, but can cause minor escaping headaches on the command line. At the end of the day Teflon's approach toward spaces is that they should not cause any problems, and by using ZSH auto completion we can automate escaping.
+Spaces in file names are allowed, so it's the user's decision to use them or not. Spaces look better in graphical user interfaces, but can cause minor escaping headaches on the command line. Teflon's approach toward spaces is that they should not cause any problems, and by using ZSH auto completion the user can automate escaping on the command line easily.
 
 ### Directory Naming
 
-Directory names that express function instead of identity start with a lowercase letter, and file names that express identity start with uppercase.
+Directory names that express **function** start with a **lowercase** letter, and directory names that express **identity** start with **uppercase**.
 
 ### File Naming
 

@@ -83,7 +83,7 @@ ffmpeg -ss 16.333333 -i test_video.mov \
 
 ## Oiiotool Recepies
 
-This section collects recepies regarding the [OpenImageIO](https://ffmpeg.org/documentation.html)'s `oiiotool` utility. Oiiotools' strength is the handling of sequences of still images and the integration of OpenColorIO, while it's weakness is the lack of professional support of video stream formats.
+This section collects recepies regarding the [OpenImageIO](https://github.com/OpenImageIO/oiio/blob/master/src/doc/openimageio.pdf)'s `oiiotool` utility. Oiiotools' strength is the handling of sequences of still images and the integration of OpenColorIO, while it's weakness is the lack of professional support of video stream formats.
 
 ### General option notes
 

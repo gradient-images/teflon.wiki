@@ -19,10 +19,10 @@ The Teflon primitives are:
 
 ## Operations
 
-* **measurements**: Measurements are files that are not reproducible by synthetic means.
-* **transformation**: a deterministic transformation one or more files to another file or files. Conversions, renderings can be think of as *transformations*.
+* **measurement**: A measurements is an object that is not reproducible by synthetic means.
+* **transformation**: a deterministic transformation of one or more object into another objects. Conversions, renderings can be think of as *transformations*.
 * **transformer**: a program that can execute a transformation on objects
-* **dependency**: files that a transformation's output depends on
+* **dependency**: An object that a transformation depends on.
 * **tglob**: Teflon globbing syntax
 * **share**: a one-way synced folder between devices
 * **pattern**: a criteria that can be matched by files with or without metadata

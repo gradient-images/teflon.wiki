@@ -8,39 +8,64 @@ All that said Teflon do have some logic hard wired into the system. This documen
 
 ## The Workflow
 
-In this section we describe the workflow we want aid with this configuration. This workflow is a somewhat general workflow for live action films with considerable VFX shots in it. The basic workflow consists of the following steps:
+In this section we describe the workflow that we want to implement with this configuration. The workflow is somewhat general, but it's clearly targeted towards live action films with considerable VFX shots in it. While it may be useful for some degree in full CGI film production, but that field could clearly benefit from a dedicated configuration.
 
-0. Assigning cinematic metadata to dailies based on the clapperboard.
-0. Renaming camera files to mirror the clapperboard data.
-0. Convert dailies to the review and edit formats.
-0. Transfer edit and review files to concerned parties.
-0. Get XML file containing the edit decisions with flags on VFX shots.
-0. Based on the XML create cinematic objects and convert necessary clips to VFX format.
-0. Convert versions of VFX shots to review and edit formats and transfer them to concerned parties.
-0. When XML's state is close enough to final comform it for grading.
-0. When grading is finished master the film, and create delivery formats.
+The basic workflow consists of the following processes:
 
-One of the main goals of teflon to make this workflow as flexible as possible: a change in the edit list must cause minimal hardship for the artist working on the shots. This goal is achieved by automated tools and conventions that the users must understand.
+1. Preparation
+  1. Assigning cinematic metadata to *dailies* based on the clapperboard.
+  1. Renaming *camera files* to reflect the clapperboard data.
 
-## General Naming Conventions
+1. Production
+  1. Convert dailies to the review and edit formats.
+  1. Transfer edit and review files to concerned parties.
+  1. Edit the film.
+  1. Transfer XML file containing the edit decisions.
+  1. Create folder structures and clip conversions for VFX shots based on the edit decisions.
+  1. Do VFX.
+  1. Transfer and convert VFX shots for insertion to the timeline.
+  1. Grade requested shots.
+  1. Do sound works on requested shots.
 
-Naming conventions are **recommendations**, they are not mandatory in the sense that the system is designed to handle situations breaking these conventions, and doesn't use these properties for automation logic. 
+1. Delivery
+  1. Mastering.
+  1. Converting for delivery formats.
 
-### Spaces
+The main advantage of Teflon is that the production processes can happen concurrently. This is possible because we disrupt the economy of the post production process: by conventions and automation we make expensive operations *cheap*. The best example that illustrates this idea is the situation where the editor changes the edit points of a VFX clip. While this event will always have consequences we can make it cheaper. If we are really good, what the VFX artist will perceive from all of this, is that she need to process some additional frames.
 
-Spaces in file names are allowed, so it's the user's decision to use them or not. Spaces look better in graphical user interfaces, but can cause minor escaping headaches on the command line. Teflon's approach toward spaces is that they should not cause any problems, and by using ZSH auto completion the user can automate escaping on the command line easily.
+All the technical conventions in this configuration serves this purpose. Conventions of this configuration can be grouped like the following:
+
+* Naming conventions
+* Time and frame numbering conventions
+* Process conventions
+
+The following section discuss these conventions in detail.
+
+## Naming Conventions
+
+This configuration uses a naming convention for Teflon objects and files that is both human and machine readable. This means that file and directory names must be easy on the eye and the brain, and they must be concise at the same time. We can make life much more easier if our programs could also deduce some information from file and directory names. For example when we create a new object the program can use the target file name to deduce the type of the object, and we can use `teflon new Sc_14` instead of `teflon new -t scene Sc_14`.
+
+Naming conventions are **recommendations**, they are not mandatory in the sense that the system is designed to handle situations breaking these conventions and doesn't use these properties for automation logic. In other words it's not the name of the object that triggers the logic usually but metadata assigned to the object. 
+
+### Spaces in Names
+
+Spaces in file names are allowed, so it's the user's decision to use them or not. Spaces look better in graphical user interfaces, but can cause minor escaping headaches on the command line. Teflon's approach toward spaces is that they should not cause any problems and by using ZSH's auto-completion the user can mitigate the escaping problems.
 
 ### Directory Names
 
-Directory names that express **function** start with a **lowercase** letter, and directory names that express **identity** start with **uppercase**.
+Directory names that express **function** start with **lowercase**, and directory names that express **identity** start with **uppercase** letters. For example in the case of the name `tif` the name expresses the functionality of the folder, which is to hold versions of something in tif format. On the other hand in the case of `Sc_14` the name expresses that this is *scene number 14* which is the *identity* of a cinematic object. 
 
 ### File Names
 
-The first letter of files doesn't have an implied meaning like directory names, the capitalization of the first letter of files is meaningless.
+The first letter of files doesn't have an implied meaning like directory names, the capitalization of the first letter of files is meaningless. In other words file names always express *identity*.
 
-#### Sequence Numbers
+### Sequence Numbers
 
-Sequence numbers are preceded with `.` and are **not padded with zeroes**, like in `example.1.tif`. We decided to stick to this simple convention for several reasons. We are confident that frame padding is a solution to a problem that is solvable by other techniques. We use frame padding only to help some dump display algorithms sort the file sequence correctly. By using more sophisticated sort algorithms we can eliminate this necessity, and we gain a lot by this move.
+Sequence numbers are preceded with `.` and are **not padded with zeroes**. For example `example.1.tif` complies to the convention while `example_0001.tif` does not for several reasons. First the frame number is not preceded with a `.` and the string representation of the number is polluted with meaningless zeros.
+
+We decided to stick to the simple idea of eliminating frame padding for several reasons. Frame padding is a solution to a *display* problem that is solvable by other and better means. The industry is using frame padding only to support some ancient sorting algorithms. By using more sophisticated sort algorithms we can eliminate the necessity of the meaningless zeros and the benefits are far greater than the losses.
+
+All that said this is still only a convention that makes everybody's life easier. Teflon can handle sequences with frame padding, we just don't use them in this configuration.
 
 #### Extensions
 
@@ -95,30 +120,56 @@ This config uses a naming convention that allows the user to express cinematic i
 
 ### The Show Root
 
-The show root has the *type* `show`. This is the highest level of administration. It has four visible directories in it: `in`, `out`, `asset` and `show`. `tree -L 1 .` in the show root of a newly created directory will look like this:
+The show root has the *type* `show` which the boundary point of self containment. A valid *show* always contains itself, that if we move or copy or archive a *show* we can be confident that the copy will behave exactly as the original, because it has no outside dependencies.
+
+The *show* also expresses the highest level of administration. It has four visible directories in it: `in`, `out`, `asset` and `show`. `tree -L 1 .` in the show root of a newly created directory will look like the following:
 
 ```
 .
 ├── asset
+├── edit
+├── grade
 ├── in
 ├── out
-└── show
+├── sound
+└── vfx
 ```
 
-* `asset`: Directory for the digital assets of the project, like show prototypes, dailies, still images, etc. 
-* `in`: Directory for incoming files. If someone is getting a file, he or she may not already know where it exactly belongs, so he or she can put it here. It's a shared responsibility of the show's contributors to *not* reference files from this directory, but move the files where they belong instead, and reference them from there.
-* `out`: Directory for outgoing files of the show.
-* `show`: Directory for the cinematic objects composing the show. If a show is a film then the type of this folder will be set correspondingly.
+### In and Out Directories
 
-### Other prototypes
+This configuration is using synchronized directories for communication between departments and/or facilities. Directories named `in` and `out` are usually having some roles in this synchronization process.
 
-#### In Asset Directory
+In the case of the *show root* the `in` directory is for incoming files. If someone is getting a file, she may not know immediately where it exactly belongs, she can put it here. It's a shared responsibility of the show's contributors to *not* reference files from this directory, but move the files where they belong instead and reference them there.
 
-* `dailies`: camera footage from the shooting
-* `script`: scripts and journals of the show and the shooting
-* `edit`: editing data of the show
-* `still`: still images
+On the other hand the `out` in the show root is for the outgoing files of the show. For example previews are collected here, and the final delivery versions of a finished film ends up here.
+
+Directories with the same `in` and `out` names can also be found in the *department* directories. These directories are usually configured to do one-way synchronization between sites and devices.
+
+### The Asset Directory
+
+The `asset` directory holds together all the digital assets of a show, like the dailies, the script, application specific tools, etc.
+
+```
+.
+├── app
+├── dailies
+├── journal
+├── script
+└── still
+```
+ 
+### Department Directories
+
+The `edit`, `grade`, `sound` and `vfx` directories are for different departments of the show, that require their own file-system structure.
+
+## Types
+
+#### Asset Types
+
 * `app`: application specific assets
+* `dailies`: camera footage from the principal shooting
+* `script`: scripts and journals of the show and the shooting
+* `still`: still images
 
 #### In Cinematic Entities
 

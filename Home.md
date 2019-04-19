@@ -1,16 +1,20 @@
-Welcome to the Teflon wiki!
+Welcome to the Teflon Wiki!
+
+**The whole Wiki is under heavy development and is persented here only to promote discussion about the design.**
+
+The Teflon Wiki has the following sections in order of importance:
 
 [Glossary](Glossary)
 
 [Design Proposal](Design-Proposal)
 
-[File-System Based Approach](File-System-Based-Approach)
+[Reference Configuration](Reference-Configuration)
 
 [Commands](Commands)
 
-[Reference Configuration](Reference-Configuration)
-
 [Sequence Matching](Sequence-Matching)
+
+[File-System Based Approach](File-System-Based-Approach)
 
 [Cookbook](Cookbook)
 

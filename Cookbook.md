@@ -2,8 +2,8 @@ Until we have a practical implementation of Teflon, we can still use the buildin
 
 This document has the following sections:
 
-### [FFmpeg Recepies](#ffmpeg-recepies-1)
-### [OIIOtool Recepies](#oiiotool-recepies-1)
+1. [FFmpeg Recepies](#ffmpeg-recepies-1)
+1. [OIIOtool Recepies](#oiiotool-recepies-1)
 
 ## FFmpeg Recepies
 

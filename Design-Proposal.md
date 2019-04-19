@@ -7,7 +7,7 @@ This document has the following main sections:
 1. [Introduction](#introduction)
 1. [The Teflon File-System](#the-teflon-file-system)
 1. [Metadata](#metadata)
-1. [Teflon Types](#teflon-types)
+1. [Prototypes](#prototypes)
 1. [Sequences](#sequences)
 1. [The Teflon Server](#the-teflon-server)
 1. [Application Integrations](#application-integration)
@@ -73,21 +73,21 @@ Here are the most important facts about the metadata facility:
 * The metadata facility doesn't need a running Teflon server process. Reading metadata is lazily evaluated.
 * The meta file is Protobuf message.
 
+### Metadata Implementation
+
 Teflon metadata is always stored in a directory called `.teflon`. Every directory that either has metadata, or any of its files has metadata has a `.teflon` dir. The directory's own metadata is stored in a file called `_` in it. For example `something/.teflon/_` stores metadata relating to the directory `something`. Files' metadata is stored in files with the same name it refers to with the `._` extension appended to it. So `frames/.teflon/0001.exr._` stores metadata about `frames/0001.exr`.
+
+### Metadata Classes
 
 There are three classes of Teflon metadata:
 
-* intrinsic
-* embedded
-* user
+* **intrinsic**: Metadata that is maintained by the system and can not be modified by the user directly. For example the file size or the resolution of an image is *intrinsic*, because it only changes when the base file changes. These attributes are always managed by the system.
+* **embedded**: Extra metadata contained in the base file itself by the file format's metadata facility. For example EXIF in an image file. When metadata is assembled these attributes are usually copied to the meta file by the system.
+* **user**: Everything else that is defined by the user. *User* metadata defined with the same name as an *embedded* metadata entry enjoys higher precedence.
 
-**Intrinsic** metadata is maintained by the system and can not be modified by the user directly. For example resolution of an image is *intrinsic*, because it only changes when the base file changes. These attributes are always managed by the system.
+### Accessing Metadata
 
-**Embedded** metadata is the extra metadata contained in the base file itself by the file format's metadata facility. When metadata is assembled these attributes are usually copied to the meta file by the system.
-
-**User** metadata is everything that the user attaches to the base file. By default when a file's metadata gets read, *user* metadata overrides *file* metadata.
-
-#### Accessing Metadata
+Wile the *server* can *cache* metadata in main memory for very fast lookups, getting and setting metadata **does not** depend on the *server* process. Accessing metadata happens independently from the server and is lazily evaluated, so any changes that happened to the file after the belonging *meta file* has been created will trigger the reevaluation of the intrinsic and embedded classes.
 
 Accessing metadata of a file involves the following steps:
 
@@ -106,36 +106,40 @@ Accessing metadata of a file involves the following steps:
     * Update meta file, keeping any user metadata already there.
     * Evaluate the newly accuired metadata.
 
-#### Metadata Evaluation
+### Metadata Evaluation
 
 In Teflon metadata is hierarchical. Subdirectories and files inherit the metadata of the directory that contains them. To avoid pollution only fields with all capital names are inherited. Inherited values are always overridden by local metadata, possibly based on the inherited value.
 
 We plan to use [Common Expression Language](https://github.com/google/cel-spec/blob/master/doc/intro.md) for expressions in metadata.
 
 
-## Teflon Types
+## Prototypes
 
-All Teflon objects have a *Teflon type* or just *type* in short. Types are a simple mean to handle objects that belongs together or share some fundamental properties or roles. The type is stored under the `Type:` metadata entry. If the `Type:` key is not defined or there is not metadata associated with the the file we say that the file has *no Teflon type*.
+Usually Teflon objects are created by copying a *prototype* to a *target* location. Prototypes are a simple yet powerful way of defining reusable file-system structures and instantiating them. Since the system keeps track of the relation between prototypes and instances based on them, they also serve as a mean to handle objects together that belong together. 
 
-Please note the *Teflon type* is different from the *file type* which is an intrinsic property of a given file. 
+The path of the prototype that got copied during creation gets stored in the new object's `Proto:` metadata entry and the instances of the prototype got stored in a list defined on the protoype object's `Instances:` metadata entry.
 
-### New Objects from Prototypes
+### Creating New Objects
 
-New Teflon objects can be created by the `teflon new` command. The `new` command first looks for an appropriate *prototype* that can be used as a template for the object and copies it to the *target* location. After copying the prototype the program can optionally initialize the newly created object. The prototype can be explicitly set with the `-p` or `--proto` flag or can be automatically deduced from the target's name.
+New Teflon objects can be created with the `teflon new` command. The `new` command first looks for an appropriate *prototype* that can be used as a template for the object and then it copies it to the *target* location. Before and after copying the prototype it can optionally prepare and initialize the newly created object. The prototype can be explicitly set with the `-p` or `--proto` flag of the `new` command or can be automatically deduced from the target name.
 
-The following example will look for a prototype named `Sc` and copy it under the name `Scene_15` in the current directory:
+The following example will look for a prototype called `Sc` and copy it under the name `Sc_15` in the current directory:
 
 ```
 $ teflon new --proto Sc Sc_15
 ```
 
-Prototype deduction from the target name has three rules. The `new` command will first look for an exact match of the target, then one based on the file extension, and at last one based on part of the target name before the first `_` character. So for example `teflon new My_Super_File.ext` it will first look for a prototype named `My_Super_File.ext`, if it can not find one next it will try to find a prototype named `.ext` and if that also fails it will look for one with the name `My`.
+Prototype name deduction has three rules. The `new` command will first look for an exact match of the *target name*, then one based on the file extension, and lastly one based on the part of the target name before the first `_` character. So for example `teflon new My_Super_File.ext` it will first look for a prototype named `My_Super_File.ext`, if it can't find one for one named `.ext`, and if that also fails for one named `My`.
 
 This means that the example above can be shortened to:
 
 ```
 $ teflon new Sc_15
 ```
+
+### Looking for Prototypes
+
+Prototype lookup is location based, which means that Teflon will first look for prototypes in the target directory and if it doesn't find one in it's parent directory recursively, until it reaches the *show root*. Prototypes for a given directory are placed under the `.teflon/proto` directory in the regarded directory. Teflon will use the first prototype that's name matches, which means that prototypes defined *lower* in the file-system hierarchy have *higher* precedence.
 
 
 ## Sequences
@@ -162,11 +166,6 @@ While Teflon works on the file-system layer, its functionalities can be accessed
 ## Automation
 
 Behavior of the system is always deterministic, carefully defined and documented. Teflon also makes extra efforts to not leave the system in an inconsistent state after an operation. 
-
-
-### Measurements and transformations
-
-We strongly distinguish between *measurements* and *transformations*. Measurements are *data* obtained by a mean that can not be reproduced for some reason. For example files produced by a camera or audio recording device are measurements. On the other hand transformations produce objects, that can be reproduced if the transformation's *dependencies* are available and the system has the resources to process them. This distinction makes reasoning over access permissions and other administrative decisions much easier.
 
 
 ## Commands

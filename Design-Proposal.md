@@ -113,9 +113,29 @@ In Teflon metadata is hierarchical. Subdirectories and files inherit the metadat
 We plan to use [Common Expression Language](https://github.com/google/cel-spec/blob/master/doc/intro.md) for expressions in metadata.
 
 
-## Types
+## Teflon Types
 
-All Teflon objects have a *type*. The type is stored in the `type` metadata entry. If there is no metadata associated to the file it is deduced from the file-system type. The *system defined* types are `file`, `dir` and `symlink`.  
+All Teflon objects have a *Teflon type* or just *type* in short. Types are a simple mean to handle objects that belongs together or share some fundamental properties or roles. The type is stored under the `Type:` metadata entry. If the `Type:` key is not defined or there is not metadata associated with the the file we say that the file has *no Teflon type*.
+
+Please note the *Teflon type* is different from the *file type* which is an intrinsic property of a given file. 
+
+### New Objects from Prototypes
+
+New Teflon objects can be created by the `teflon new` command. The `new` command first looks for an appropriate *prototype* that can be used as a template for the object and copies it to the *target* location. After copying the prototype the program can optionally initialize the newly created object. The prototype can be explicitly set with the `-p` or `--proto` flag or can be automatically deduced from the target's name.
+
+The following example will look for a prototype named `Sc` and copy it under the name `Scene_15` in the current directory:
+
+```
+$ teflon new --proto Sc Sc_15
+```
+
+Prototype deduction from the target name has three rules. The `new` command will first look for an exact match of the target, then one based on the file extension, and at last one based on part of the target name before the first `_` character. So for example `teflon new My_Super_File.ext` it will first look for a prototype named `My_Super_File.ext`, if it can not find one next it will try to find a prototype named `.ext` and if that also fails it will look for one with the name `My`.
+
+This means that the example above can be shortened to:
+
+```
+$ teflon new Sc_15
+```
 
 
 ## Sequences

@@ -1,5 +1,10 @@
 Until we have a practical implementation of Teflon, we can still use the building blocks that Teflon will be able to automate later. This cookbook is a list of commands and options that proved to be useful in our work. Please read the [Reference Configuration](../Reference-Configuration) section to understand the workflow that we are trying to implement, to see how these examples fit into the bigger picture.
 
+This document has the following sections:
+
+### [FFmpeg Recepies](#ffmpeg-recepies-1)
+### [OIIOtool Recepies](#oiiotool-recepies-1)
+
 ## FFmpeg Recepies
 
 This section collects recepies regarding the [FFmpeg](https://ffmpeg.org/documentation.html) utility. FFmpeg's strength lies in the ability to process video formats and it's weakness is the lack of outputting floatingpoint images and coherent color correction.

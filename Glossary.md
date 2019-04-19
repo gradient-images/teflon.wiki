@@ -19,6 +19,7 @@ The Teflon primitives are:
 
 ## Operations
 
+* **measurements**: Measurements are files that are not reproducible by synthetic means.
 * **transformation**: a deterministic transformation one or more files to another file or files. Conversions, renderings can be think of as *transformations*.
 * **transformer**: a program that can execute a transformation on objects
 * **dependency**: files that a transformation's output depends on

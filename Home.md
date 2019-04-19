@@ -4,6 +4,8 @@ Welcome to the Teflon wiki!
 
 [Design Proposal](Design-Proposal)
 
+[File-System Based Approach](File-System-Based-Approach)
+
 [Commands](Commands)
 
 [Reference Configuration](Reference-Configuration)

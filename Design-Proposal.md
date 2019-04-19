@@ -7,7 +7,7 @@ This document has the following main sections:
 1. [Introduction](#introduction)
 1. [The Teflon File-System](#the-teflon-file-system)
 1. [Metadata](#metadata)
-1. [Types](#types)
+1. [Teflon Types](#teflon-types)
 1. [Sequences](#sequences)
 1. [The Teflon Server](#the-teflon-server)
 1. [Application Integrations](#application-integration)

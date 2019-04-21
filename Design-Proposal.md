@@ -1,6 +1,6 @@
-This document discusses the design, planned functionalities and usage patterns of Teflon. Planning of actual software development is based on this document.
+This document discusses the general design and planned functionalities of the Teflon post-production framework. For information about how to use the system pleas see the [Reference Configuration](reference-configuration) wiki.
 
-**This document is under development. If you have questions come chat with us on [Gitter](https://gitter.im/teflon-ppp/community). If you have remarks, suggestions or ideas, please create an issue.**
+**This document is under development. This document is here to promote discussion. If you have any questions feel free to come chat with us on [Gitter](https://gitter.im/teflon-ppp/community). If you have remarks, suggestions or ideas, please create an issue.**
 
 This document has the following main sections:
 
@@ -16,13 +16,13 @@ This document has the following main sections:
 
 ## Introduction
 
-Teflon's main goal is to provide an software system that makes film and TV post-production easier and more effective. Teflon provides several basic functionalities that are working in concert to fulfill its goals:
+Teflon's main goal is to provide a software tool that makes film and TV post-production easier and more effective. Teflon provides several basic functionalities that are working in concert to fulfill this goal:
 
 * fast, reliable, consistent metadata facility
-* command line and web interface for managing the system
 * file-system based automation 
-* automated file sharing across devices and post-production houses
-* transparent distribution of resources across devices
+* automated file sharing across departments
+* command line and web interface for managing the system
+* application integrations for comfortable workflows
 
 From a less technical viewpoint it means roughly the following:
 
@@ -34,12 +34,12 @@ From a less technical viewpoint it means roughly the following:
 
 We try to implement these services by following some principal design rules:
 
+* file-system based, self containing
 * designed for high latency
-* configured to serve low latency
+* possible to configure for serving low latency
 * reliability and predictability over speed
 * simple, easy to learn, easy to integrate
 * deterministic, results are reproductible at will
-* file-system based, self containing
 * distributed, zero-config p2p network
 * free and open source
 
@@ -115,9 +115,9 @@ We plan to use [Common Expression Language](https://github.com/google/cel-spec/b
 
 ## Prototypes
 
-Usually Teflon objects are created by copying a *prototype* to a *target* location. Prototypes are a simple yet powerful way of defining reusable file-system structures and instantiating them. Since the system keeps track of the relation between prototypes and instances based on them, they also serve as a mean to handle objects together that belong together. 
+Usually Teflon objects are created by copying a *prototype* to a *target* location. Prototypes are a simple yet powerful way to define reusable file-system structures and instantiating them. Since the system keeps track of the relation between prototypes and instances based on them, they also serve as a mean to handle objects together that belong together.
 
-The path of the prototype that got copied during creation gets stored in the new object's `Proto:` metadata entry and the instances of the prototype got stored in a list defined on the protoype object's `Instances:` metadata entry.
+The path of the prototype gets stored in the new object's `Proto:` metadata entry and the instances of the prototype gets stored in a list defined on the protoype objecjt's `Instances:` metadata entry.
 
 ### Creating New Objects
 

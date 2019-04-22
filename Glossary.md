@@ -2,8 +2,8 @@ Welcome to the Teflon Glossary! Film post-production has its own lingo which is 
 
 ## General Terms
 
-* **directory**, **folder**: file-system structures capable of holding other *files* and *directories*. The terms *directory* and *folder* are interchangeable, they have no semantic differences.
-* **metadata**: Teflon metadata. Teflon has its own way of storing metadata somewhat independently of the directory or file the data belongs to. When we dont qualify otherwise we refer to Teflon metadata.
+* **directory**, **folder**: File-system structures capable of holding other *files* and *directories*. The terms *directory* and *folder* are interchangeable, they have no semantic differences.
+* **metadata**: Teflon has its own way of storing metadata about files or directories. When we dont say otherwise we mean Teflon metadata.
 * **embedded metadata**: some file formats have their own way of storing metadata. When metadata is coming from a file directly we refer to it as *file metadata*. 
 * **device**: a network attached computer that runs Teflon
 

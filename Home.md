@@ -1,6 +1,6 @@
 Welcome to the Teflon Wiki!
 
-**The whole Wiki is under heavy development and is persented here only to promote discussion about the design.**
+**The whole Wiki is under heavy development. It is presented here only to promote discussion about the design.**
 
 The Teflon Wiki has the following sections in order of importance:
 

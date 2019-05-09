@@ -2,7 +2,7 @@ Welcome to the Teflon Glossary! Film post-production has its own lingo which is 
 
 ## General Terms
 
-* **directory**, **folder**: File-system structures capable of holding other *files* and *directories*. The terms *directory* and *folder* are interchangeable, they have no semantic differences.
+* **directory**, **folder**: File-system structures capable of holding other *files* and *directories*. The terms *directory*, *dir* and *folder* are interchangeable, they have no semantic differences.wedwsq
 * **metadata**: Teflon has its own way of storing metadata about files or directories. When we dont say otherwise we mean Teflon metadata.
 * **embedded metadata**: some file formats have their own way of storing metadata. When metadata is coming from a file directly we refer to it as *file metadata*. 
 * **device**: a network attached computer that runs Teflon
@@ -12,9 +12,12 @@ Welcome to the Teflon Glossary! Film post-production has its own lingo which is 
 The Teflon primitives are:
 
 * **object**: a file or directory with assigned Teflon metadata represented in memory of a Teflon process
+* **special object**: Special objects have special roles in Teflon. Special objects are stored inside the teflon directories. *Prototypes* (`.teflon/proto`), *users* (`.teflon/user`) and *devices* (`.teflon/device`) are all examples of special objects. Special objects can have metadata assigned to them just like normal objects.
 * **show**: highest level of administrative unit, similar to a *project* in other systems 
 * **sequence**: a group of numbered files that can be handled as one logical entity
 * **prototype**: a folder structure the can be used as a template for instantiating objects
+* **user**: A file representing a teflon user.
+* **device**: A computing device that is somehow involved in the *show*.
 * **version**: a saved version of an object
 
 ## Operations

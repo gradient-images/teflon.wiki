@@ -8,6 +8,7 @@ Welcome to the Teflon Glossary! Film post-production has its own lingo which is 
 * **metadata**: Teflon has its own way of storing metadata about files or directories. When we dont say otherwise we mean Teflon metadata.
 * **embedded metadata**: some file formats have their own way of storing metadata. When metadata is coming from a file directly we refer to it as *file metadata*. 
 * **device**: a network attached computer that runs Teflon
+* **target**: positional arguments given to the `teflon` command are in *target notation*. Targets are always referring to files and can be traditional ralative or absolute paths or *show-absolute* paths. *Show-absolute* paths start with `//` which refers to the show which the current working directory belongs to. If the command expects *special objects* as targets, then the directory part of the path is extended with the special object's standard directory path. For example if the command expects a prototype `//vfx/Sh_` will be extended to `//vfx/.teflon/proto/Sh_` and then converted to a file-system absolute path.
 
 ## Objects
 
@@ -24,11 +25,10 @@ The Teflon primitives are:
 
 ## Operations
 
-* **measurement**: A measurements is an object that is not reproducible by synthetic means.
-* **transformation**: a deterministic transformation of one or more object into another objects. Conversions, renderings can be think of as *transformations*.
-* **transformer**: a program that can execute a transformation on objects
+* **measurement**: A an object that is not reproducible by synthetic means. For example camera footage or photographs or renderings with missing dependencies.
+* **transformation**: A deterministic transformation of one or more object into another objects. Conversions, renderings can be think of as *transformations*.
+* **transformer**: A program that can execute a transformation on objects.
 * **dependency**: An object that a transformation depends on.
-* **tglob**: Teflon globbing syntax
-* **share**: a one-way synced folder between devices
-* **pattern**: a criteria that can be matched by files with or without metadata
-* **rule**: a *pattern*-*transformation* pair that can be evaluated automatically
+* **share**: A folder shared between devices through the network.
+* **pattern**: A criteria that can be matched by files with or without metadata.
+* **rule**: A *pattern*-*transformation* pair that can be evaluated automatically.

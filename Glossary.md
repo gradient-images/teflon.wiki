@@ -1,8 +1,10 @@
-Welcome to the Teflon Glossary! Film post-production has its own lingo which is not always without ambiguities. This document tries to define the terms used in the [Desing Proposal](Design-Proposal) and the [Reference Configuration](Reference-Configuration). Terms written in *italics* in these documents are probably defined here.
+Welcome to the Teflon Glossary! Film post-production has its own lingo which is not always without ambiguities. This document tries to define the terms used in the [Design Proposal](Design-Proposal), the [Reference Configuration](Reference-Configuration) and the [code](https://godoc.org/github.com/gradient-images/teflon). Terms written in *italics* in these documents are good candidates of being defined here.
 
 ## General Terms
 
-* **directory**, **folder**: File-system structures capable of holding other *files* and *directories*. The terms *directory*, *dir* and *folder* are interchangeable, they have no semantic differences.wedwsq
+* **directory**: The terms *directory*, *dir* and *folder* are interchangeable, they have no semantic differences.
+* **teflon dir**: *Metadata* and *special objects* are stored in directories named `.teflon` inside the directories where the things are they belong to.
+* **config dir**: Configuration for teflon processes are stored in *config dir*s. The exact name and location of the config dir for the process must be set in the `TEFLONCONF` environment variable. There is no command line flag to set it, and Teflon will **refuse to run** without it.
 * **metadata**: Teflon has its own way of storing metadata about files or directories. When we dont say otherwise we mean Teflon metadata.
 * **embedded metadata**: some file formats have their own way of storing metadata. When metadata is coming from a file directly we refer to it as *file metadata*. 
 * **device**: a network attached computer that runs Teflon

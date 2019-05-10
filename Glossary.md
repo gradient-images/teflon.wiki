@@ -1,17 +1,18 @@
 Welcome to the Teflon Glossary!
 
-Teflon is a *new* software design with it's own set of names for its concepts and implementation detail. We try to bring up a name-space that is familiar, technically correct and not in collision with traditional cinematic language. Sometimes we felt we need to depart from common names used in digital post-production today. For example the closest concept to what the traditional *project* term covers is called *show* in Teflon, and this is why this document exists.
+Teflon is a *new* software design with it's own set of names for its concepts and implementation details. We try to bring up a name-space that is familiar, technically correct and not in collision with traditional cinematic language. Sometimes we felt we need to depart from common names used in digital post-production today. For example the closest concept to what the traditional *project* term covers is called *show* in Teflon.
 
-If reading the documentation you feel that the precise meaning of a frequently used term or expression needs clarification you should try to look up it here first.
+If reading the documentation you feel that the precise meaning of some frequently used term or expression needs clarification, you should try to look up it *here* first.
 
 ## General Terms
 
 * **directory**: The terms *directory*, *dir* and *folder* are interchangeable, they have no semantic differences.
 * **teflon dir**: *Metadata* and *special objects* are stored in directories named `.teflon` inside the directories where the things are they belong to.
 * **config dir**: Configuration for teflon processes are stored in *config dir*s. The exact name and location of the config dir for the process must be set in the `TEFLONCONF` environment variable. There is no command line flag to set it, and Teflon will **refuse to run** without it.
-* **metadata**: Teflon has its own way of storing metadata about files or directories. When we dont say otherwise we mean Teflon metadata.
-* **embedded metadata**: some file formats have their own way of storing metadata. When metadata is coming from a file directly we refer to it as *file metadata*. 
-* **device**: a network attached computer that runs Teflon
+* **show**: Highest level of administrative unit, similar to a *project* in other systems, but rather different. The most important property of a show is that it's self containing. 
+* **metadata**: Teflon has its own way of storing metadata about files or directories. When we say *metadata* or *meta* we mean *Teflon metadata*. We have a different term for metadata supported by some file formats.
+* **embedded metadata**: Some file formats have their own way of storing metadata. When metadata is coming from a file directly, we refer to it as *embedded metadata*. You should hear less or ideally none about these, since Teflon's policy is to copy these to Teflon meta.
+* **device**: A computing resource.
 * **target**: positional arguments given to the `teflon` command are in *target notation*. Targets are always referring to files and can be traditional ralative or absolute paths or *show-absolute* paths. *Show-absolute* paths start with `//` which refers to the show which the current working directory belongs to. If the command expects *special objects* as targets, then the directory part of the path is extended with the special object's standard directory path. For example if the command expects a prototype `//vfx/Sh_` will be extended to `//vfx/.teflon/proto/Sh_` and then converted to a file-system absolute path.
 
 ## Objects
@@ -19,8 +20,7 @@ If reading the documentation you feel that the precise meaning of a frequently u
 The Teflon primitives are:
 
 * **object**: a file or directory with assigned Teflon metadata represented in memory of a Teflon process
-* **special object**: Special objects have special roles in Teflon. Special objects are stored inside the teflon directories. *Prototypes* (`.teflon/proto`), *users* (`.teflon/user`) and *devices* (`.teflon/device`) are all examples of special objects. Special objects can have metadata assigned to them just like normal objects.
-* **show**: highest level of administrative unit, similar to a *project* in other systems 
+* **special object**: Special objects have special roles in Teflon. Special objects are stored inside the teflon directories. *Prototypes*, *users* and *devices* are examples of special objects. As any other files in Teflon, special objects can also have metadata assigned to them, and their relations to other objects and behavior logic is stored there.
 * **sequence**: a group of numbered files that can be handled as one logical entity
 * **prototype**: a folder structure the can be used as a template for instantiating objects
 * **user**: A file representing a teflon user.

@@ -1,4 +1,8 @@
-Welcome to the Teflon Glossary! Film post-production has its own lingo which is not always without ambiguities. This document tries to define the terms used in the [Design Proposal](Design-Proposal), the [Reference Configuration](Reference-Configuration) and the [code](https://godoc.org/github.com/gradient-images/teflon). Terms written in *italics* in these documents are good candidates of being defined here.
+Welcome to the Teflon Glossary!
+
+Teflon is a *new* software design with it's own set of names for its concepts and implementation detail. We try to bring up a name-space that is familiar, technically correct and not in collision with traditional cinematic language. Sometimes we felt we need to depart from common names used in digital post-production today. For example the closest concept to what the traditional *project* term covers is called *show* in Teflon, and this is why this document exists.
+
+If reading the documentation you feel that the precise meaning of a frequently used term or expression needs clarification you should try to look up it here first.
 
 ## General Terms
 

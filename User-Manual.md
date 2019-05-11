@@ -1,3 +1,12 @@
+# Teflon User Manual
+Keep it under your pillow.
+
+**This document is under heavy development.** If you have any questions feel free to come chat with us on [Gitter](https://gitter.im/teflon-ppp/community). If you have remarks, suggestions or ideas, please create an issue.
+
+## Introduction
+
+Teflon is not very useful right now, but you can certainly play with it. This user manual can help you install, configure and generally mess around with the available functions of the system. Teflon also comes with a Reference Configuration that can be downloaded and used for experimenting. Sometime we will use this reference configuration in the examples to demonstrate complex behaviors.
+
 The `$TEFLON` environment variable must be set to point to the teflon root directory. The Teflon root is the directory under Teflon management. The Teflon root directory must contain a directory called `.teflon_root` which holds the configuration for the local Teflon installation.
 
 ### `teflon meta` - Managing Metadata

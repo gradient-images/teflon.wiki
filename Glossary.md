@@ -4,7 +4,7 @@ Teflon is a *new* software design with it's own set of names for its concepts an
 
 If reading the documentation you feel that the precise meaning of some frequently used term or expression needs clarification, you should try to look up it *here* first.
 
-This document is also under heavy development, but ideally changes are only additions, as we introduce new terms as they emerge during implementation. If you feel that a term is not defined here when it should, feel free to edit a line in the form `* **term**: UNDEFINED`, so we can pick it up and come up with a definition.
+**This document is also under heavy development**, but ideally changes are only additions, as we introduce new terms as they emerge during implementation. If you feel that a term is not defined here when it should, feel free to edit a line in the form `* **term**: UNDEFINED`, so we can pick it up and come up with a definition.
 
 ## General Terms
 

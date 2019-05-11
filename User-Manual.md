@@ -5,7 +5,13 @@ Keep it under your pillow.
 
 ## Introduction
 
-Teflon is not very useful right now, but you can certainly play with it. This user manual can help you install, configure and generally mess around with the available functions of the system. Teflon also comes with a Reference Configuration that can be downloaded and used for experimenting. Sometime we will use this reference configuration in the examples to demonstrate complex behaviors.
+Teflon is not very useful right now, but you can certainly play with it. This user manual can help you install, configure and mess around with the available functions of the system. Teflon also comes with a [Reference Configuration](https://github.com/gradient-images/teflon-reference-config) that can be downloaded and used for experimenting. Sometimes we will use this reference configuration in the examples to demonstrate complex behaviors.
+
+Currently Teflon we only test Teflon on **Linux**. On **macOS** it should work and on **Windows** you can use Windows Subsystem for Linux, but on these platforms we are not testing the system right now.
+
+For the sake of clarity in this document we will always use the long form of command line flags and it's up to the user to find out the short version by using `teflon --help`.
+
+## Installation
 
 The `$TEFLON` environment variable must be set to point to the teflon root directory. The Teflon root is the directory under Teflon management. The Teflon root directory must contain a directory called `.teflon_root` which holds the configuration for the local Teflon installation.
 

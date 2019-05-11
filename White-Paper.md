@@ -1,7 +1,7 @@
 # Teflon
 #### File based digital post-production framework for cinematic productions.
 
-**This document is under development. This document is here to promote discussion. If you have any questions feel free to come chat with us on [Gitter](https://gitter.im/teflon-ppp/community). If you have remarks, suggestions or ideas, please create an issue.**
+**This document is under heavy development.** If you have any questions feel free to come chat with us on [Gitter](https://gitter.im/teflon-ppp/community). If you have remarks, suggestions or ideas, please create an issue.
 
 This document has the following main sections:
 

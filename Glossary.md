@@ -4,9 +4,14 @@ Teflon is a *new* software design with it's own set of names for its concepts an
 
 If reading the documentation you feel that the precise meaning of some frequently used term or expression needs clarification, you should try to look up it *here* first.
 
+This document is also under heavy development, but ideally changes are only additions, as we introduce new terms as they emerge during implementation. If you feel that a term is not defined here when it should, feel free to edit a line in the form `* **term**: UNDEFINED`, so we can pick it up and come up with a definition.
+
 ## General Terms
 
 * **directory**: The terms *directory*, *dir* and *folder* are interchangeable, they have no semantic differences.
+* **file**: Regular files.
+* **link**: Links are all kind of file-system links, like *symbolic* and *hard* links, bind mounts or even network shares.
+* **teflon link**: Teflon's own managed link facility.
 * **teflon dir**: *Metadata* and *special objects* are stored in directories named `.teflon` inside the directories where the things are they belong to.
 * **config dir**: Configuration for teflon processes are stored in *config dir*s. The exact name and location of the config dir for the process must be set in the `TEFLONCONF` environment variable. There is no command line flag to set it, and Teflon will **refuse to run** without it.
 * **show**: Highest level of administrative unit, similar to a *project* in other systems, but rather different. The most important property of a show is that it's self containing. 
@@ -19,8 +24,8 @@ If reading the documentation you feel that the precise meaning of some frequentl
 
 The Teflon primitives are:
 
-* **object**: a file or directory with assigned Teflon metadata represented in memory of a Teflon process
-* **special object**: Special objects have special roles in Teflon. Special objects are stored inside the teflon directories. *Prototypes*, *users* and *devices* are examples of special objects. As any other files in Teflon, special objects can also have metadata assigned to them, and their relations to other objects and behavior logic is stored there.
+* **object**: A file or directory with assigned Teflon metadata represented in memory of a Teflon process.
+* **special object**: Special objects have distinctive roles in Teflon and have their own specialized set of metadata. Special objects are stored inside the teflon directories. *Prototypes*, *sequences*, *users* and *devices* are examples of special objects. As any other files in Teflon, special objects can have metadata assigned to them, and their relations to other objects and behavior logic is stored there.
 * **sequence**: a group of numbered files that can be handled as one logical entity
 * **prototype**: a folder structure the can be used as a template for instantiating objects
 * **user**: A file representing a teflon user.

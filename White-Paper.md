@@ -1,4 +1,22 @@
-This document discusses the general design and planned functionalities of the Teflon post-production framework. For information about how to use the system pleas see the [Reference Configuration](reference-configuration) wiki.
+# Teflon
+#### File based digital post-production framework for cinematic productions.
+
+**This document is under development. This document is here to promote discussion. If you have any questions feel free to come chat with us on [Gitter](https://gitter.im/teflon-ppp/community). If you have remarks, suggestions or ideas, please create an issue.**
+
+This document has the following main sections:
+
+1. [Introduction](#introduction)
+1. [The Teflon File-System](#the-teflon-file-system)
+1. [Metadata](#metadata)
+1. [Prototypes](#prototypes)
+1. [Sequences](#sequences)
+1. [The Teflon Server](#the-teflon-server)
+1. [Application Integrations](#application-integration)
+1. [Commands](#commands)
+
+## Abstract
+
+This document discusses the general design and planned functionalities of the Teflon post-production framework. For information about how to use the system please see the [User Manual](user-manual) wiki.
 
 **This document is under development. This document is here to promote discussion. If you have any questions feel free to come chat with us on [Gitter](https://gitter.im/teflon-ppp/community). If you have remarks, suggestions or ideas, please create an issue.**
 

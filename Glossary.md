@@ -10,6 +10,8 @@ If reading the documentation you feel that the exact meaning of some frequently 
 
 * **directory**: The terms *directory*, *dir* and *folder* are interchangeable, they have no semantic differences.
 * **file**: Regular files.
+* **path**: A string containing an absolute file-system path in unix's notation.
+* **target**: positional arguments given to the `teflon` command are in *target notation*. Targets are always referring to files and can be traditional ralative or absolute paths or *show-absolute* paths. *Show-absolute* paths start with `//` which refers to the show which the current working directory belongs to. If the command expects *special objects* as targets, then the directory part of the path is extended with the special object's standard directory path. For example if the command expects a prototype `//vfx/Sh_` will be extended to `//vfx/.teflon/proto/Sh_` and then converted to a file-system absolute path.
 * **link**: Links are all kind of file-system links, like *symbolic* and *hard* links, bind mounts or even network shares.
 * **teflon link**: Teflon's own managed link facility.
 * **teflon dir**: *Metadata* and *special objects* are stored in directories named `.teflon` inside the directories where the things are they belong to.
@@ -17,8 +19,6 @@ If reading the documentation you feel that the exact meaning of some frequently 
 * **show**: Highest level of administrative unit, similar to a *project* in other systems, but rather different. The most important property of a show is that it's self containing. 
 * **metadata**: Teflon has its own way of storing metadata about files or directories. When we say *metadata* or *meta* we mean *Teflon metadata*. We have a different term for metadata supported by some file formats.
 * **embedded metadata**: Some file formats have their own way of storing metadata. When metadata is coming from a file directly, we refer to it as *embedded metadata*. You should hear less or ideally none about these, since Teflon's policy is to copy these to Teflon meta.
-* **path**: A string containing an absolute file-system path in unix's notation.
-* **target**: positional arguments given to the `teflon` command are in *target notation*. Targets are always referring to files and can be traditional ralative or absolute paths or *show-absolute* paths. *Show-absolute* paths start with `//` which refers to the show which the current working directory belongs to. If the command expects *special objects* as targets, then the directory part of the path is extended with the special object's standard directory path. For example if the command expects a prototype `//vfx/Sh_` will be extended to `//vfx/.teflon/proto/Sh_` and then converted to a file-system absolute path.
 
 ## Objects
 

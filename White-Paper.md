@@ -27,10 +27,20 @@ Teflon is an open-source, file based digital post-production framework and devel
 
 ## 8 - Media
 
-## 9 - Users
+## 9 - Administration
 
-## 10 - Devices
+### 9.1 - Users
 
-## 11 - The Reference Configuration
+### 9.2 - Devices
+
+## 10 - Application Integrations
+
+## 11 - Server
+
+### 11.1 - File-system watching
 
 ## 12 - Development model
+
+### 12.1 - Documentation
+
+### 12.2 - The Reference Configuration

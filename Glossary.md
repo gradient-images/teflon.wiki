@@ -28,6 +28,7 @@ The Teflon primitives are:
 * **special object**: Special objects have distinctive roles in Teflon and have their own specialized set of metadata. Special objects are stored inside the teflon directories. *Prototypes*, *sequences*, *users* and *devices* are examples of special objects. As any other files in Teflon, special objects can have metadata assigned to them, and their relations to other objects and behavior logic is stored there.
 * **sequence**: a group of numbered files that can be handled as one logical entity
 * **contract**: A condition that matches objects and a set of event scripts that run when an event occure to a matched object.
+* **event**: A file-system event that involves the change of the file-system state of an object.
 * **user**: A Teflon user.
 * **device**: A computing device involved in a *show*.
 * **version**: A saved version of an object.

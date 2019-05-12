@@ -27,10 +27,10 @@ The Teflon primitives are:
 * **object**: A file or directory with assigned Teflon metadata represented in memory of a Teflon process.
 * **special object**: Special objects have distinctive roles in Teflon and have their own specialized set of metadata. Special objects are stored inside the teflon directories. *Prototypes*, *sequences*, *users* and *devices* are examples of special objects. As any other files in Teflon, special objects can have metadata assigned to them, and their relations to other objects and behavior logic is stored there.
 * **sequence**: a group of numbered files that can be handled as one logical entity
-* **prototype**: a folder structure the can be used as a template for instantiating objects
-* **user**: A file representing a teflon user.
+* **contract**: A condition that matches objects and a set of event scripts that run when an event occure to a matched object.
+* **user**: A Teflon user.
 * **device**: A computing device that is somehow involved in the *show*.
-* **version**: a saved version of an object
+* **version**: A saved version of an object.
 
 ## Operations
 
@@ -38,6 +38,3 @@ The Teflon primitives are:
 * **transformation**: A deterministic transformation of one or more object into another objects. Conversions, renderings can be think of as *transformations*.
 * **transformer**: A program that can execute a transformation on objects.
 * **dependency**: An object that a transformation depends on.
-* **share**: A folder shared between devices through the network.
-* **pattern**: A criteria that can be matched by files with or without metadata.
-* **rule**: A *pattern*-*transformation* pair that can be evaluated automatically.

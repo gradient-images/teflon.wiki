@@ -19,6 +19,7 @@ If reading the documentation you feel that the exact meaning of some frequently 
 * **show**: Highest level of administrative unit, similar to a *project* in other systems, but rather different. The most important property of a show is that it's self containing. 
 * **metadata**: Teflon has its own way of storing metadata about files or directories. When we say *metadata* or *meta* we mean *Teflon metadata*. We have a different term for metadata supported by some file formats.
 * **embedded metadata**: Some file formats have their own way of storing metadata. When metadata is coming from a file directly, we refer to it as *embedded metadata*. You should hear less or ideally none about these, since Teflon's policy is to copy these to Teflon meta.
+* **server**: A Teflon server is a Teflon process that runs continuously, watching show directories for changes and triggering events enabling *busy evaluation* and other administrative possibilities. It also maintains shares between devices and serves the GUI through http.
 
 ## Objects
 

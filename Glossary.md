@@ -1,8 +1,8 @@
 Welcome to the Teflon Glossary!
 
-Teflon is a *new* software design with it's own set of names for its concepts and implementation details. We try to bring up a name-space that is familiar, technically correct and not in collision with traditional cinematic language. Sometimes we felt we need to depart from common names used in digital post-production today. For example the closest concept to what the traditional *project* term covers is called *show* in Teflon.
+Teflon is a *new* software design with it's own set of names for its concepts and implementation details. During the development of the system we also try to bring up a name-space that is familiar, technically correct and not in collision with traditional cinematic language. Sometimes we felt we need to depart from common names used in digital post-production today. For example the closest concept to what the traditional *project* term covers is called *show* in Teflon.
 
-If reading the documentation you feel that the precise meaning of some frequently used term or expression needs clarification, you should try to look up it *here* first.
+If reading the documentation you feel that the exact meaning of some frequently used term or expression needs clarification, you should try to look up it *here* first.
 
 **This document is also under heavy development**, but ideally changes are only additions, as we introduce new terms as they emerge during implementation. If you feel that a term is not defined here when it should, feel free to insert a line in the form `* **term**: UNDEFINED`, so we can pick it up and come up with a definition.
 
@@ -17,7 +17,7 @@ If reading the documentation you feel that the precise meaning of some frequentl
 * **show**: Highest level of administrative unit, similar to a *project* in other systems, but rather different. The most important property of a show is that it's self containing. 
 * **metadata**: Teflon has its own way of storing metadata about files or directories. When we say *metadata* or *meta* we mean *Teflon metadata*. We have a different term for metadata supported by some file formats.
 * **embedded metadata**: Some file formats have their own way of storing metadata. When metadata is coming from a file directly, we refer to it as *embedded metadata*. You should hear less or ideally none about these, since Teflon's policy is to copy these to Teflon meta.
-* **device**: A computing resource.
+* **path**: A string containing an absolute file-system path in unix's notation.
 * **target**: positional arguments given to the `teflon` command are in *target notation*. Targets are always referring to files and can be traditional ralative or absolute paths or *show-absolute* paths. *Show-absolute* paths start with `//` which refers to the show which the current working directory belongs to. If the command expects *special objects* as targets, then the directory part of the path is extended with the special object's standard directory path. For example if the command expects a prototype `//vfx/Sh_` will be extended to `//vfx/.teflon/proto/Sh_` and then converted to a file-system absolute path.
 
 ## Objects
@@ -29,7 +29,7 @@ The Teflon primitives are:
 * **sequence**: a group of numbered files that can be handled as one logical entity
 * **contract**: A condition that matches objects and a set of event scripts that run when an event occure to a matched object.
 * **user**: A Teflon user.
-* **device**: A computing device that is somehow involved in the *show*.
+* **device**: A computing device involved in a *show*.
 * **version**: A saved version of an object.
 
 ## Operations

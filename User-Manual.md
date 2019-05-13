@@ -21,29 +21,30 @@ All examples are for Unix-like systems. Examples starting with `%` are complete,
 
 ### 2.2 - Installing Teflon
 
-### 2.3 - Configuring the Teflon Process
+### 2.3 - Seting Up the Playground for the Tour
 
-When the `teflon` process looks for configuration for *its own* behavior, it reads `TEFLONCONF` environment variable to get the location of the Teflon configuration directory. It is crucial to understand that configuration in the config dir *can not* alter the inner logic of *shows*. Shows are *self contained* and should behave the same wherever they are attached to a Teflon process. The config dir holds settings like how many CPUs to use, new show templates, shows that the process saw recently, etc.
-
-Setting up a config dir for Teflon involves chosing a location for the config dir, initializing it and setting the TEFLONCONF environment variable to point to it.
-
-First we create a playground directory where you can mess around with Teflon without any chance of destroying valuable data. For example you can make it in your home directory:
+The next chapter will be a walk through all the main failities of Teflon. We will create, populate, modify and delete *shows* and for this we will need a directory that will act as a playground for us. In the next example we will create it in a user's home dir, but you can choose any other location, that seems appropriate.
 
 ```shell
 % cd
-% mkdir TeflonPlayground
-% cd TeflonPlayground
-% pwd
-/home/johndoe/TeflonPlayground
+% mkdir TeflonTour
 ```
 
-Note that we changed our working directory to the newly created one so our next command will run there. More often than not the results of executing a Teflon command can depend on the file-system location they are executed at. The following command will initialize a new config directory:
+Now let's create an empty configuration directory:
 
 ```shell
-% teflon conf -I
-% ls
-% ls -a
-. .. .teflonconf
+% cd TeflonTour
+% teflon conf --init --empty
 ```
 
+This command will create an _empty_ config dir. The config dir is empty in the sense that there is only an empty show *prototype* and nothing else. Now set the TEFLONCONF enironment variable so that it points to the newly created conf dir.
+
+```shell
+% export TEFLONCONF=/home/mate/TeflonTour/.teflonconf
+```
+
+If you want your terminal to set this variable during start-up, insert the same line into your `.bashrc` or `.zshrc` file.
+
 ## 3 - A Tour of Teflon
+
+### 3.1 - Creating a New Show

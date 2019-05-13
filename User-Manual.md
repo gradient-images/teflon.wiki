@@ -3,17 +3,37 @@ Keep it under your pillow.
 
 **This document is under heavy development.** If you have any questions feel free to come chat with us on [Gitter](https://gitter.im/teflon-ppp/community). If you have remarks, suggestions or ideas, please create an issue.
 
-## Introduction
+## 1 - Introduction
 
-Teflon is not very useful right now, but you can certainly play with it. This user manual can help you install, configure and mess around with the available functions of the system. Teflon also comes with a [Reference Configuration](https://github.com/gradient-images/teflon-reference-config) that can be downloaded and used for experimenting. Sometimes we will use this reference configuration in the examples to demonstrate complex behaviors.
+This user manual can help you install, configure and mess around with the available functions of Teflon. The system comes with a [Reference Configuration](https://github.com/gradient-images/teflon-reference-config) that can be downloaded and used for experimenting. Sometimes we will use this reference configuration to demonstrate complex behaviors.
 
-Currently we develop and test Teflon on **Linux**. On **macOS** it should work and on **Windows** you can use Windows Subsystem for Linux, but on these platforms we are not testing the system right now, so we can not tell you exactly what to expect.
+Currently we develop and test Teflon only on **Linux**, as Linux is our own production OS choice. Since **macOS** is follows basic Unix standards enough, Teflon should under it flawlessly. On **Windows** your only possibility is to try running Teflon under Windows Subsystem for Linux, but we did not try that yet.
 
-For the sake of clarity in this document we always use the long form of the command line flags. It's up to the user to find out the short version by using `teflon <command> --help`.
+### 1.1 - Conventions in this Document
 
-## Installation
+For the sake of clarity of our examples, we will always use the long form of the command line flags. It's up to the user to find out the short version by using `teflon <command> --help`.
 
-The `$TEFLON` environment variable must be set to point to the teflon root directory. The Teflon root is the directory under Teflon management. The Teflon root directory must contain a directory called `.teflon_root` which holds the configuration for the local Teflon installation.
+All examples are for Unix-like systems. Examples starting with `%` are complete, executable shell commands that can be pasted and tried in a terminal. The `%` is not part of the command, it represents only the prompt, so *don't copy* it!
+
+## 2 - Installation
+
+## 3 - Configuring the Teflon Process
+
+When the `teflon` process looks for configuration information regarding *its own* behavior it reads the location of the configuration directory from the `TEFLONCONF` environment variable. It is crucial to understand that configuration in the config dir *can not* alter the inner logic of *shows*, since shows are *self contained* and should behave the same wherever they are attached to a Teflon process, they must contain their own configuration. The config dir holds settings like how many CPUs to use, new show templates, shows that the process saw recently, etc.
+
+Setting up a config dir for Teflon involves chosing a location for the config dir, initializing it and setting the TEFLONCONF environment variable to point to it.
+
+First we create a playground directory where you can mess around with Teflon without any chance of destroying something valuable. For example let's make it in out home directory:
+
+```shell
+% cd
+% mkdir TeflonPlayground
+% cd TeflonPlayground
+```
+
+Note that we also `cd`ed into it, making it our working directory. 
+
+For the sake of this manual let's make a directory
 
 ### `teflon meta` - Managing Metadata
 

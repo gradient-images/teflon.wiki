@@ -24,7 +24,7 @@ Currently the only way to install Teflon is to compile it from source, but since
 
 ### 2.1 - Installing Go
 
-First you have to create a working Go environment by following the steps in appropriate section of the [Getting Started](https://golang.org/doc/install) document for your chosen operating system. If you are on Linux, there is a high chance that your Linux distribution has an up-to-date package of Go. For example on Arch Linux you only need to run `% pacman -Syu go` in order to get a working Go installation.
+First you have to create a working Go environment by following the steps in the appropriate section of the [Getting Started](https://golang.org/doc/install) document for your chosen operating system. If you are on Linux, there is a high chance that your Linux distribution already has an up-to-date package of Go. For example on Arch Linux you only need to run `% pacman -Syu go` in order to get a working Go installation. Please set the GOPATH environment variable and add `$GOPATH/bin` to your PATH.
 
 
 ### 2.2 - Installing Teflon
@@ -45,7 +45,10 @@ The next chapter will be a walk through all the main failities of Teflon. We wil
 % mkdir TeflonTour
 ```
 
-Now let's create an empty configuration directory:
+
+### 2.4 - Setting Up the Config Dir
+
+Now let's create a new empty configuration directory:
 
 ```shell
 % cd TeflonTour
@@ -60,6 +63,9 @@ This command will create an _empty_ config dir. The config dir is empty in the s
 
 From now on the `teflon` process will use this as its config dir. If you want your terminal to set this variable during start-up, insert the same line into your `.bashrc` or `.zshrc` file.
 
+
 ## 3 - A Tour of Teflon
+
+Now that you followed the instructions in the preceding chapter, you can start playing around with Teflon. This tour will guide you through Teflon's basic functionalities and usage patterns. 
 
 ### 3.1 - Creating a New Show

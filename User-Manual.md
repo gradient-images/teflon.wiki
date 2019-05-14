@@ -9,19 +9,34 @@ This user manual can help you install, configure and mess around with the availa
 
 Currently we develop and test Teflon only on **Linux**, as Linux is our own production OS choice. Since **macOS** is follows basic Unix standards enough, Teflon should under it flawlessly. On **Windows** your only possibility is to try running Teflon under Windows Subsystem for Linux, but we did not try that yet.
 
+
 ### 1.1 - Conventions in this Document
 
 For the sake of clarity of our examples, we will always use the long form of the command line flags. It's up to the user to find out the short version by using `teflon <command> --help`.
 
 All examples are for Unix-like systems. Examples starting with `%` are complete, executable shell commands that can be pasted and tried in a terminal. The `%` is not part of the command, it represents only the prompt, so *don't copy* it!
 
+
 ## 2 - Installation
+
+Currently the only way to install Teflon is to compile it from source, but since it is written in Go, it is very easy and straightforward.
+
 
 ### 2.1 - Installing Go
 
+First you have to create a working Go environment by following the steps in appropriate section of the [Getting Started](https://golang.org/doc/install) document for your chosen operating system. If you are on Linux, there is a high chance that your Linux distribution has an up-to-date package of Go. For example on Arch Linux you only need to run `% pacman -Syu go` in order to get a working Go installation.
+
+
 ### 2.2 - Installing Teflon
 
-### 2.3 - Seting Up the Playground for the Tour
+After you have a working Go installation you simply run `go install github.com/gradient-images/teflon/teflon` in a terminal. That will download, compile and install Teflon to your system. Mind the two `teflon` dirs at the end of the path string. The first `teflon` points to the package that implements the API, while `teflon/teflon` is the command line tool what you want to install.
+
+If you did not add `$GOPATH/bin` to your `PATH` environment variable after installing Go, please do it now, because `go install` will put the executable there by default.
+
+Test your installation by running `teflon` without any arguments in a terminal. If you see a help message about Teflon's basic usage, you are good to go.
+
+
+### 2.3 - Seting Up a playground for the Tour
 
 The next chapter will be a walk through all the main failities of Teflon. We will create, populate, modify and delete *shows* and for this we will need a directory that will act as a playground for us. In the next example we will create it in a user's home dir, but you can choose any other location, that seems appropriate.
 
@@ -43,7 +58,7 @@ This command will create an _empty_ config dir. The config dir is empty in the s
 % export TEFLONCONF=/home/mate/TeflonTour/.teflonconf
 ```
 
-If you want your terminal to set this variable during start-up, insert the same line into your `.bashrc` or `.zshrc` file.
+From now on the `teflon` process will use this as its config dir. If you want your terminal to set this variable during start-up, insert the same line into your `.bashrc` or `.zshrc` file.
 
 ## 3 - A Tour of Teflon
 

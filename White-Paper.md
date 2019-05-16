@@ -37,16 +37,37 @@ Next to file-system monitoring the Teflon server also manages the networking asp
 
 Teflon has it's own notation to address files in the file-system. It is very similar but not the same as Unix paths. In fact traditional _absolute_ and _relative_ Unix paths are valid Teflon paths as well and will work the same in the sense that they will point at the same file-system object.
 
-Teflon paths has two main differences compared to Unix paths. They can be _show absolute_ and they support globbing. Native support of globbing on the path level means that a _one_ path not necessarily addresses only _one_ file-system object. Show-absolute paths start with more than one `/` character. `//` addresses the _show_ the _working directory_ is in, and `///` points at the show containing the show we are _in_.
+Teflon paths has three main differences compared to Unix paths. They support the _show absolute notation_, the _special object_ notation and they support _globbing_.
 
-In addition to show absolute notation, standard Unix globbing, Zsh's `**` and `{}` semantics and Teflon's sequence notation are all supported natively. Hidden files are _not_ matched by default. Here are some valid Teflon paths:
+2.2.1 - Show Absolute Notation
+
+ Show-absolute paths start with more than one `/` character. `//` addresses the _show_ the _working directory_ is in, and `///` points at the show containing the show we are _in_. 
+
+2.2.1 - Native Globbing
+
+In addition to show absolute notation, standard Unix globbing, Zsh's `**` and `{}` semantics and Teflon's sequence notation are all supported natively. Hidden files are _not_ matched by default. Note that native support of globbing on the path level means that a _one_ path not necessarily addresses only _one_ file-system object.
+
+Here are some valid Teflon paths:
 
 ```
-//                   # The show we are in
-//vfx/Sc_*           # All objects that name start with `Sc_` in the show's `vfx` dir
-//{vfx,sound}/out    # The `out` dirs in the show's `vfx` and `sound` dirs
-//**/Sc_*            # All th starting
+//                                 # The show we are in.
+//vfx/Sc_*                         # All objects that name start with `Sc_` in the show's `vfx` dir.
+//{vfx,sound}/out                  # The `out` dirs in the show's `vfx` and `sound` dirs.
+//vfx/**/Sh_*                      # All objects that start with `Sh_` _anywhere_ under vfx.
+//vfx/**/out/Clip*/*.#1-15#.exr    # The first 15 exr frame of Clip dirs in `out` dirs anywhere under vfx.
 ```
+
+2.2.2 - Special Object Notation
+
+_Special objects_ are system defined object types like _users_, _contracts_, _devices_, etc. They usually (but not always) live in the Teflon directory of the object they are associated with in a directory with the corresponding name. For example contracts live in the `.teflon/contract` directory, files describing users live in the `.teflon/user` directory and so on. Since these objects are just files with Teflon metadata attached to them, it is perfectly viable and valid to access them as any other file under the show. For example the file defining a user named "Mate" on the top level of the show object can be accessed by //.teflon/user/Mate.
+
+While that works it makes reading and writing such addresses harder than necessary. If we have another way to tell the system that we are trying to address a user object then we can get rid of the boilerplate `.template/user/` part of the path. For example in the Zsh integration most of the commands accepts the _type selector flags_ like `-U` for users, `-C` for contracts and so on. So instead of writing `teflon move //.teflon/user/mate //vfx/.teflon/user/` we can write `teflon -U //mate //vfx`. We inform the command with the `-U` flag that we are working with user objects, so it can add the boilerplate part automatically. 
+
+
+2.2.3 - Advanced Features
+
+Note that a Teflon paths can have a _condition_ attached to them with the `@@` operator. We discuss conditions in more detail in [Contracts](#5---contracts), while we discuss the _sequence notation_ in [Sequences](#7---sequences).
+
 
 ## 3 - Metadata
 
@@ -74,9 +95,36 @@ In a practical system we will also need to bind metadata to objects that are not
 
 ### 3.1 - Addressing Metadata
 
-## 4 - Tooling
+Metadata addressing from the user's point of view is _case insensitive_. The Go implementation _is_ case sensitive, but on the command line one can access the underlying `File` struct of an object either by `File` or `file` or even `fIlE`. This is the development community's responsibility to avoid naming collisions inside the system defined metadata struct. On the top level there are reserved names for the system. Teflon will refuse to write to these directly and will throw an error. Reserved top level metadata names are:
+
+* `file`
+* `path`
+* `show`
+* `contract`
+* `user`
+* `device`
+* `image`
+* `seq`
+
+Metadata is hierarchical. You access members of a metadata entry by the `.` operator. For example `file.name` accesses the `File` struct's `name` field. The system manages this hierarchy for the user, so `mm.a` and `mm.b` is set to some value and then `mm` gets renamed to `MyMeta`, it changes both entries addresses to `MyMeta.a` and `MyMeta.b`. Even if addressing is case insensitive, the system remembers the way you named your entries, and you can use this for nicer display of your names.
+
+Grouping your metadata is considered _good practice_. How you group it is up to you. For example you can collect your site specific metadata under your site's name. This has several advantages. For example under your group name you don't have to avoid reserved words. Even greater advantage is that you can avoid collision with other studios' configs.
+
+Metadata and Teflon paths can be combined with the `@` operator. For example file.name@// will access the show's file name and `melonfx.deadline@//vfx/**/*Sh_*` will address the `melonfx.deadline` entry of all files under `vfx` with the string `Sh_` in their name.
+
+If you need to access more then one metadata entry you can define a list of entries with the `,` operator. For example `file.name,melonfx.deadline@//vfx/**/*Sh_*` will address the `file.name` attribute too.
+
+
+## 4 - Consistency and Tooling
+
+Maintaining the consistency of a workflow management software is absolutely key for the system to succeed in practice. Teflon's approach is to provide tools that are designed to maintain the system's consistent state. For example moving a directory moves the associated metadata with the directory, but if you move a regular file with the standard `mv` command, you will leave the belonging metadata file behind.
+
+Teflon solves this problem by providing its own _move_ command through the API. Different application integrations can use this API to implement tools that move Teflon objects around. For example the Zsh integration provides the `teflon move` command, that does this in a quintessential form. `teflon move` not only maintains relations across file-system objects, like metadata files, but can also trigger events based on the actions it executes.
+
 
 ## 5 - Contracts
+
+
 
 ## 6 - Links
 

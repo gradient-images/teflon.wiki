@@ -5,7 +5,7 @@ White Paper - v0.0.0
 
 ## Abstract
 
-Teflon is an open-source, file based digital post-production framework and development environment for large, VFX heavy cinematic productions. Teflon is an amalgamation of concepts, conventions, techniques and software tools that implement these. Digital post-production of feature length movies involves the handling of hundreds of terra-bytes of data, hundreds of thousands of files and hundreds of users accessing these concurrently. Teflon is using some already proven software design principles to handle this magnitude of load. Different facilities of the system, like metadata, links, contracts, users and devices are working *together* to achieve the capabilities Teflon offers. Understanding these concepts in details is the key of understanding the system's design as a whole.
+Teflon is an open-source, file based digital post-production engine, framework and development environment for large, VFX heavy cinematic productions. Teflon is an amalgamation of concepts, conventions, techniques and software tools that implement these. Digital post-production of feature length movies involves the handling of hundreds of terra-bytes of data, hundreds of thousands of files and hundreds of users accessing these concurrently. Teflon is using some already proven software design principles to handle this magnitude of load. Different facilities of the system, like metadata, links, contracts, users and devices are working *together* to achieve the capabilities Teflon offers. Understanding these concepts in details is the key of understanding the system's design as a whole.
 
 ## 1 - Introduction
 
@@ -27,15 +27,50 @@ Re-implementing these tools allows us to introduce several new primitives and be
 
 Teflon can automate administrative actions and digital transformations by *contracts*. Contracts are *special objects* defined by a condition and a set of scripts. If an object matches a contract's condition and an *event* occurs that has a corresponding script in the contract, the system executes the script to *fulfill* the contract. Events are triggered by the tools or a running *Teflon server* that is watching the file-system for changes.
 
-Next to file-system monitoring the Teflon server also manages the networking aspects of Teflon. This involves maintaining relations with other devices running Teflon and seving the web based *GUI* for the users.
+Next to file-system monitoring the Teflon server also manages the networking aspects of Teflon. This involves maintaining relations with other devices running Teflon and serving the web based *GUI* for the users.
 
 ## 2 - File Based Approach
 
 ### 2.1 - Shows
 
+### 2.2 - Addressing File-System Objects
+
+Teflon has it's own notation to address files in the file-system. It is very similar but not the same as Unix paths. In fact traditional _absolute_ and _relative_ Unix paths are valid Teflon paths as well and will work the same in the sense that they will point at the same file-system object.
+
+Teflon paths has two main differences compared to Unix paths. They can be _show absolute_ and they support globbing. Native support of globbing on the path level means that a _one_ path not necessarily addresses only _one_ file-system object. Show-absolute paths start with more than one `/` character. `//` addresses the _show_ the _working directory_ is in, and `///` points at the show containing the show we are _in_.
+
+Standard Unix globbing, some of Zsh's `**` and `{}` semantics and Teflon's sequence notation are supported. Hidden files are _not_ matched by default. Here are some valid Teflon paths:
+
+```
+//           # The show we are in
+//vfx/Sc_*   # All scene dirs in the show's vfx dir
+
+
 ## 3 - Metadata
 
-### 3.1 - Expressions
+Teflon stores metadata about file-system objects in files in Teflon directories called `.teflon`. Metadata about the _directory_ `a` is stored in the regular file `a/.teflon/_`. This means that moving the directory to a new location moves the belonging metadata with it. Metadata for the _regular file_ `b` in directory `a` is stored in `a/.teflon/b._`. If `a` is a dir and it has `b` in it, and both has metadata stored by Teflon for them `tree -a a` will yields:
+
+```script
+a
+├── b
+└── .teflon
+    ├── _
+    └── b._
+```
+
+This organization of file-system objects and the belonging metadata files yields the following properties:
+
+1. Moving a directory moves its metadata and _all contained_ objects' metadata with them.
+2. Moving a regular file with traditional `mv` _doesn not_ moves its metadata with it.
+3. Because of the `._` extension of meta files, we can use _normal_ names in the Teflon directories without the possibility colliding with meta files belonging to files in the object dir.
+
+A metadata file is always a Protocol Buffer message marshaled to a regular file in binary form. The message describes the properties of a Teflon object, which needs persistent storage. There are two classes of these properties. Properties that can not be produced fast enough for our purposes and therefore need caching, and properties that can not be calculated by analyzing the file-system object itself.
+
+A good example of the first class is a _cryptographic hash value_ of a regular file. The only way to obtain it is to calculate it from the file, but it might needs seconds to do the calculation. If we are dealing with thousands of files _seconds_ is not acceptable, since the system would be prohibitively slow. What we can afford is to calculate the result once, store it, and only update it when the file-system object has changed.
+
+In a practical system we will also need to bind metadata to objects that are not deductible from the file itself. These properties can _system managed_ metadata that are defined in Teflon itself to aid system functionality and _user managed_ metadata that are defined by the user and used by the configuration the user defines.  
+
+### 3.1 - Addressing Metadata
 
 ## 4 - Tooling
 

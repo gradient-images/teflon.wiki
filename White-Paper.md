@@ -5,7 +5,7 @@ White Paper - v0.0.0
 
 ## Abstract
 
-Teflon is an open-source, file based digital post-production engine, framework and development environment for large, VFX heavy cinematic productions. Teflon is an amalgamation of concepts, conventions, techniques and software tools that implement these. Digital post-production of feature length movies involves the handling of hundreds of terra-bytes of data, hundreds of thousands of files and hundreds of users accessing these concurrently. Teflon is using some already proven software design principles to handle this magnitude of load. Different facilities of the system, like metadata, links, contracts, users and devices are working *together* to achieve the capabilities Teflon offers. Understanding these concepts in details is the key of understanding the system's design as a whole.
+Teflon is an open-source, file based digital post-production engine and framework for large, VFX heavy cinematic productions. The _system_ is an amalgamation of concepts, conventions, techniques and software tools that implement the ideas and possible workflows of Teflon. Digital post-production of feature length movies involves the handling of hundreds of terra-bytes of data, spread across hundreds of thousands of files and hundreds of users and processes accessing these files concurrently. Teflon is using some already proven software design principles and techniques to handle this magnitude of loads. Different facilities of the system, like metadata, links, contracts, users and devices are working _together_ to achieve the capabilities Teflon offers. Understanding these concepts in details is the key of understanding the system's design as a whole.
 
 ## 1 - Introduction
 
@@ -42,8 +42,10 @@ Teflon paths has two main differences compared to Unix paths. They can be _show 
 In addition to show absolute notation, standard Unix globbing, Zsh's `**` and `{}` semantics and Teflon's sequence notation are all supported natively. Hidden files are _not_ matched by default. Here are some valid Teflon paths:
 
 ```
-//           # The show we are in
-//vfx/Sc_*   # All scene dirs in the show's vfx dir
+//                   # The show we are in
+//vfx/Sc_*           # All objects that name start with `Sc_` in the show's `vfx` dir
+//{vfx,sound}/out    # The `out` dirs in the show's `vfx` and `sound` dirs
+//**/Sc_*            # All th starting
 ```
 
 ## 3 - Metadata

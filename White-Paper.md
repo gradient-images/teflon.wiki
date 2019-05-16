@@ -39,12 +39,12 @@ Teflon has it's own notation to address files in the file-system. It is very sim
 
 Teflon paths has two main differences compared to Unix paths. They can be _show absolute_ and they support globbing. Native support of globbing on the path level means that a _one_ path not necessarily addresses only _one_ file-system object. Show-absolute paths start with more than one `/` character. `//` addresses the _show_ the _working directory_ is in, and `///` points at the show containing the show we are _in_.
 
-Standard Unix globbing, some of Zsh's `**` and `{}` semantics and Teflon's sequence notation are supported. Hidden files are _not_ matched by default. Here are some valid Teflon paths:
+In addition to show absolute notation, standard Unix globbing, Zsh's `**` and `{}` semantics and Teflon's sequence notation are all supported natively. Hidden files are _not_ matched by default. Here are some valid Teflon paths:
 
 ```
 //           # The show we are in
 //vfx/Sc_*   # All scene dirs in the show's vfx dir
-
+```
 
 ## 3 - Metadata
 

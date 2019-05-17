@@ -36,7 +36,7 @@ If you did not add `$GOPATH/bin` to your `PATH` environment variable after insta
 Test your installation by running `teflon` without any arguments in a terminal. If you see a help message about Teflon's basic usage, you are good to go.
 
 
-### 2.3 - Seting Up a playground for the Tour
+### 2.3 - Seting Up a Directory for the Tour
 
 The next chapter will be a walk through all the main failities of Teflon. We will create, populate, modify and delete *shows* and for this we will need a directory that will act as a playground for us. In the next example we will create it in a user's home dir, but you can choose any other location, that seems appropriate.
 

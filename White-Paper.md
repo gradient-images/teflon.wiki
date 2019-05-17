@@ -29,7 +29,24 @@ Teflon can automate administrative actions and digital transformations by *contr
 
 Next to file-system monitoring the Teflon server also manages the networking aspects of Teflon. This involves maintaining relations with other devices running Teflon and serving the web based *GUI* for the users.
 
-## 2 - File Based Approach
+## 2 - File-System Centric Approach
+
+Most of today's post-production management software follows a database centric approach. The pattern is that they strore metadata in a central database, that can orchestrate the _pipeline logic_ based on it. Where these database centric systems differ, is that if they store large binary objects in the database or they maintain a consistency between a file-system. The reason behind sticking to the file-system is performance rooted. Serving large binary objects from a database is inherently slower than serving it from the file-system, since the database itself is file-system based.
+
+Teflon is a _conscious_ departure from this common database centric design. Since one of Teflon's main ambition is to become the _fastest_ post-production management system available, we decided to try to build a system which doing it the other way around: we store _metadata_ on the file-system, where the objects _are_. This has some obvious benefits like performance, simplicity, familiarity, but of course it has it's downsides as well.
+
+The _one_ most important property that we lose by departing from the database centric design is the _consistency_ databases provide for a system. The real challenge of designing a practical file-system based pipeline engine is to address this problem. Teflon addresses the problem of consistency by a careful design of _protocols_ and _tools_ that are implementing those protocols.
+
+### 2.1 - Consistency
+
+
+
+### 2.1 - Tooling
+
+Maintaining the consistency of a workflow management software is absolutely key for the system to succeed in practice. Teflon's approach is to provide tools that are designed to maintain the system's consistent state. For example moving a directory moves the associated metadata with the directory, but if you move a regular file with the standard `mv` command, you will leave the belonging metadata file behind.
+
+Teflon solves this problem by providing its own _move_ command through the API. Different application integrations can use this API to implement tools that move Teflon objects around. For example the Zsh integration provides the `teflon move` command, which does this in a quintessential form. `teflon move` not only maintains relations across file-system objects, like metadata files, but can also trigger events based on the actions it executes.
+
 
 ### 2.1 - Shows
 
@@ -61,12 +78,13 @@ Here are some valid Teflon paths:
 
 _Special objects_ are system defined object types like _users_, _contracts_, _devices_, etc. They usually (but not always) live in the Teflon directory of the object they are associated with in a directory with the corresponding name. For example contracts live in the `.teflon/contract` directory, files describing users live in the `.teflon/user` directory and so on. Since these objects are just files with Teflon metadata attached to them, it is perfectly viable and valid to access them as any other file under the show. For example the file defining a user named "Mate" on the top level of the show object can be accessed by //.teflon/user/Mate.
 
-While that works it makes reading and writing such addresses harder than necessary. If we have another way to tell the system that we are trying to address a user object then we can get rid of the boilerplate `.template/user/` part of the path. For example in the Zsh integration most of the commands accepts the _type selector flags_ like `-U` for users, `-C` for contracts and so on. So instead of writing `teflon move //.teflon/user/mate //vfx/.teflon/user/` we can write `teflon -U //mate //vfx`. We inform the command with the `-U` flag that we are working with user objects, so it can add the boilerplate part automatically. 
+While that works it makes reading and writing such addresses harder than necessary. If we have another way to tell the system that we are trying to address a user object then we can get rid of the boilerplate `.template/user` part of the path. For example in the Zsh integration most of the commands accepts the _type selector flags_ like `-U` for users, `-C` for contracts and so on. If such a flag is set we can substitute the `.template/user` part with a simple `@` character. If the `-U` flag is set, all `@` will be substituted with `.template/user`. We can force this behvior in the target string itself with the _casting_ notation. If you put a _name selector_ with `U()` it will resolve as a _user selector_, so `U(//@/*)` will select all the users in the show root.
 
+Printing of special objects also happens in this special object notation.
 
 2.2.3 - Advanced Features
 
-Note that a Teflon paths can have a _condition_ attached to them with the `@@` operator. We discuss conditions in more detail in [Contracts](#5---contracts), while we discuss the _sequence notation_ in [Sequences](#7---sequences).
+Note that a Teflon paths can have a _condition_ attached to them with the `@()` operator. We discuss conditions in more detail in [Contracts](#5---contracts), while we discuss the _sequence notation_ in [Sequences](#7---sequences).
 
 
 ## 3 - Metadata
@@ -93,6 +111,7 @@ A good example of the first class is a _cryptographic hash value_ of a regular f
 
 In a practical system we will also need to bind metadata to objects that are not deductible from the file itself. These properties can _system managed_ metadata that are defined in Teflon itself to aid system functionality and _user managed_ metadata that are defined by the user and used by the configuration the user defines.  
 
+
 ### 3.1 - Addressing Metadata
 
 Metadata addressing from the user's point of view is _case insensitive_. The Go implementation _is_ case sensitive, but on the command line one can access the underlying `File` struct of an object either by `File` or `file` or even `fIlE`. This is the development community's responsibility to avoid naming collisions inside the system defined metadata struct. On the top level there are reserved names for the system. Teflon will refuse to write to these directly and will throw an error. Reserved top level metadata names are:
@@ -117,12 +136,17 @@ If you need to access more then one metadata entry you can define a list of entr
 
 ## 4 - Consistency and Tooling
 
-Maintaining the consistency of a workflow management software is absolutely key for the system to succeed in practice. Teflon's approach is to provide tools that are designed to maintain the system's consistent state. For example moving a directory moves the associated metadata with the directory, but if you move a regular file with the standard `mv` command, you will leave the belonging metadata file behind.
-
-Teflon solves this problem by providing its own _move_ command through the API. Different application integrations can use this API to implement tools that move Teflon objects around. For example the Zsh integration provides the `teflon move` command, that does this in a quintessential form. `teflon move` not only maintains relations across file-system objects, like metadata files, but can also trigger events based on the actions it executes.
 
 
 ## 5 - Contracts
+
+Contracts are _special objects_ that are capable of describing _pipeline logic_. A contract consists of a _target_ and _enent handlers_. If an object matches an event's target we say the object is _under_ that contract. A contract's target _must_ be _ralative_ and can not use the `..` operator. This rule is in force to limit every contract's reach into the directories underneath the object where they are defined. This makes contract discovery very fast and clean, and makes sure that moving an object with contracts defined on it does not influence the world by shady side effects.
+
+## 5.1 - Target Conditions
+
+
+
+When an event  a given file matches the contract's target and an event ocures that has a envent handler defined to the given event, 
 
 
 

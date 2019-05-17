@@ -37,7 +37,7 @@ The _one_ most important property that we lose by departing from the database ce
 
 ### 2.1 - Consistency
 
-
+Teflon approaches consistency just as _differently_ as it approaches the problem of metadata. While a in a database centric design the consistent state is the _norm_ and the inconsistent state is the _exception_ in Teflon it's _almost_ the opposite. Teflon's approach is based on the idea that it accepts the fact that the underlying file-system is in constant change. What Teflon does is that it _knows_ about these changes, so it can magage them effectively. Teflon knows about the changes because most of the time it is itself who runs the tasks causing those changes. Because of this the rule of thumb with Teflon is that _you're quiet safe until you use Teflon's own tools_.
 
 ### 2.1 - Tooling
 

@@ -37,16 +37,20 @@ The _one_ most important property that we lose by departing from the database ce
 
 ### 2.1 - Consistency
 
-Teflon approaches consistency just as _differently_ as it approaches the problem of metadata. While a in a database centric design the consistent state is the _norm_ and the inconsistent state is the _exception_ in Teflon it's _almost_ the opposite. Teflon's approach is based on the idea that it accepts the fact that the underlying file-system is in constant change. What Teflon does is that it _knows_ about these changes, so it can magage them effectively. Teflon knows about the changes because most of the time it is itself who runs the tasks causing those changes. Because of this the rule of thumb with Teflon is that _you're quiet safe until you use Teflon's own tools_.
+Teflon approaches consistency just as _differently_ as it approaches the problem of metadata. While in a database centric design the consistent state is the _norm_ and the inconsistent state is the _exception_ in Teflon it's _almost_ the opposite. Teflon's approach is based on the idea that we accepts the fact that the underlying file-system is in constant change.
 
-### 2.1 - Tooling
+What Teflon does is that it _knows_ about these changes, so it can magage them effectively. Teflon knows about the changes because most of the time it is itself who runs the tasks causing those changes. Because of this the rule of thumb with Teflon is that _you're quiet safe until you use Teflon's own tools_. In other words only use traditional Unix tools for the tasks that Teflon also has tool for, _when you know what you are doing_.
+
+Teflon's approach of consistency is more intricate than that. There are certain _strategies_ that Teflon follows to prevent inconsistent state. One strategy of this kind is that we _define_ the possibble states that the system might be in and might know about. Another is that is that we always _store_ information in only _one place_ and if we need _double linking_ for better performance, we always clearly declare which side of the double link is a _cache_ and what are the _cache semantics_. Yet another strategy is to atomize and serialize operations through careful tooling and the server process.
+
+### 2.2 - Tooling
 
 Maintaining the consistency of a workflow management software is absolutely key for the system to succeed in practice. Teflon's approach is to provide tools that are designed to maintain the system's consistent state. For example moving a directory moves the associated metadata with the directory, but if you move a regular file with the standard `mv` command, you will leave the belonging metadata file behind.
 
 Teflon solves this problem by providing its own _move_ command through the API. Different application integrations can use this API to implement tools that move Teflon objects around. For example the Zsh integration provides the `teflon move` command, which does this in a quintessential form. `teflon move` not only maintains relations across file-system objects, like metadata files, but can also trigger events based on the actions it executes.
 
 
-### 2.1 - Shows
+### 2.3 - Shows
 
 ### 2.2 - Addressing File-System Objects
 

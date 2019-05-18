@@ -192,6 +192,7 @@ Globbing operators `*`, `?`, `[]`, `**`, `{}`, `()` are working the same way as 
 
 #### 3.1.2 - Conditions
 
+We can add filtering conditions to targets with the `@()` notation at _each matched level_.
 
 
 ### 3.2 - Addresses

@@ -157,6 +157,15 @@ Users are special objects representing a person be it natural or legal. They are
 Devices are special objects somewhat similar to users but they describe computers in relation with the show where the device object is present. As with users they are implemented as a _device card file_ that describes the device and some attached Teflon metadata that describes the device's role in regard of the show the card file is in.
 
 
+#### 2.3.7 - Measurements and Transformations
+
+_Measurements_ are files that are not reproducible by synthetic means. For example the original files produced by a camera are measurements because Teflon _can not_ produce the same files by any other means than having them. By default all new files copied into a show are marked as measurements. Teflon makes extra effort to protect these files from deletion and corruption.
+
+In contras _transformations_ are objects that Teflon knows how to reproduce because it has all the necessary _dependencies_ required to reproduce the results. This leads to the possibility to delete and reproduce transformation at will and as needs arise.
+
+Teflon manages transformations itself, but managing measurements can require some user intervention.
+
+
 ## 3 - Programming Teflon
 
 In addition to retooling the basic file-system operations we needed to design and develop a new language that can leverage all the special properties of Teflon. A good example is how Teflon maintains the _self containment rule_ of show.
@@ -167,6 +176,22 @@ This is just one example of how _integral_ the language design is to the system.
 
 
 ### 3.1 - Targets
+
+_Targets_ are the Teflon's means of matching file-system objects. They are similar to Unix paths in concept, but they nativly support some advanced features traditionally implement a _shell_ and beyond that. Teflon's target notation heavily influenced by Zsh's globbing and it tries to stay as close to it as possible.
+
+
+#### 3.1.1 - Show-absolute notation
+
+As we mentioned earlier targets can match files in the target's show by the show-absolute notation. If a path begins with `//` it will refer to the show the current context belongs to.
+
+
+#### 3.1.1 - Zsh compatible globbing
+
+Globbing operators `*`, `?`, `[]`, `**`, `{}`, `()` are working the same way as they do in Zsh. Not that we don't reimplemented Zsh's `<>` globbing for numbered sequences because we designed our own version of sequence matching.
+
+
+#### 3.1.2 - Conditions
+
 
 
 ### 3.2 - Addresses

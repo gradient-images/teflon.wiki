@@ -29,25 +29,82 @@ While most of Teflon's services are accessible without a server, it is the serve
 
 ## 2 - File-System Centric Approach
 
-Most of today's post-production management software follows a database centric approach. The pattern is that they store metadata in a central database, that can orchestrate the _pipeline logic_ based on it. Where these database centric systems differ, is that if they store large binary objects in the database or they maintain a consistency between a file-system. The reason behind sticking to the file-system is performance rooted. Serving large binary objects from a database is inherently slower than serving it from the file-system, since the database itself is file-system based.
+Most of today's post-production management software follows a database centric design. The idea is that they store metadata in a central database, that provides _project state_ and can orchestrate the _pipeline logic_ based on that state. Where database centric systems differ in design, is that if they store large binary objects in the database or they _maintain_ a consistency between a file-system storing the large binary files. This choice is though because none of the alternatives are without serious consequences. Serving large binary objects in a database management system is _slow_ and maintaining consistency between a database and a file-system is _hard_.
 
-Teflon is a _conscious_ departure from this common database centric design. Since one of Teflon's main ambition is to become the _fastest_ post-production management system available, we decided to try to build a system which doing it the other way around: we store _metadata_ on the file-system, where the objects _are_. This has some obvious benefits like performance, simplicity, familiarity, but of course it has it's downsides as well.
+Teflon is a _conscious_ departure from this design pattern, it _does not uses a database management system_, thus it is inherently free from the pressure of the choice explained above. This _core_ design decision has huge implications, mostly benefits:
 
-The _one_ most important property that we lose by departing from the database centric design is the _consistency_ databases provide for a system. The real challenge of designing a practical file-system based pipeline engine is to address this problem. Teflon addresses the problem of consistency by a careful design of _protocols_ and _tools_ that are implementing those protocols.
+1. Waste amount of software capable of doing _transformations_ on files.
+1. Modern, content addressed file management software and techniques for _managing_ file-systems.
+1. Best possible I/O performance and reliability.
+1. Simplicity and familiarity.
+1. One _critical_ service instead of _two_. A _show_ is accessible _when_ the file-system defining it is accessible.
+1. Administrative entities can be self containing, thus making a copy yield a fully functional replica.
+1. Clean and simple behavioral semantics, that can lead to predictable behavior of the system.
 
-### 2.1 - Consistency
+In essence it's a very promising and seemingly elegant design, but all these benefits come for a price: we have to retool all basic file-system operations like _moving_, _copying_ and _linking_ files. We also have to provide a metadata facility and we have to make the whole system programmable. A database management system _can_ do these things _out of the box_. In addition databases can provide _consistency_ guarantees even most modern file-systems can not.
 
-Teflon approaches consistency just as _differently_ as it approaches the problem of metadata. While in a database centric design the consistent state is the _norm_ and the inconsistent state is the _exception_ in Teflon it's _almost_ the opposite. Teflon's approach is based on the idea that we accepts the fact that the underlying file-system is in constant change.
+Teflon's file-system centric design approach is about how we mitigate these problems and hardships to gain a very fast and reliable system, that can manage huge productions.
 
-What Teflon does is that it _knows_ about these changes, so it can magage them effectively. Teflon knows about the changes because most of the time it is itself who runs the tasks causing those changes. Because of this the rule of thumb with Teflon is that _you're quiet safe until you use Teflon's own tools_. In other words only use traditional Unix tools for the tasks that Teflon also has tool for, _when you know what you are doing_.
+### 2.1 - Metadata
 
-Teflon's approach of consistency is more intricate than that. There are certain _strategies_ that Teflon follows to prevent inconsistent state. One strategy of this kind is that we _define_ the possibble states that the system might be in and might know about. Another is that is that we always _store_ information in only _one place_ and if we need _double linking_ for better performance, we always clearly declare which side of the double link is a _cache_ and what are the _cache semantics_. Yet another strategy is to atomize and serialize operations through careful tooling and the server process.
+Teflon stores metadata about file-system objects in files in Teflon directories called `.teflon`. Metadata about the _directory_ `a` is stored in the regular file `a/.teflon/_`. This means that moving the directory to a new location moves the regarding metadata with it. Metadata for the _regular file_ `b` in directory `a` is stored in `a/.teflon/b._`. If `a` is a dir and it has `b` in it, and both has metadata stored by Teflon for them `tree -a a` will yields:
 
-### 2.2 - Tooling
+```script
+a
+├── b
+└── .teflon
+    ├── _
+    └── b._
+```
 
-Maintaining the consistency of a workflow management software is absolutely key for the system to succeed in practice. Teflon's approach is to provide tools that are designed to maintain the system's consistent state. For example moving a directory moves the associated metadata with the directory, but if you move a regular file with the standard `mv` command, you will leave the belonging metadata file behind.
+This organization of file-system objects and the belonging metadata files yields the following properties:
 
-Teflon solves this problem by providing its own _move_ command through the API. Different application integrations can use this API to implement tools that move Teflon objects around. For example the Zsh integration provides the `teflon move` command, which does this in a quintessential form. `teflon move` not only maintains relations across file-system objects, like metadata files, but can also trigger events based on the actions it executes.
+1. Moving a directory moves its metadata and _all contained_ objects' metadata with it.
+2. Moving a regular file with traditional `mv` _doesn not_ moves its metadata with it.
+3. Because of the `._` extension of metadata files, we can use names _without_ this extension in the Teflon directories without the possibility colliding with meta files belonging to files in the object dir.
+
+A metadata file is always a Protocol Buffer message marshaled to a binary file. The messages describe the properties of Teflon objects, which _needs_ persistent _external_ storage. There are two classes of these properties. Properties that can not be produced fast enough for our purposes and therefore need caching, and properties that can not be deduced by analyzing the file-system object itself.
+
+A good example of the first class is a _cryptographic hash value_ of a regular file. The _only_ proper way to obtain it is to calculate it from the file, but it might need seconds to do the calculation. If we are dealing with thousands of files _seconds_ can bacome prohibitively slow. What we can afford is to calculate the result once, store it, and only update it when the file-system object has changed.
+
+In a practical system we will also need to bind metadata to objects that are not deductible from the file itself. These properties can _system managed_ metadata that are defined in Teflon itself and _user metadata_ that are defined by the user and possibly used by the pipeline logic the user provides through configuration.
+
+
+### 2.2 - Consistency and Reliability
+
+Database management systems are chosen by system architects primarily because of the _consistency guarantees_ they provide. _Atomicity_, _transactions_, _rollback_ are just some of the useful behavioral primitives databases provide. Giving up on databases of course also means giving up on these features. While this might seem _dangerous_ at first, in practice we can substitute these behavioral primitives by other means. To further differentiate our new design we say that Teflon prioritize _reliability_ over _consistency_.
+
+First of all it is much easier to grasp the concept of reliability, since it is a practical phenomenon while consistency is a theoretical term. In fact it is very hard and sometimes impossible to tell if a system is in a consistent state or not, since it can be a matter of interpretation and outer circumstances. On the other hand it is always pretty clear that if a system is reliable or not.
+
+Because of this we focus on reliability, and carefully design and implement our architecture and tools in a way that provides _enough consistency_ to match our reliability and performance goals. We are doing this by following certain design strategies.
+
+
+#### 2.2.1 - Store Once, Cache When Needed
+
+Teflon is architected in a way that the _definitive source_ of the information is always declared precisely, and if a piece of information needs storage the resulting _copy_ is always in a _cache_ relationship with the original source, with well defined semantics. We can define these semantics in the implementation of the API. For example hash values are calculated by the API so we can clearly define that the source of the information is the hash function over the file, and what we save to the metadata file is the cached version of the result.
+
+In fact the core design decision of Teflon, that we only rely on the file-system, is a manifestation of this strategy. By storing _every_ object that describes a _show_ in _one_ ordinary file-system directory, we made archiving, replication and sharing much easier and much less error prone.
+
+
+#### 2.2.2 - Simplicity
+
+While Teflon is a rather complex system it is carefully crafted from _simple_, easily approachable parts. We find it very important to make it easy for our users to understand these building blocks fully, which leads a very good understanding of the system as a whole. Wherever it is possible we are simplifying system logic to the _minimum_ that is practically feasible. The prime example of this strategy that we _force_ shows to be self containing.
+
+Making this one single rule brings a multitude of benefits to the table:
+
+* Structural consistency. A state is defined by one single directory.
+* Mount point independence.
+* Nicer cleaner language syntax.
+* Clearly defined _finite_ set of objects.
+
+One can argue that it can be useful to reference objects from the outside world. For example when a site maintains a _library_ of assets, it would be nice to reference them instead of copying them into the show. It would _save space_ and it would _receive updates_ when the asset maintainer applies changes. We decided to forbid outside references because there are other and better means of maintaining those kind of relations. When the need arises for an outside reference we can create a _hard link_ to the referenced _file_. This solution has the property of space savings and even updating to some extent, without breaking the prohibition of outside references. Hard links even have some properties that direct outside references lack. The referenced file can be moved or removed from the source, and the file stays accessible. See the [Links] chapter for further detail, about how Teflon manages inner and outer links and adds even more useful behavioral semantics.
+
+
+#### 2.2.3 - Tooling
+
+
+
+
 
 
 ### 2.3 - Shows
@@ -91,27 +148,6 @@ Note that a Teflon paths can have a _condition_ attached to them with the `@()` 
 
 ## 3 - Metadata
 
-Teflon stores metadata about file-system objects in files in Teflon directories called `.teflon`. Metadata about the _directory_ `a` is stored in the regular file `a/.teflon/_`. This means that moving the directory to a new location moves the belonging metadata with it. Metadata for the _regular file_ `b` in directory `a` is stored in `a/.teflon/b._`. If `a` is a dir and it has `b` in it, and both has metadata stored by Teflon for them `tree -a a` will yields:
-
-```script
-a
-├── b
-└── .teflon
-    ├── _
-    └── b._
-```
-
-This organization of file-system objects and the belonging metadata files yields the following properties:
-
-1. Moving a directory moves its metadata and _all contained_ objects' metadata with them.
-2. Moving a regular file with traditional `mv` _doesn not_ moves its metadata with it.
-3. Because of the `._` extension of meta files, we can use _normal_ names in the Teflon directories without the possibility colliding with meta files belonging to files in the object dir.
-
-A metadata file is always a Protocol Buffer message marshaled to a regular file in binary form. The message describes the properties of a Teflon object, which needs persistent storage. There are two classes of these properties. Properties that can not be produced fast enough for our purposes and therefore need caching, and properties that can not be calculated by analyzing the file-system object itself.
-
-A good example of the first class is a _cryptographic hash value_ of a regular file. The only way to obtain it is to calculate it from the file, but it might needs seconds to do the calculation. If we are dealing with thousands of files _seconds_ is not acceptable, since the system would be prohibitively slow. What we can afford is to calculate the result once, store it, and only update it when the file-system object has changed.
-
-In a practical system we will also need to bind metadata to objects that are not deductible from the file itself. These properties can _system managed_ metadata that are defined in Teflon itself to aid system functionality and _user managed_ metadata that are defined by the user and used by the configuration the user defines.  
 
 
 ### 3.1 - Addressing Metadata

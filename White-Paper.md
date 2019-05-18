@@ -5,7 +5,7 @@ White Paper - v0.0.0
 
 ## Abstract
 
-Teflon is an open source, file-system based digital post-production framework for large, VFX heavy cinematic productions. The _system_ is an amalgamation of concepts, conventions, techniques and a set of software tools that implement the ideas and possible workflows of Teflon. Digital post-production of feature length movies involves the handling of hundreds of terra-bytes of data, spread across hundreds of thousands of files and hundreds of users and processes accessing these files concurrently. Teflon is using some already proven software design principles and techniques to handle this magnitude of loads. Different facilities of the system, like metadata, links, contracts, users and devices are working _together_ to achieve the capabilities Teflon offers. Understanding these concepts in details is the key of understanding the system's design as a whole.
+Teflon is an open source, file-system based digital post-production framework for large, VFX heavy cinematic productions. Teflon is implemented as an API and a set of application integrations. The reference implementation is written in [Go](https://golang.org), while the reference integrations are one for the [Zsh](https://zsh.org) shell, and one for compliant browsers in the form of a graphical user interface. Teflon is an amalgamation of concepts, conventions, techniques and a set of software tools that implement these ideas. Digital post-production of feature length movies and TV series involves the handling of hundreds of terra-bytes of data, spread across hundreds of thousands of files, accessed by thousands of computers and hundreds of users concurrently. Teflon is using some already proven software design principles and techniques to handle this magnitude of loads. Different facilities of the system, like metadata, links, contracts, users and devices are working _together_ to achieve the capabilities Teflon offers. Understanding the basic concepts in details is the key of understanding Teflon's design as a whole.
 
 ## 1 - Introduction
 
@@ -102,12 +102,83 @@ One can argue that it can be useful to reference objects from the outside world.
 
 #### 2.2.3 - Tooling
 
+Teflon provides an API for manipulating files, and it provide _integrations_ that are _tools_ that uses the API to fulfill their functionality. This architecture leads to the fact that until one uses the tools Teflon provides, the API can maintain the consistency between the objects.
+
+In practice there is a command defined in the API for moving around Teflon objects and the `Zsh integration` provides a _tool_, namely `teflon move` that uses the API function to do the actual work. Until one uses a `teflon move` instead of Unix's `mv`, she can be sure about that for example metadata is moved with the object. When someone decides to make an integration, she only needs to use the Teflon API to provide the benefits Teflon objects provide.
+
+The rule of thumb here is: _use the Teflon provided tools and be safe, or use the standard tools when you know what you are doing_.
+
+
+#### 2.2.4 - Server
+
+Teflon is implemented in a way that a single executable called `teflon` is can be used as a stand alone tool and as a server process running continuously. If a Teflon server is running it writes itself into the *show root*'s metadata, that prevents other `teflon server` commands to start managing the show. It also provides a way of other `teflon` processes to connect to the server process and let it process the request.
+
+This architecture allows us to introduce even more features which would be not possible by simple _tooling_. For example the server can _watch_ show directories for changes, that makes busy-evaluation possible, can analize tasks given by the users to find possible conflicts, load ballance between shows and devices, and serve and manage browser based graphical interface clients.
+
+When the a Teflon process can not connect to a server it builds it's own tree of Teflon objects in RAM, enough to do the task it's instructed to do and then exits destroying this view. By using this server architecture we can keep large parts of the shows' views in RAM, making complex operations as fast as possible.
+
+
+### 2.3 - Special Objects
+
+Teflon defines a finite number of so called _special objects_. These are normal file-system objects with metadata attached to them the same way as to any other Teflon object. They are special because the API defines some sepcial functionality and behavior for them.
+
+
+#### 2.3.1 - Shows
+
+*Show* objects are special objects that represent a *show root*. They represent _administrative_ enitites in contrast of normal Teflon objects that usually represent assets or cinematic structures. A Teflon object is a show if it has it's `Show` metadata field defined. As we stated earlier one important property of a show object that its children objects can never reference non-children objects from it.
+
+
+#### 2.3.2 - Links
+
+Teflon _links_ are special objects created by the `Link()` API call. In Teflon we distinguish two kinds of links, _inner links_ and _outer links_. An inner links two objects that belong to the _same_ show. They are implemented as relative symbolic links, but they are _managed_ so if the target is moved by the `Move()` API call Teflon will update the symbolic link to maintain the relation. It is always the _link_ that _defines_ the link relationship, but the _target_ maintains a cache of the links it knows about to make it easy and fast to update those when moved.
+
+_Outer_ links are trickier since they are the _only_ objects that are allowed to point otside of a show. Hard links are implemented as managed _hard links_ in contrast to inner links which use symbolic links. One consequence of this is that outer links can only refer to regular files and _not to directories_.
+
+
+#### 2.3.3 - Contracts
+
+Contracts are objects that can bind different actions for different file-system changes. Contracts can be executed lazily by commands or can be busy-evaluated by the server. A contract consists of a _target_ definition that selects the files under the contracts influence, and a set of _event handlers_ describing the actions that need to take place if a certain event ocures.
+
+See the chapter about [Programming Teflon]() for further details about contracts.
+
+
+#### 2.3.4 - Sequences
+
+Sequences are _special objects_ holding together numbered files, as if they would be one object. Teflon provides a rich and powerful interface to manage and manipulate such objects. Sequences store metadata about the individual frames slightly differently compared to regular Teflon objects. A sequence's metadata is assembled from the metadata of the individual frames in the sequence. Teflon takes care of this assembly process by merging all shared metadata entries into an entry defined on the sequence object and it collects the remaining changing values into _one_ possibly large meta file.
+
+
+#### 2.3.5 - Users
+
+Users are special objects representing a person be it natural or legal. They are implemented as a _user card file_ describing the person and some specific Teflon metadata describing the person's relations in regard of the show where the card object is present.
+
+
+#### 2.3.6 - Devices
+
+Devices are special objects somewhat similar to users but they describe computers in relation with the show where the device object is present. As with users they are implemented as a _device card file_ that describes the device and some attached Teflon metadata that describes the device's role in regard of the show the card file is in.
+
+
+## 3 - Programming Teflon
+
+In addition to retooling the basic file-system operations we needed to design and develop a new language that can leverage all the special properties of Teflon. A good example is how Teflon maintains the _self containment rule_ of show.
+
+First we introduced a so called _show-absolute_ notation in file-system paths. Paths starting with `//` are show-absolute, which means that the `//` points to the location of the show root the _context_ of the path belongs to. In the case of commands the context is usually the _current working directory_ returned by `pwd`, while if the path is present in a metadata entry of an object, the context is usually the file's location. This is not only convenient but the system can easily enforce the self containment rule by requiring references in this notation and forbid the usage of file-system absolute paths.
+
+This is just one example of how _integral_ the language design is to the system. It influences not only the usage of the system but it is even used in the implementation itself. The language defines several constructs that can be combined to _refer to_, _calculate_ and _manipulate_ Teflon objects.
+
+
+### 3.1 - Targets
+
+
+### 3.2 - Addresses
+
+
+### 3.3 - Expressions
+
+
+### 3.4 - Scripts
 
 
 
-
-
-### 2.3 - Shows
 
 ### 2.2 - Addressing File-System Objects
 

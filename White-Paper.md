@@ -201,6 +201,15 @@ Globbing operators `*`, `?`, `[]`, `**`, `{}`, `()` are working the same way as 
 //vfx/**/*.exr        # All exr files under //vfx recursively
 ```
 
+#### 3.1.2 - Teflon Sequence Notation (TSN)
+
+Teflon uses `##` to match number sequences. If there is only one occurence on a given level it can be shortened to `#`. Certain parts of the sequence can be addressed by a _range definition_ between the two `#` characters. The range definition consits of a `,` separated list of _ranges_. A range can be a single number or can use the `..` operator to match regular intervals between two optional end values. TSN supports negative and fractional numbers.
+
+```
+//assets/dailies/**/exr/*.#1-100#.exr
+``` 
+
+
 #### 3.1.2 - Conditions
 
 We can add filtering conditions to targets with the `@(<expression>)` notation at _each matched level_. The _expression_ evaluates for _bool_ in the context of every match the pattern returns and the match gets deleted if the result is _false_. The condition must be the last part of the match at a given level.

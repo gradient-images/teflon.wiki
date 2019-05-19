@@ -174,8 +174,11 @@ First we introduced a so called _show-absolute_ notation in file-system paths. P
 
 This is just one example of how _integral_ the language design is to the system. It influences not only the usage of the system but it is even used in the implementation itself. The language defines several constructs that can be combined to _refer to_, _calculate_ and _manipulate_ Teflon objects.
 
+### 3.1 - Types
 
-### 3.1 - Targets
+Teflon expressions can have a value of _string_, _number_ and _bool_. Strings are UTF-8 encoded Unicode strings, numbers are stored and processed as 64-bit floats.
+
+### 3.2 - Targets
 
 _Targets_ are the Teflon's means of matching file-system objects. They are similar to Unix paths in concept, but they nativly support some advanced features traditionally implement a _shell_ and beyond that. Teflon's target notation heavily influenced by Zsh's globbing and it tries to stay as close to it as possible.
 
@@ -184,16 +187,27 @@ _Targets_ are the Teflon's means of matching file-system objects. They are simil
 
 As we mentioned earlier targets can match files in the target's show by the show-absolute notation. If a path begins with `//` it will refer to the show the current context belongs to.
 
+```
+//                    # Always refers to the show the working directory belongs to
+//assets/dailies      # The dailies of the current show (TRC)
+```
 
 #### 3.1.1 - Zsh compatible globbing
 
 Globbing operators `*`, `?`, `[]`, `**`, `{}`, `()` are working the same way as they do in Zsh. Not that we don't reimplemented Zsh's `<>` globbing for numbered sequences because we designed our own version of sequence matching.
 
+```
+//vfx/Sc_*            # All objects immediately under //vfx with their name starting with "Sc_"
+//vfx/**/*.exr        # All exr files under //vfx recursively
+```
 
 #### 3.1.2 - Conditions
 
-We can add filtering conditions to targets with the `@()` notation at _each matched level_.
+We can add filtering conditions to targets with the `@(<expression>)` notation at _each matched level_. The _expression_ evaluates for _bool_ in the context of every match the pattern returns and the match gets deleted if the result is _false_. The condition must be the last part of the match at a given level.
 
+```
+//**/*.exr@(image.xres>2048)      # All exr files in the current project that's xres is greater than 2048 pixels
+```
 
 ### 3.2 - Addresses
 

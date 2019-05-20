@@ -210,6 +210,20 @@ Teflon uses `##` to match number sequences. If there is only one occurence on a 
 ``` 
 
 
+2.2.2 - Special Object Notation
+
+_Special objects_ are system defined object types like _users_, _contracts_, _devices_, etc. They usually (but not always) live in the Teflon directory of the object they are associated with in a directory with the corresponding name. For example contracts live in the `.teflon/contract` directory, user definitions live in the `.teflon/user` directory. Since these objects are just files with Teflon metadata attached to them, it is perfectly viable and valid to access them as any other file under the show. For example a user named "Mate" defined on the show object can be accessed by //.teflon/user/Mate.
+
+While that works it makes reading and writing such addresses harder than necessary. You can make this a little shorter and arguably readable by _casting_ the target with the _special object notation_. A capital letter followed by round brackets cast the target enclosed into a special object. You mark the place of the _special directory_ with a `@` in the target.
+
+```
+U(//@Mate)                         # Same as //.teflon/users/mate
+C(//assets/dailies/@mov/alexa)     # Same as //assets/dailies/.teflon/contracts/mov/alexa
+```
+
+Note that the system will print special object paths in this notation whenever it can.
+
+
 #### 3.1.2 - Conditions
 
 We can add filtering conditions to targets with the `@(<expression>)` notation at _each matched level_. The _expression_ evaluates for _bool_ in the context of every match the pattern returns and the match gets deleted if the result is _false_. The condition must be the last part of the match at a given level.
@@ -256,44 +270,20 @@ file.name@.                                       # File name of working directo
 
 ### 3.4 - Commands and Scripts
 
-Targets and expressions are a concise way of querying a Teflon show, but they do not change the _state_ of the system. To change the system state one should issue _commands_. Commands can be issued by calling the `teflon` executable from the command line or from a _shell script_. Introducing our own interpreter and scripting syntax would open up interesting and promising possibilities, but for the moment we decided to rely on Zsh's facilities for scripting.
+Targets and expressions are a concise way of querying a Teflon show, but they do not change the _state_ of the system. To change the system state one should issue a _command_. Commands can be issued by calling the `teflon` executable from the command line or from a _shell script_. Introducing our own interpreter and scripting syntax would open up interesting and promising possibilities, but for the moment we decided to rely on Zsh's facilities for scripting.
 
-This is the reason commands follows common Unix idioms. To run a command you should supply exactly one sub-command to the `teflon` executable. `teflon` accepts flags in the standard Posix long and short formats. The main difference is that the `teflon` command expect _targets_ and _expressions_ as arguments instead of simple file paths. Note that simple file paths are valid Teflon targets, so you can use them at will, but you can use Teflon's extended capabilities as well.
+This is the reason commands follows common Unix idioms. To run a command you should supply exactly one sub-command to the `teflon` executable. `teflon` accepts flags in the standard Posix long and short formats. The main difference between the `teflon` command is that the it expect _targets_ and _expressions_ as arguments instead of simple file paths. Note that simple file paths are valid Teflon targets, so you can use them at will, but you can use Teflon's advanced capabilities as well.
 
-Use double quotes to protect your targets and expressions from Zsh's globbing.
+Since most Teflon commands accepts multiple targets and traditional relative and absolute paths are valid targets, you can use your shells globbing for some extents, but for advanced usage it is better to rely on Teflon's native features. Use double quotes around your targets and expressions to protect them from your shell's globbing.
 
-
-### 2.2 - Addressing File-System Objects
-
-Teflon has it's own notation to address files in the file-system. It is very similar but not the same as Unix paths. In fact traditional _absolute_ and _relative_ Unix paths are valid Teflon paths as well and will work the same in the sense that they will point at the same file-system object.
-
-Teflon paths has three main differences compared to Unix paths. They support the _show absolute notation_, the _special object_ notation and they support _globbing_.
-
-2.2.1 - Show Absolute Notation
-
- Show-absolute paths start with more than one `/` character. `//` addresses the _show_ the _working directory_ is in, and `///` points at the show containing the show we are _in_. 
-
-2.2.1 - Native Globbing
-
-In addition to show absolute notation, standard Unix globbing, Zsh's `**` and `{}` semantics and Teflon's sequence notation are all supported natively. Hidden files are _not_ matched by default. Note that native support of globbing on the path level means that a _one_ path not necessarily addresses only _one_ file-system object.
-
-Here are some valid Teflon paths:
+The `teflon` command has some common patterns that is good to know about. For example if there is no target specified the default target is the current working directory.
 
 ```
-//                                 # The show we are in.
-//vfx/Sc_*                         # All objects that name start with `Sc_` in the show's `vfx` dir.
-//{vfx,sound}/out                  # The `out` dirs in the show's `vfx` and `sound` dirs.
-//vfx/**/Sh_*                      # All objects that start with `Sh_` _anywhere_ under vfx.
-//vfx/**/out/Clip*/*.#1-15#.exr    # The first 15 exr frame of Clip dirs in `out` dirs anywhere under vfx.
+% teflon get          # Gets all metadata of the current working directory.
+% teflon get show@    # Gets 'Show' metadata field of the working directory.
+% teflon get show     # Without the '@' it is a target, so it will get all metadata from the object named 'show'. 
 ```
 
-2.2.2 - Special Object Notation
-
-_Special objects_ are system defined object types like _users_, _contracts_, _devices_, etc. They usually (but not always) live in the Teflon directory of the object they are associated with in a directory with the corresponding name. For example contracts live in the `.teflon/contract` directory, files describing users live in the `.teflon/user` directory and so on. Since these objects are just files with Teflon metadata attached to them, it is perfectly viable and valid to access them as any other file under the show. For example the file defining a user named "Mate" on the top level of the show object can be accessed by //.teflon/user/Mate.
-
-While that works it makes reading and writing such addresses harder than necessary. If we have another way to tell the system that we are trying to address a user object then we can get rid of the boilerplate `.template/user` part of the path. For example in the Zsh integration most of the commands accepts the _type selector flags_ like `-U` for users, `-C` for contracts and so on. If such a flag is set we can substitute the `.template/user` part with a simple `@` character. If the `-U` flag is set, all `@` will be substituted with `.template/user`. We can force this behvior in the target string itself with the _casting_ notation. If you put a _name selector_ with `U()` it will resolve as a _user selector_, so `U(//@/*)` will select all the users in the show root.
-
-Printing of special objects also happens in this special object notation.
 
 2.2.3 - Advanced Features
 

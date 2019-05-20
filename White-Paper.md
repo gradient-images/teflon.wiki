@@ -176,7 +176,7 @@ This is just one example of how _integral_ the language design is to the system.
 
 ### 3.1 - Types
 
-Teflon expressions can have a value of _string_, _number_ and _bool_. Strings are UTF-8 encoded Unicode strings, numbers are stored and processed as 64-bit floats.
+Teflon expressions can have a value of _string_, _number_, _bool_, _array_ and _object_. Types follows JSON's semantics. Strings are UTF-8 encoded Unicode strings, numbers are stored and processed as 64-bit floats.
 
 ### 3.2 - Targets
 
@@ -215,18 +215,52 @@ Teflon uses `##` to match number sequences. If there is only one occurence on a 
 We can add filtering conditions to targets with the `@(<expression>)` notation at _each matched level_. The _expression_ evaluates for _bool_ in the context of every match the pattern returns and the match gets deleted if the result is _false_. The condition must be the last part of the match at a given level.
 
 ```
-//**/*.exr@(image.xres>2048)      # All exr files in the current project that's xres is greater than 2048 pixels
+# All exr files in the current project that's xres is greater than 2048 pixels
+//**/*.exr@(image.xres>2048)
+
+//vfx/Sc_*@(assignee="Mate")/**/out/*@(file.isdir&&!accepted)
 ```
 
-### 3.2 - Addresses
+
+### 3.2 - Addressing Metadata
+
+From the user's perspective metadata identifiers are _case insensitive_. `File`, `file` and `FILE` will address the same metadata field independently from the exact spelling of stored name. While accessing is case insensitive, the system stores the identifier as the user sets it. This is important because metadata fields with all capital letters can be exported by Teflon's _environment facility_.
+
+Metadata is hierarchical and we can use the `.` operator to select member entries of a metadata entry.
+
+```
+file          # Addresses the File field.
+file.name     # Addresses the Name field of the File field.
+```
+
+List members are accessed by the `[]` operator.
+
+```
+contract.subjects         # A list of all subjects of a contract object.
+contract.subjects[0]      # First subject in the list.
+```
 
 
 ### 3.3 - Expressions
 
+Expressions follow a C-like syntax. The basic expression operators like `+`, `-`, `*`, `/`, `%`, `()` and function calls of the form `f()` works as expected.
 
-### 3.4 - Scripts
+What is _special_ about Teflon expressions is that they _must_ be _paired_ with a _target_ to provide a _context_ to the expression. If the target returns more than one match the expression gets evaluated for every one of them with the match as the context. 
+
+```
+file.name@.                                       # File name of working directory.
+[file.name,file.size]@//vfx/Sc_*                  # File name and size of all objects with names starting with 'Sc_'.
+{Name:file.name,Size:file.size}@//vfx/Sc_*        # Same but the result is an object with two fields.
+```
 
 
+### 3.4 - Commands and Scripts
+
+Targets and expressions are a concise way of querying a Teflon show, but they do not change the _state_ of the system. To change the system state one should issue _commands_. Commands can be issued by calling the `teflon` executable from the command line or from a _shell script_. Introducing our own interpreter and scripting syntax would open up interesting and promising possibilities, but for the moment we decided to rely on Zsh's facilities for scripting.
+
+This is the reason commands follows common Unix idioms. To run a command you should supply exactly one sub-command to the `teflon` executable. `teflon` accepts flags in the standard Posix long and short formats. The main difference is that the `teflon` command expect _targets_ and _expressions_ as arguments instead of simple file paths. Note that simple file paths are valid Teflon targets, so you can use them at will, but you can use Teflon's extended capabilities as well.
+
+Use double quotes to protect your targets and expressions from Zsh's globbing.
 
 
 ### 2.2 - Addressing File-System Objects

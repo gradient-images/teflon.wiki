@@ -67,7 +67,11 @@ A metadata file is always a Protocol Buffer message marshaled to a binary file. 
 
 A good example of the first class is a _cryptographic hash value_ of a regular file. The _only_ proper way to obtain it is to calculate it from the file, but it might need seconds to do the calculation. If we are dealing with thousands of files _seconds_ can bacome prohibitively slow. What we can afford is to calculate the result once, store it, and only update it when the file-system object has changed.
 
-In a practical system we will also need to bind metadata to objects that are not deductible from the file itself. These properties can _system managed_ metadata that are defined in Teflon itself and _user metadata_ that are defined by the user and possibly used by the pipeline logic the user provides through configuration.
+In a practical system we will also need to bind metadata to objects that are not deductible from the file itself. These properties can be _system managed_ metadata that are declared and used by Teflon itself and _user metadata_ that is defined by the user and possibly used by the pipeline logic.
+
+#### 2.1.1 - Embedded Metadata
+
+Some file types supports the addition of metadata to the object they describe. For example a Jpeg file can store useful metadata like _location_, _author_, _exposure date_, etc. Teflon is designed to extract this embedded _arbitrary_ metadata from files, and cache it in its fast and efficient format. In addition to this, Teflon enables the user to _override_ certain values without destroying the original embedded source.
 
 
 ### 2.2 - Consistency and Reliability
@@ -210,7 +214,7 @@ Teflon uses `##` to match number sequences. If there is only one occurence on a 
 ``` 
 
 
-2.2.2 - Special Object Notation
+#### 3.1.3 - Special Object Notation
 
 _Special objects_ are system defined object types like _users_, _contracts_, _devices_, etc. They usually (but not always) live in the Teflon directory of the object they are associated with in a directory with the corresponding name. For example contracts live in the `.teflon/contract` directory, user definitions live in the `.teflon/user` directory. Since these objects are just files with Teflon metadata attached to them, it is perfectly viable and valid to access them as any other file under the show. For example a user named "Mate" defined on the show object can be accessed by //.teflon/user/Mate.
 
@@ -224,7 +228,7 @@ C(//assets/dailies/@mov/alexa)     # Same as //assets/dailies/.teflon/contracts/
 Note that the system will print special object paths in this notation whenever it can.
 
 
-#### 3.1.2 - Conditions
+#### 3.1.4 - Conditions
 
 We can add filtering conditions to targets with the `@(<expression>)` notation at _each matched level_. The _expression_ evaluates for _bool_ in the context of every match the pattern returns and the match gets deleted if the result is _false_. The condition must be the last part of the match at a given level.
 
@@ -263,6 +267,7 @@ What is _special_ about Teflon expressions is that they _must_ be _paired_ with 
 
 ```
 file.name@.                                       # File name of working directory.
+image.xres*image.yres@panda.exr                   # Number of pixels in 'panda.exr'.
 [file.name,file.size]@//vfx/Sc_*                  # File name and size of all objects with names starting with 'Sc_'.
 {Name:file.name,Size:file.size}@//vfx/Sc_*        # Same but the result is an object with two fields.
 ```

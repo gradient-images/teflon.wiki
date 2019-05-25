@@ -10,6 +10,7 @@ If reading the documentation you feel that the exact meaning of some frequently 
 
 * **directory**: The terms *directory*, *dir* and *folder* are interchangeable, they have no semantic differences.
 * **file**: Regular files.
+* **file-system object**: a file, a dir or a symbolic link.
 * **path**: A string containing an absolute file-system path in unix's notation.
 * **target**: positional arguments given to the `teflon` command are in *target notation*. Targets are always referring to files and can be traditional ralative or absolute paths or *show-absolute* paths. *Show-absolute* paths start with `//` which refers to the show which the current working directory belongs to. If the command expects *special objects* as targets, then the directory part of the path is extended with the special object's standard directory path. For example if the command expects a prototype `//vfx/Sh_` will be extended to `//vfx/.teflon/proto/Sh_` and then converted to a file-system absolute path.
 * **link**: Links are all kind of file-system links, like *symbolic* and *hard* links, bind mounts or even network shares.

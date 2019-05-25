@@ -141,7 +141,11 @@ _Outer_ links are trickier since they are the _only_ objects that are allowed to
 
 #### 2.3.3 - Contracts
 
-Contracts are objects that can bind different actions for different file-system changes. Contracts can be executed lazily by commands or can be busy-evaluated by the server. A contract consists of a _target_ definition that selects the files under the contracts influence, and a set of _event handlers_ describing the actions that need to take place if a certain event ocures.
+Contracts are objects that can bind different actions for different system changes, called _events_. A contract consists of a _target_ definition that selects the files _subject_ to the contract, and a set of _event handlers_ describing the actions that need to take place if a certain event ocures.
+
+There is a strickt rule of how contracts work: they can only affect objects _under_ the object hierarchy they are _defined on_. Contracts are _defined on_ an object if they are in the `.teflon/contract` directory of that object. Contract objects living outside of a `.teflon/contract` dir are ignored by the system.
+
+Contracts are hierarchical, so a contract object can have other contract objects in it. Subcontracts got only evaluated if the parent contract matches the object being processed.  
 
 See the chapter about [Programming Teflon]() for further details about contracts.
 
@@ -218,11 +222,12 @@ Teflon uses `##` to match number sequences. If there is only one occurence on a 
 
 _Special objects_ are system defined object types like _users_, _contracts_, _devices_, etc. They usually (but not always) live in the Teflon directory of the object they are associated with in a directory with the corresponding name. For example contracts live in the `.teflon/contract` directory, user definitions live in the `.teflon/user` directory. Since these objects are just files with Teflon metadata attached to them, it is perfectly viable and valid to access them as any other file under the show. For example a user named "Mate" defined on the show object can be accessed by //.teflon/user/Mate.
 
-While that works it makes reading and writing such addresses harder than necessary. You can make this a little shorter and arguably readable by _casting_ the target with the _special object notation_. A capital letter followed by round brackets cast the target enclosed into a special object. You mark the place of the _special directory_ with a `@` in the target.
+While that works it makes reading and writing such addresses harder than necessary. You can make this a little shorter and arguably readable by _casting_ the target with the _special object notation_. A capital letter followed by round brackets cast the target enclosed into a special object.
 
 ```
-U(//@Mate)                         # Same as //.teflon/users/mate
-C(//assets/dailies/@mov/alexa)     # Same as //assets/dailies/.teflon/contracts/mov/alexa
+//U(Mate)                          # Same as //.teflon/user/mate
+//assets/dailies/C(mov)/alexa)     # Same as //assets/dailies/.teflon/contract/mov/alexa
+//assets/dailies/C(move/alexa)     # Same as above
 ```
 
 Note that the system will print special object paths in this notation whenever it can.

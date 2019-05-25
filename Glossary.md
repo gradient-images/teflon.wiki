@@ -1,5 +1,3 @@
-Welcome to the Teflon Glossary!
-
 Teflon is a *new* software design with it's own set of names for its concepts and implementation details. During the development of the system we also try to bring up a name-space that is familiar, technically correct and not in collision with traditional cinematic language. Sometimes we felt we need to depart from common names used in digital post-production today. For example the closest concept to what the traditional *project* term covers is called *show* in Teflon.
 
 If reading the documentation you feel that the exact meaning of some frequently used term or expression needs clarification, you should try to look up it *here* first.

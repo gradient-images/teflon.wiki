@@ -8,6 +8,6 @@ The Teflon Wiki has the following documents in order of importance:
 
 [Glossary](Glossary)
 
-[White Paper](White-Paper)
+[Teflon White Paper](Teflon-White-Paper)
 
-[User Manual](User-Manual)
+[Teflon User Manual](Teflon-User-Manual)

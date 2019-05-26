@@ -165,56 +165,55 @@ Users are special objects representing a person be it natural or legal. They are
 Devices are special objects somewhat similar to users but they describe computers in relation with the show where the device object is present. As with users they are implemented as a _device card file_ that describes the device and some attached Teflon metadata that describes the device's role in regard of the show the card file is in.
 
 
-#### 2.3.7 - Measurements and Transformations
+#### 2.3.7 - Transformations
 
-_Measurements_ are files that are not reproducible by synthetic means. For example the original files produced by a camera are measurements because Teflon _can not_ produce the same files by any other means than having them. By default all new files copied into a show are marked as measurements. Teflon makes extra effort to protect these files from deletion and corruption.
-
-In contras _transformations_ are objects that Teflon knows how to reproduce because it has all the necessary _dependencies_ required to reproduce the results. This leads to the possibility to delete and reproduce transformation at will and as needs arise.
-
-Teflon manages transformations itself, but managing measurements can require some user intervention.
+Transformations are special objects that store _all_ the dependencies of the object they are defined on. Transformation metadata is attached to the resulting objects by the system during a system managed _transformation_ process. Dependencies include the text of the script that makes the transformation and the files referenced by the processes running by the script, including the executables themself.
 
 
-## 3 - Programming Teflon
+## 3 - Teflon Expressions
 
-In addition to retooling the basic file-system operations we needed to design and develop a new language that can leverage all the special properties of Teflon. A good example is how Teflon maintains the _self containment rule_ of show.
+In addition to retooling the basic file-system operations we needed to design and develop a new expression language that can leverage all the special properties of Teflon and allows the users to define their own pipeline logic.
 
-First we introduced a so called _show-absolute_ notation in file-system paths. Paths starting with `//` are show-absolute, which means that the `//` points to the location of the show root the _context_ of the path belongs to. In the case of commands the context is usually the _current working directory_ returned by `pwd`, while if the path is present in a metadata entry of an object, the context is usually the file's location. This is not only convenient but the system can easily enforce the self containment rule by requiring references in this notation and forbid the usage of file-system absolute paths.
+Teflon expressions always return _one_ JSON compatible value. A values can be of type _string_, _number_, _array_, _object_, _true_, _false_ and _nil_. 
 
-This is just one example of how _integral_ the language design is to the system. It influences not only the usage of the system but it is even used in the implementation itself. The language defines several constructs that can be combined to _refer to_, _calculate_ and _manipulate_ Teflon objects.
+Teflon expressions has two optional parts, one for selecting metadata called _meta selector_ and one for selecting objects called _object selector_. The two part is separated by the `@` sign and they follow a completely different syntax with overlapping parts.
 
-### 3.1 - Types
 
-Teflon expressions can have a value of _string_, _number_, _bool_, _array_ and _object_. Types follows JSON's semantics. Strings are UTF-8 encoded Unicode strings, numbers are stored and processed as 64-bit floats.
+### 3.2 - Object Selectors
 
-### 3.2 - Targets
-
-_Targets_ are the Teflon's means of matching file-system objects. They are similar to Unix paths in concept, but they nativly support some advanced features traditionally implement a _shell_ and beyond that. Teflon's target notation heavily influenced by Zsh's globbing and it tries to stay as close to it as possible.
+Object selectors are the Teflon's means of matching file-system objects. They are similar to Unix paths in concept, but they natively support features traditionally implemented in a _shell_. Teflon's target notation heavily influenced by Zsh's globbing and it tries to stay as close to it as possible.
 
 
 #### 3.1.1 - Show-absolute notation
 
-As we mentioned earlier targets can match files in the target's show by the show-absolute notation. If a path begins with `//` it will refer to the show the current context belongs to.
+If an _object selector_ starts begins with `//` it will refer to the show current _file-system context_ belongs to. On the command line the file-system context is the current working directory. 
 
 ```
-//                    # Always refers to the show the working directory belongs to
-//assets/dailies      # The dailies of the current show (TRC)
+//                    # The show the working directory belongs to.
+//assets/dailies      # The dailies of the current show in a TRC Default show.
 ```
 
 #### 3.1.1 - Zsh compatible globbing
 
-Globbing operators `*`, `?`, `[]`, `**`, `{}`, `()` are working the same way as they do in Zsh. Not that we don't reimplemented Zsh's `<>` globbing for numbered sequences because we designed our own version of sequence matching.
+Globbing operators `*`, `?`, `[]`, `**`, `{}`, `()` are working the same way as they do in Zsh. Note that we did not reimplemented Zsh's `<>` globbing for numbered sequences because we designed our own version of sequence matching.
 
 ```
 //vfx/Sc_*            # All objects immediately under //vfx with their name starting with "Sc_"
 //vfx/**/*.exr        # All exr files under //vfx recursively
 ```
 
-#### 3.1.2 - Teflon Sequence Notation (TSN)
+#### 3.1.2 - Sequence Notation
 
-Teflon uses `##` to match number sequences. If there is only one occurence on a given level it can be shortened to `#`. Certain parts of the sequence can be addressed by a _range definition_ between the two `#` characters. The range definition consits of a `,` separated list of _ranges_. A range can be a single number or can use the `..` operator to match regular intervals between two optional end values. TSN supports negative and fractional numbers.
+Teflon uses the `#` sign to match numbers in object names. One `#` will match _all_ numbers. Note that if you have to match _more than one number_ on a given level, you need to use two `#`s. When matching sequence selectors are frame padding agnostic. A `#` will match both `1` and `0001`, but please note that when the sequence notation is used for _generating_ sequences, it will _never_ use frame padding.
+
+To select certain parts of a numbered sequence one can put a _sequence selector_ between two `#`s. A sequence selector is a list of _range selectors_. Range selectors can address evenly distributed parts of the sequence between two values. The _range operator_ is `..`. Range selectors can have an optional _step_ defined with an `x` and a step value appended to the end of a range selector. For example `1..100x.25` will match all files between 1-100 with the fractions .25, .5, .75. 
+
+Teflon's sequence notation supports negative numbers and fractional numbers correctly.
+
+MISSING DETAILS: relative addressing, open ranges, generators.
 
 ```
-//assets/dailies/**/exr/*.#1-100#.exr
+//assets/dailies/**/exr/*.#1..100#.exr
 ``` 
 
 
@@ -225,9 +224,10 @@ _Special objects_ are system defined object types like _users_, _contracts_, _de
 While that works it makes reading and writing such addresses harder than necessary. You can make this a little shorter and arguably readable by _casting_ the target with the _special object notation_. A capital letter followed by round brackets cast the target enclosed into a special object.
 
 ```
-//U(Mate)                          # Same as //.teflon/user/mate
-//assets/dailies/C(mov)/alexa)     # Same as //assets/dailies/.teflon/contract/mov/alexa
-//assets/dailies/C(move/alexa)     # Same as above
+//U(Mate)                          # Addresses //.teflon/user/mate
+//assets/dailies/C(mov)/alexa      # Addresses //assets/dailies/.teflon/contract/mov/alexa
+//assets/dailies/C(mov/alexa)      # Same as above
+//assets/dailies/C(mov)/C(alexa)   # Addresses //assets/dailies/.teflon/contract/mov/.teflon/contract/alexa
 ```
 
 Note that the system will print special object paths in this notation whenever it can.

@@ -5,51 +5,51 @@ White Paper - v0.0.0
 
 ## Abstract
 
-Teflon is an open source, file-system based digital post-production framework for large, VFX heavy cinematic productions. Teflon is implemented as an API and a set of application integrations. The reference implementation is written in [Go](https://golang.org), while the reference integrations are one for the [Zsh](https://zsh.org) shell, and one for compliant browsers in the form of a graphical user interface. Teflon is an amalgamation of concepts, conventions, techniques and a set of software tools that implement these ideas. Digital post-production of feature length movies and TV series involves the handling of hundreds of terra-bytes of data, spread across hundreds of thousands of files, accessed by thousands of computers and hundreds of users concurrently. Teflon is using some already proven software design principles and techniques to handle this magnitude of loads. Different facilities of the system, like metadata, links, contracts, users and devices are working _together_ to achieve the capabilities Teflon offers. Understanding the basic concepts in details is the key of understanding Teflon's design as a whole.
+Teflon is an open source, file-system based metadata and automation engine designed to enhance digital post-production workflows of large, VFX heavy cinematic productions. Teflon is implemented as an API and a set of application integrations. The reference implementation is written in [Go](https://golang.org), and the reference integrations are written for the [Z Shell](https://zsh.org) and for modern web browses as a GUI. Teflon is an amalgamation of concepts, conventions, techniques and a set of software tools that implement these ideas. Digital post-production of feature length movies and TV series involves the handling of hundreds of terra-bytes of data, spread across hundreds of thousands of files, accessed by thousands of computers and hundreds of users concurrently. Teflon is using some already proven software design principles and techniques to handle this magnitude of loads. Different facilities of the system, like _metadata_, _links_, _contracts_, _users_ and _devices_ are working together to achieve the capabilities Teflon offers. Understanding the basic concepts in details is the key of understanding Teflon's design as a whole.
 
 ## 1 - Introduction
 
-In the last decades the film industry went through a dual paradigm shift, both caused by the emergence of new digital techniques. Both the acquisition of film footage is departed gradually from film towards digital sensors, and the digital manipulation of the film in it entirety and digital delivery became the norm. Digital manipulation of moving pictures involves the editing, the sound design and mixing, grading and visual effects. Among these tasks visual effects are the most demanding, both from the computing and the administrative standpoint. It needs the most time, the most resources, it might involve several VFX houses working on the same film, with hundreds of artists involved across the globe.
+In the last decades the film industry went through a dual paradigm shift, both caused by the emergence of new digital techniques. At one hand the acquisition of film footage is departed gradually from film towards digital sensors, and on the other hand the digital manipulation of the film in its _entirety_ and delivery of the final film in digital form became the norm instead of the exception. Digital manipulation of moving pictures involves the editing, the sound design and mixing, grading and visual effects. Among these tasks visual effects are the most demanding, both from the computing and the administrative standpoint. It needs the most time, the most resources, it might involve several VFX houses and several hundreds of artists working on the same film together across the globe.
 
-Teflon tries to ease the pain of the second half of the paradigm shift, by bringing a free and open post-production management platform to the table, that is capable enough to seamlessly integrate visual effects into the bigger picture of film making. We believe that by changing the dinamics and ergonomy of digital post-production it is possibble to create new, more powerful and flexible digital workflows, for the geater benefit of cinematic storytelling.
+Teflon tries to ease the pain of the second half of the paradigm shift, by bringing a free and open source post-production management platform to the table, that is capable enough to seamlessly integrate visual effects into the bigger picture of film making and connect different departments . We believe that by changing the dynamics and economy of digital post-production it is possible to create new, more powerful and flexible digital workflows, for the greater benefit of cinematic storytelling.
 
 ### 1.1 - Teflon in a Nutshell
 
 ![Teflon Schematic Overview](https://github.com/gradient-images/teflon/blob/master/doc/Teflon_Schema.svg)
 
-Teflon works by building a _matadata_ enriched view of file-system directories in memory. This view can be searched and manipulated very quickly, even if the file-system is very large, possibly having millions of large files. Teflon stores metadata and implement all its management services in a way that keeps the files intact and accessible. Since any application that works with files can use them as usual, the same applications can also benefit from Teflon's capabilities. Because all traditional file based tools can stay in use, integration of Teflon into an existing pipeline is pretty easy, and usually it can be implemented gradually.
+Teflon works by building a _metadata_ enriched view of file-system directories in RAM and providing a rich and expressive language that can query this data and define pipeline logic. Since the view is in RAM, it can be searched and manipulated very quickly, even if the file-system is very large, possibly having millions of large files. Teflon stores metadata and implement all its management services in a way that keeps the files intact and accessible. This means that _any_ application working with files can benefit from the organizational and automation services of Teflon, even without specific _integrations_. Because all traditional file based tools can stay in use, integration of Teflon into an existing pipelines is pretty easy, and usually it can be implemented gradually. Specially designed and crafted application integrations can further enhance the experience by letting the users access Teflon metadata and the expression language directly from within applications.
 
-Teflon not only stores metadata _about_ files in a file-system, but it stores metadata _in_ files as well in the _same_ file-system. In other words the implementation is also file based. Files containing the metadata are in close _file-system proximity_ to the files they belong to, in a way that moving a _directory_ moves all metadata belonging to the directory and all metadata belonging to the objects it contains. One huge benefit of this approach is that administrative entities can be self containing.
+Teflon not only stores metadata _about_ files, but it stores metadata _in_ files as well. In other words the implementation is also file based. Files containing the metadata are intentionally kept in close _file-system proximity_ to the files they belong to, in a way that the traditional file-system semantics stay consistent to some extent even _with_ metadata. To be more specific: moving a _directory_ moves all metadata belonging to the directory and all metadata belonging to the objects it contains.
 
-In Teflon's parlance a *show* is a self containing administrative entity that is defined in it entirety by the contents of *one* traditional file-system directory. Since a show is always self containing, moving and copying a show always results in a fully functional clone. Since everything in a show is defined by files, traditional file based systems can work with it. NFS, Rsync, Git and IPFS all can be used to add layers of functionality to Teflon shows. Also since a show can never have external references from itself, a valid show should work independently from where it is _mounted_.
+One benefit of this approach is that administrative entities can be _self containing_ and Teflon takes utilize this possibility by introducing the concept of _shows_. In Teflon's parlance a show is a self containing administrative entity that is defined in it entirety by the contents of _one_ file-system directory. Since a show is always self containing, moving and copying a show always results in a fully functional clone. Since everything in a show is defined by files, traditional file based systems can work with it. NFS, Rsync, Git and IPFS all can be used to add additional layers of functionality to Teflon shows. Also since a show can never have external references from itself, a valid show should work independently from where it is _mounted_.
 
-The cost of these benefits is that we need extensive tooling, and implement the Teflon _version_ of many basic file-system operations, like moving, copying and linking file-system objects among others. The Teflon version of a tool not only implements the standard functionalities, but also maintains certain relations between the files. One trivial example of this tooling is that the Teflon version of `mv` will move the metadata _with_ the regular files too, not just with directories. Teflon knows where to look for the meta file, and does all the housekeeping. But Teflon's version of `mv` does even more. If Teflon's version of `mv` relocates a file that has links created by Teflon's version of `ln`, it will also update the links to point to the new position.
+The cost of these benefits is that we need to implement the _Teflon version_ of many basic file-system operations, since traditional file-system semantics are not maintainable beyond directories. Moving, copying and linking file-system objects are prime examples of this retooling. The Teflon version of a tool not only implements the standard functionalities, but also maintains certain relations between the files. One trivial example of this tooling is that the Teflon version of `mv` will move the metadata of _regular files_ too, not just that of directories. Teflon knows where to look for the meta file, and does all the housekeeping. But Teflon's version of `mv` does even more. If Teflon's version of `mv` relocates a file that has links created by Teflon's version of `ln` for example, it can also update the links to point to the new position.
 
-Re-implementing all the basic tools necessary for our goals allows us to introduce several new primitives and behaviors. In addition to managed links Teflon defines _contracts_ for defining pipeline logic, _devices_ to manage connected computers participating in the work, _users_ to manage human beings participating in the show, and so on.
+Re-implementing all the basic tools allows us to introduce several new primitives and behaviors. In addition to managed links Teflon defines _contracts_ for defining pipeline logic, _devices_ to manage connected computers participating in the work of file transformations, _users_ to manage human beings participating in the show, and so on.
 
-While most of Teflon's services are accessible without a server, it is the server that makes Teflon real powerful. A server can keep it's view of the shows linked to it in memory which makes things much faster, can monitor the file-system for changes and run contracts for application without _any_ integration and can serve a powerful graphical user interface for the shows. 
+While most of Teflon's services are accessible without a server, it is the server process that makes Teflon really powerful. A server can _keep_ it's view of the shows under its management in RAM which makes things even faster, can monitor the file-system for changes and run contracts for application without _any_ integration and can serve a powerful graphical user interface for the shows. 
 
 ## 2 - File-System Centric Approach
 
-Most of today's post-production management software follows a database centric design. The idea is that they store metadata in a central database, that provides _project state_ and can orchestrate the _pipeline logic_ based on that state. Where database centric systems differ in design, is that if they store large binary objects in the database or they _maintain_ a consistency between a file-system storing the large binary files. This choice is though because none of the alternatives are without serious consequences. Serving large binary objects in a database management system is _slow_ and maintaining consistency between a database and a file-system is _hard_.
+Most of today's post-production management software follows a database centric design. The idea is that they store metadata in a central database, that provides _project state_ and can orchestrate the _pipeline logic_ based on that state. Where different database centric systems differ in design, is that if they store large binary objects in the database or they _maintain_ a consistency between a file-system storing the large binary files. This choice is though because none of the alternatives are without serious consequences. Serving large binary objects from a database management system is _slower_ than a file-system and maintaining consistency between a database and a file-system is _hard_.
 
-Teflon is a _conscious_ departure from this design pattern, it _does not uses a database management system_, thus it is inherently free from the pressure of the choice explained above. This _core_ design decision has huge implications, mostly benefits:
+Teflon is a _conscious_ and _intentional_ departure from this design pattern, it _does not uses a database management system_, thus it is inherently free from the pressure of the choice explained above. This _core_ design decision has huge implications, in our opinion mostly benefits:
 
-1. Waste amount of software capable of doing _transformations_ on files.
-1. Modern, content addressed file management software and techniques for _managing_ file-systems.
-1. Best possible I/O performance and reliability.
+1. Waste amount of software capable of doing _transformations_ on files directly, without moving file in and out from the database.
+1. Applicability of modern, content addressed version management software for _managing_ file-systems like git.
+1. Best possible performance/reliability ratio.
 1. Simplicity and familiarity.
-1. One _critical_ service instead of _two_. A _show_ is accessible _when_ the file-system defining it is accessible.
-1. Administrative entities can be self containing, thus making a copy yield a fully functional replica.
-1. Clean and simple behavioral semantics, that can lead to predictable behavior of the system.
+1. One _critical_ service instead of _two_. A Teflon _show_ is accessible when the file-system defining it is accessible and that's it.
+1. Administrative entities can be self containing, thus making a copy yields a fully functional replica.
+1. Clean, simple and familiar behavioral semantics, that can lead to predictable behavior.
 
-In essence it's a very promising and seemingly elegant design, but all these benefits come for a price: we have to retool all basic file-system operations like _moving_, _copying_ and _linking_ files. We also have to provide a metadata facility and we have to make the whole system programmable. A database management system _can_ do these things _out of the box_. In addition databases can provide _consistency_ guarantees even most modern file-systems can not.
+In essence it's a very promising and seemingly elegant design, but all these benefits come for a price: we have to retool all basic file-system operations like _moving_, _copying_ and _linking_ files and provide a programming interface that let the user define pipeline-logic. A database management system _can_ do these things _out of the box_. In addition databases can provide hard _consistency_ guarantees that even the most modern file-systems can not.
 
-Teflon's file-system centric design approach is about how we mitigate these problems and hardships to gain a very fast and reliable system, that can manage huge productions.
+Teflon's design is basically all about how we mitigate these problems and hardships to gain a very fast and reliable system, that can manage huge productions.
 
 ### 2.1 - Metadata
 
-Teflon stores metadata about file-system objects in files in Teflon directories called `.teflon`. Metadata about the _directory_ `a` is stored in the regular file `a/.teflon/_`. This means that moving the directory to a new location moves the regarding metadata with it. Metadata for the _regular file_ `b` in directory `a` is stored in `a/.teflon/b._`. If `a` is a dir and it has `b` in it, and both has metadata stored by Teflon for them `tree -a a` will yields:
+Teflon stores metadata about file-system objects in files in Teflon directories called `.teflon`. Metadata about the _directory_ `a` is stored in the regular file `a/.teflon/_`. This means that moving the directory to a new location moves the belonging metadata with it. Metadata for the _regular file_ `b` in directory `a` is stored in `a/.teflon/b._`. If `a` is a dir and it has `b` in it, and both has metadata stored by Teflon for them `tree -a a` will yields:
 
 ```script
 a
@@ -62,25 +62,27 @@ a
 This organization of file-system objects and the belonging metadata files yields the following properties:
 
 1. Moving a directory moves its metadata and _all contained_ objects' metadata with it.
-2. Moving a regular file with traditional `mv` _doesn not_ moves its metadata with it.
+2. Moving a regular file with traditional `mv` _does not_ moves belonging metadata with it.
 3. Because of the `._` extension of metadata files, we can use names _without_ this extension in the Teflon directories without the possibility colliding with meta files belonging to files in the object dir.
 
 A metadata file is always a Protocol Buffer message marshaled to a binary file. The messages describe the properties of Teflon objects, which _needs_ persistent _external_ storage. There are two classes of these properties. Properties that can not be produced fast enough for our purposes and therefore need caching, and properties that can not be deduced by analyzing the file-system object itself.
 
-A good example of the first class is a _cryptographic hash value_ of a regular file. The _only_ proper way to obtain it is to calculate it from the file, but it might need seconds to do the calculation. If we are dealing with thousands of files _seconds_ can bacome prohibitively slow. What we can afford is to calculate the result once, store it, and only update it when the file-system object has changed.
+A good example of the first class is a _cryptographic hash value_ of a regular file. The _only_ proper way to obtain it is to calculate it from the file, but it might need seconds to do the calculation. If we are dealing with thousands of files _seconds_ can become prohibitively slow. What we can afford is to calculate the result once, store it, and only update it when the object changes.
 
 In a practical system we will also need to bind metadata to objects that are not deductible from the file itself. These properties can be _system managed_ metadata that are declared and used by Teflon itself and _user metadata_ that is defined by the user and possibly used by the pipeline logic.
 
+For the sake of safety Teflon attaches the cryptographic hash of the metadata file to be able to detect data corruption.
+
 #### 2.1.1 - Embedded Metadata
 
-Some file types supports the addition of metadata to the object they describe. For example a Jpeg file can store useful metadata like _location_, _author_, _exposure date_, etc. Teflon is designed to extract this embedded _arbitrary_ metadata from files, and cache it in its fast and efficient format. In addition to this, Teflon enables the user to _override_ certain values without destroying the original embedded source.
+Some file types supports the storage of arbitrary metadata. For example a JPEG file can store EXIF metadata like _location_, _author_, _exposure date_, etc. Teflon is designed to extract this embedded _arbitrary_ metadata from files, and cache it in its fast and efficient format. In addition to this, Teflon enables the user to _override_ certain values without destroying the original embedded source.
 
 
 ### 2.2 - Consistency and Reliability
 
 Database management systems are chosen by system architects primarily because of the _consistency guarantees_ they provide. _Atomicity_, _transactions_, _rollback_ are just some of the useful behavioral primitives databases provide. Giving up on databases of course also means giving up on these features. While this might seem _dangerous_ at first, in practice we can substitute these behavioral primitives by other means. To further differentiate our new design we say that Teflon prioritize _reliability_ over _consistency_.
 
-First of all it is much easier to grasp the concept of reliability, since it is a practical phenomenon while consistency is a theoretical term. In fact it is very hard and sometimes impossible to tell if a system is in a consistent state or not, since it can be a matter of interpretation and outer circumstances. On the other hand it is always pretty clear that if a system is reliable or not.
+First of all it is much easier to grasp the concept of reliability, since it is a practical phenomenon while consistency is a theoretical term. In fact it is very hard and sometimes impossible to tell exactly if a system is in a consistent state or not, since it can be a matter of interpretation. On the other hand it is always pretty easy to decide if a system is reliable or not.
 
 Because of this we focus on reliability, and carefully design and implement our architecture and tools in a way that provides _enough consistency_ to match our reliability and performance goals. We are doing this by following certain design strategies.
 
@@ -336,12 +338,9 @@ If you need to access more then one metadata entry you can define a list of entr
 
 Contracts are _special objects_ that are capable of describing _pipeline logic_. A contract consists of a _target_ and _enent handlers_. If an object matches an event's target we say the object is _under_ that contract. A contract's target _must_ be _ralative_ and can not use the `..` operator. This rule is in force to limit every contract's reach into the directories underneath the object where they are defined. This makes contract discovery very fast and clean, and makes sure that moving an object with contracts defined on it does not influence the world by shady side effects.
 
-## 5.1 - Target Conditions
+### 5.1 - Target Conditions
 
-
-
-When an event  a given file matches the contract's target and an event ocures that has a envent handler defined to the given event, 
-
+### 5.2 - Event Handlers
 
 
 ## 6 - Links

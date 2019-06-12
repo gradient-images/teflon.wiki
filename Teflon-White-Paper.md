@@ -15,6 +15,8 @@ Teflon tries to ease the pain of the second half of the paradigm shift, by bring
 
 ### 1.1 - Teflon in a Nutshell
 
+![Teflon Schematic Overview](https://github.com/gradient-images/teflon/blob/master/doc/Teflon_Schema.svg)
+
 Teflon works by building a _matadata_ enriched view of file-system directories in memory. This view can be searched and manipulated very quickly, even if the file-system is very large, possibly having millions of large files. Teflon stores metadata and implement all its management services in a way that keeps the files intact and accessible. Since any application that works with files can use them as usual, the same applications can also benefit from Teflon's capabilities. Because all traditional file based tools can stay in use, integration of Teflon into an existing pipeline is pretty easy, and usually it can be implemented gradually.
 
 Teflon not only stores metadata _about_ files in a file-system, but it stores metadata _in_ files as well in the _same_ file-system. In other words the implementation is also file based. Files containing the metadata are in close _file-system proximity_ to the files they belong to, in a way that moving a _directory_ moves all metadata belonging to the directory and all metadata belonging to the objects it contains. One huge benefit of this approach is that administrative entities can be self containing.
